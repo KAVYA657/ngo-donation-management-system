@@ -9,7 +9,7 @@ function login() {
         savedUsername !== null) {
 
         alert("Login successful!");
-        window.location.href = "index.html";
+        window.location.href = "./index.html";
 
     } else {
         alert("Invalid username or password!");
