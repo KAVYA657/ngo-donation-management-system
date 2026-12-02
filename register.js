@@ -1,9 +1,15 @@
-function register() {
-    let name = document.getElementById("fullName").value;
-    let email = document.getElementById("email").value;
-    let username = document.getElementById("newUsername").value;
-    let password = document.getElementById("newPassword").value;
-    let confirmPassword = document.getElementById("confirmPassword").value;
+import { auth } from "./firebase.js";
+import {
+    createUserWithEmailAndPassword,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+window.register = async function () {
+    const name = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const username = document.getElementById("newUsername").value.trim();
+    const password = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
 
     if (!name || !email || !username || !password || !confirmPassword) {
         alert("Please fill all fields!");
@@ -15,10 +21,17 @@ function register() {
         return;
     }
 
-    localStorage.setItem("username", username);
-    localStorage.setItem("password", password);
+    try {
+        const result = await createUserWithEmailAndPassword(auth, email, password);
 
-    alert("Registration successful!");
+        await updateProfile(result.user, {
+            displayName: name
+        });
 
-    window.location.href = "login.html";
-}
+        alert("Registration successful!");
+        window.location.href = "login.html";
+
+    } catch (error) {
+        alert(error.message);
+    }
+};

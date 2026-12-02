@@ -1,18 +1,24 @@
-function login() {
-    let username = document.getElementById("username").value;
-    let password = document.getElementById("password").value;
+import { auth } from "./firebase.js";
+import {
+    signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-    let savedUsername = localStorage.getItem("username");
-    let savedPassword = localStorage.getItem("password");
+window.login = async function () {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-    if (username === savedUsername && password === savedPassword &&
-        savedUsername !== null) {
+    if (!email || !password) {
+        alert("Please enter email and password!");
+        return;
+    }
+
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
 
         alert("Login successful!");
-        localStorage.setItem("isLoggedIn", "true");
-        window.location.href = "./index.html";
+        window.location.href = "index.html";
 
-    } else {
-        alert("Invalid username or password!");
+    } catch (error) {
+        alert("Login failed: " + error.message);
     }
-}
+};

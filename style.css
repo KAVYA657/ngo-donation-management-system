@@ -187,3 +187,352 @@ footer {
     background-color: #7651A8 !important;
     color: white !important;
 }
+/* Professional Dashboard Layout */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #F7F4FC;
+}
+
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+    background: #7651A8;
+    color: white;
+    padding: 25px 15px;
+}
+
+.sidebar h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    color: white;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover {
+    background: #60408D;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+/* Mobile Responsive Layout */
+
+@media (max-width: 700px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sidebar nav a {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+}
+/* Professional Summary Cards */
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid #E9DDF7;
+    box-shadow: 0 4px 15px rgba(118, 81, 168, 0.08);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(118, 81, 168, 0.15);
+}
+
+.card h3 {
+    color: #7651A8;
+    font-size: 16px;
+}
+
+.card p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #49336B;
+}
+/* Professional Form Styling */
+
+form {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(118, 81, 168, 0.08);
+    border: 1px solid #E9DDF7;
+    margin: 20px 0;
+    max-width: 600px;
+}
+
+form input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #D8CBE8;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #7651A8;
+    box-shadow: 0 0 0 3px rgba(118, 81, 168, 0.12);
+}
+
+form button {
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+/* Section Headings */
+
+.main-content section {
+    background: #FCFAFF;
+    padding: 22px;
+    margin: 25px 0;
+    border-radius: 14px;
+}
+
+.main-content section h2 {
+    color: #7651A8;
+    font-size: 22px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #E9DDF7;
+}
+
+.main-content > section > h3 {
+    color: #60408D;
+    margin-top: 22px;
+}
+/* Professional Records */
+
+#donationList,
+#inventoryList,
+#volunteerList,
+#expenseList {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+#donationList > *,
+#inventoryList > *,
+#volunteerList > *,
+#expenseList > * {
+    background: white;
+    padding: 16px;
+    border: 1px solid #E9DDF7;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(118, 81, 168, 0.06);
+}
+/* Reports Styling */
+
+#reports .card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+#reports .card h3 {
+    margin-bottom: 5px;
+}
+
+#reports .card p {
+    margin-top: 5px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #60408D;
+}
+/* Sticky Sidebar */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    box-sizing: border-box;
+    align-self: flex-start;
+    overflow-y: auto;
+}
+.sidebar nav a {
+    display: block;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+}
+
+.sidebar nav a:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-left: 3px solid white;
+    padding-left: 20px;
+}
+#dashboard {
+    background: linear-gradient(135deg, #7651A8, #A78BCE);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+#dashboard h2 {
+    color: white;
+    font-size: 26px;
+    border: none;
+}
+
+#dashboard p {
+    color: white;
+    font-size: 15px;
+}
+.container .card {
+    border-top: 4px solid #7651A8;
+}
+
+.container .card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.container .card p {
+    font-size: 28px;
+    color: #60408D;
+}
+.sidebar nav a:active {
+    background: rgba(255, 255, 255, 0.25);
+}
+.sidebar nav a {
+    margin-bottom: 5px;
+    letter-spacing: 0.3px;
+}
+.main-content section h2 {
+    border-left: 4px solid #7651A8;
+    padding-left: 12px;
+}
+button {
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #60408D;
+    transform: translateY(-2px);
+}
+form {
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+form input {
+    background: #FDFCFF;
+}
+
+form button {
+    min-width: 140px;
+}
+#reports .card {
+    padding: 25px;
+    border-top: 4px solid #7651A8;
+}
+
+#reports .card p {
+    font-size: 24px;
+    color: #60408D;
+}
+@media (max-width: 500px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content section {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+footer {
+    background: #7651A8;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+
+footer p {
+    margin: 0;
+    color: white;
+}
+#donationList > *,
+#inventoryList > *,
+#volunteerList > *,
+#expenseList > * {
+    border-left: 4px solid #A78BCE;
+    transition: 0.2s ease;
+}
+
+#donationList > *:hover,
+#inventoryList > *:hover,
+#volunteerList > *:hover,
+#expenseList > *:hover {
+    border-left-color: #7651A8;
+    transform: translateX(3px);
+}
+.logout-btn {
+    background: #60408D;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 10px 18px;
+    border-radius: 8px;
+}
+
+.logout-btn:hover {
+    background: #49336B;
+}

@@ -27,8 +27,26 @@
 
     </header>
 
-    <main>
-      <h2>Admin Dashboard</h2>
+    <div class="app-layout">
+
+<aside class="sidebar">
+    <h2>Helping Hands</h2>
+
+    <nav>
+    <a href="#dashboard">⌂ Dashboard</a>
+    <a href="#donations">♡ Donations</a>
+    <a href="#inventory">▣ Inventory</a>
+    <a href="#volunteers">♙ Volunteers</a>
+    <a href="#expenses">₹ Expenses</a>
+    <a href="#reports">▤ Reports</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+      <section id="dashboard">
+    <h2>Welcome to Helping Hands NGO</h2>
+    <p>Manage donations, resources and volunteers from one place.</p>
+      </section>
 
 <div class="container">
 
@@ -36,7 +54,6 @@
         <h3>Total Donations</h3>
         <p id="dashboardDonations">₹0</p>
     </div>
-
     <div class="card">
         <h3>Inventory Items</h3>
         <p id="dashboardInventory">0</p>
@@ -46,9 +63,10 @@
         <h3>Volunteers</h3>
         <p id="dashboardVolunteers">0</p>
     </div>
-
 </div>
-      <h2>Donation Management</h2>
+</section>
+      <section id="donations">
+    <h2>Donation Management</h2>
 
 <form id="donationForm">
     <input type="text" id="donorName"
@@ -65,9 +83,11 @@
 <h3 id="totalAmount">Total Donations: ₹0</h3>
 
 <div id="donationList"></div>
+      </section>
 <h2>Inventory Management</h2>
 
-<form id="inventoryForm">
+<section id="inventory">
+    <h2>Inventory Management</h2>
 
     <input type="text" id="itemName"
            placeholder="Enter item name" required>
@@ -77,12 +97,14 @@
 
     <button type="submit">Add Item</button>
 
-</form>
+</>
 
 <h3>Available Resources</h3>
 
 <div id="inventoryList"></div>
-      <h2>Volunteer Management</h2>
+</section>
+      <section id="volunteers">
+    <h2>Volunteer Management</h2>
 
 <form id="volunteerForm">
 
@@ -99,7 +121,9 @@
 <h3>Registered Volunteers</h3>
 
 <div id="volunteerList"></div>
-      <h2>Expense Management</h2>
+      </section>
+      <section id="expenses">
+    <h2>Expense Management</h2>
 
 <form id="expenseForm">
 
@@ -117,6 +141,7 @@
 <h3>Expense Records</h3>
 
 <div id="expenseList"></div>
+      </section>
 
 <h3 id="totalExpenses">Total Expenses: ₹0</h3>
 
@@ -138,6 +163,8 @@
 <h3>Remaining Balance</h3>
 <p id="reportBalance">₹0</p>
 </div>
+</section>
+</div>
         <div class="container">
 
             <div class="card" onclick="document.getElementById('donationForm').scrollIntoView({behavior:'smooth'})">
@@ -156,16 +183,18 @@
             </div>
 
             <div class="card" onclick="document.getElementById('reportDonations').scrollIntoView({behavior:'smooth'})">
-    <h3>Reports</h3>
+    <section id="reports">
+    <h2>Reports and Analytics</h2>
     <p>View donation and resource reports.</p>
             </div>
 
         </div>
-    </main>
+      </main>
+</div>
 
-    <footer>
-        <p>© 2026 Helping Hands NGO</p>
-    </footer>
+<footer>
+    <p>© 2026 Helping Hands NGO</p>
+</footer>
 
     <script src="script.js"></script>
   <script>
@@ -174,6 +203,51 @@
     window.location.href = "login.html";
     }
   </script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
 
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAV-bimpXd8SoA78lUAqAj-zZ5avTe-spw",
+    authDomain: "helping-hands-ngo-3603d.firebaseapp.com",
+    projectId: "helping-hands-ngo-3603d",
+    storageBucket: "helping-hands-ngo-3603d.firebasestorage.app",
+    messagingSenderId: "847615716165",
+    appId: "1:847615716165:web:c43ec3c82841737e6bac2c",
+    measurementId: "G-MNXJV0EL6T"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAV-bimpXd8SoA78lUAqAj-zZ5avTe-spw",
+    authDomain: "helping-hands-ngo-3603d.firebaseapp.com",
+    projectId: "helping-hands-ngo-3603d",
+    storageBucket: "helping-hands-ngo-3603d.firebasestorage.app",
+    messagingSenderId: "847615716165",
+    appId: "1:847615716165:web:c43ec3c82841737e6bac2c",
+    measurementId: "G-MNXJV0EL6T"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 </body>
 </html>
