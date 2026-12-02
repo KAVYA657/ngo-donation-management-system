@@ -1,4 +1,10 @@
+import { db, auth } from "./firebase.js";
 
+import {
+    collection,
+    addDoc,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 // Load saved records
 let donations = JSON.parse(localStorage.getItem("donations")) || [];
 let inventory = JSON.parse(localStorage.getItem("inventory")) || [];
@@ -70,7 +76,7 @@ document.getElementById("reportVolunteers").textContent =
 }
 
 // Add donation
-donationForm.addEventListener("submit", function(event) {
+donationForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const name = document.getElementById("donorName").value.trim();
@@ -78,13 +84,33 @@ donationForm.addEventListener("submit", function(event) {
 
     if (name === "" || amount <= 0) return;
 
-    donations.push({ name: name, amount: amount });
+    try {
+        if (!auth.currentUser) {
+            alert("Please login first!");
+            return;
+        }
 
-    donationForm.reset();
-    displayRecords();
-    displayExpenses();
+        await addDoc(
+            collection(db, "users", auth.currentUser.uid, "donations"),
+            {
+                name: name,
+                amount: amount,
+                createdAt: new Date()
+            }
+        );
+
+        donations.push({ name: name, amount: amount });
+
+        donationForm.reset();
+        displayRecords();
+        displayExpenses();
+
+        alert("Donation saved successfully!");
+
+    } catch (error) {
+        alert("Error saving donation: " + error.message);
+    }
 });
-
 // Add inventory
 inventoryForm.addEventListener("submit", function(event) {
     event.preventDefault();
