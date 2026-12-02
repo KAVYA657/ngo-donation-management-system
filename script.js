@@ -18,7 +18,8 @@ const volunteerForm = document.getElementById("volunteerForm");
 const donationList = document.getElementById("donationList");
 const inventoryList = document.getElementById("inventoryList");
 const volunteerList = document.getElementById("volunteerList");
-
+const expenseForm = document.getElementById("expenseForm");
+const expenseList = document.getElementById("expenseList");
 // Save and display all records
 function displayRecords() {
     donationList.innerHTML = "";
@@ -147,8 +148,6 @@ displayRecords();
 
 let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 
-const expenseForm = document.getElementById("expenseForm");
-const expenseList = document.getElementById("expenseList");
 
 function displayExpenses() {
     expenseList.innerHTML = "";
