@@ -9,6 +9,7 @@ function login() {
         savedUsername !== null) {
 
         alert("Login successful!");
+        localStorage.setItem("isLoggedIn", "true");
         window.location.href = "./index.html";
 
     } else {
