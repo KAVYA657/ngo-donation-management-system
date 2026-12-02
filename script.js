@@ -1,0 +1,178 @@
+
+// Load saved records
+let donations = JSON.parse(localStorage.getItem("donations")) || [];
+let inventory = JSON.parse(localStorage.getItem("inventory")) || [];
+let volunteers = JSON.parse(localStorage.getItem("volunteers")) || [];
+
+// Get HTML elements
+const donationForm = document.getElementById("donationForm");
+const inventoryForm = document.getElementById("inventoryForm");
+const volunteerForm = document.getElementById("volunteerForm");
+
+const donationList = document.getElementById("donationList");
+const inventoryList = document.getElementById("inventoryList");
+const volunteerList = document.getElementById("volunteerList");
+
+// Save and display all records
+function displayRecords() {
+    donationList.innerHTML = "";
+    inventoryList.innerHTML = "";
+    volunteerList.innerHTML = "";
+
+    let total = 0;
+
+    donations.forEach(function(d) {
+        const record = document.createElement("p");
+        record.textContent = d.name + " donated ₹" + d.amount;
+        donationList.appendChild(record);
+        total += d.amount;
+    });
+
+    inventory.forEach(function(item) {
+        const record = document.createElement("p");
+        record.textContent = item.name + " - Quantity: " + item.quantity;
+        inventoryList.appendChild(record);
+    });
+
+    volunteers.forEach(function(v) {
+        const record = document.createElement("p");
+        record.textContent = v.name + " - Phone: " + v.phone;
+        volunteerList.appendChild(record);
+    });
+
+    document.getElementById("totalAmount").textContent =
+        "Total Donations: ₹" + total;
+
+    document.getElementById("dashboardDonations").textContent =
+        "₹" + total;
+
+    document.getElementById("dashboardInventory").textContent =
+        inventory.length;
+
+    document.getElementById("dashboardVolunteers").textContent =
+        volunteers.length;
+// Update Reports
+document.getElementById("reportDonations").textContent =
+    "₹" + total;
+
+const totalItems = inventory.reduce(function(sum, item) {
+    return sum + item.quantity;
+}, 0);
+
+document.getElementById("reportInventory").textContent =
+    totalItems + " items";
+
+document.getElementById("reportVolunteers").textContent =
+    volunteers.length + " volunteers";
+    localStorage.setItem("donations", JSON.stringify(donations));
+    localStorage.setItem("inventory", JSON.stringify(inventory));
+    localStorage.setItem("volunteers", JSON.stringify(volunteers));
+}
+
+// Add donation
+donationForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("donorName").value.trim();
+    const amount = Number(document.getElementById("donationAmount").value);
+
+    if (name === "" || amount <= 0) return;
+
+    donations.push({ name: name, amount: amount });
+
+    donationForm.reset();
+    displayRecords();
+    displayExpenses();
+});
+
+// Add inventory
+inventoryForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("itemName").value.trim();
+    const quantity = Number(document.getElementById("itemQuantity").value);
+
+    if (name === "" || quantity <= 0) return;
+
+    inventory.push({ name: name, quantity: quantity });
+
+    inventoryForm.reset();
+    displayRecords();
+});
+
+// Register volunteer
+volunteerForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("volunteerName").value.trim();
+    const phone = document.getElementById("volunteerPhone").value.trim();
+
+    if (name === "" || phone === "") return;
+
+    volunteers.push({ name: name, phone: phone });
+
+    volunteerForm.reset();
+    displayRecords();
+});
+
+// Display saved records when page opens
+displayRecords();
+// Expense Management
+
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+const expenseForm = document.getElementById("expenseForm");
+const expenseList = document.getElementById("expenseList");
+
+function displayExpenses() {
+    expenseList.innerHTML = "";
+
+    let totalExpense = 0;
+
+    expenses.forEach(function(expense) {
+        const record = document.createElement("p");
+
+        record.textContent =
+            expense.name + " - ₹" + expense.amount;
+
+        expenseList.appendChild(record);
+
+        totalExpense += expense.amount;
+    });
+
+    const totalDonation = donations.reduce(function(sum, d) {
+        return sum + d.amount;
+    }, 0);
+
+    document.getElementById("totalExpenses").textContent =
+        "Total Expenses: ₹" + totalExpense;
+
+    document.getElementById("remainingBalance").textContent =
+        "Remaining Balance: ₹" + (totalDonation - totalExpense);
+  document.getElementById("reportExpenses").textContent =
+    "₹" + totalExpense;
+
+document.getElementById("reportBalance").textContent =
+    "₹" + (totalDonation - totalExpense);
+
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+}
+
+expenseForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("expenseName").value.trim();
+    const amount = Number(document.getElementById("expenseAmount").value);
+
+    if (name === "" || amount <= 0) return;
+
+    expenses.push({
+        name: name,
+        amount: amount
+    });
+
+    expenseForm.reset();
+    displayExpenses();
+});
+
+displayExpenses();

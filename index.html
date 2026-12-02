@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <script>
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "login.html";
+    }
+  </script>
+    <title>NGO Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <header style="position: relative; padding: 25px 15px; text-align: center;">
+
+    <button onclick="logout()" class="logout-btn"
+        style="position: absolute; top: 10px; right: 10px;">
+        Logout
+    </button>
+
+    <h1 style="text-align: center; margin-top: 35px;">
+        Helping Hands NGO
+    </h1>
+
+    </header>
+
+    <main>
+      <h2>Admin Dashboard</h2>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Total Donations</h3>
+        <p id="dashboardDonations">₹0</p>
+    </div>
+
+    <div class="card">
+        <h3>Inventory Items</h3>
+        <p id="dashboardInventory">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Volunteers</h3>
+        <p id="dashboardVolunteers">0</p>
+    </div>
+
+</div>
+      <h2>Donation Management</h2>
+
+<form id="donationForm">
+    <input type="text" id="donorName"
+           placeholder="Enter donor name" required>
+
+    <input type="number" id="donationAmount"
+           placeholder="Enter donation amount (₹)" required>
+
+    <button type="submit">Add Donation</button>
+</form>
+
+<h3>Donation Records</h3>
+
+<h3 id="totalAmount">Total Donations: ₹0</h3>
+
+<div id="donationList"></div>
+<h2>Inventory Management</h2>
+
+<form id="inventoryForm">
+
+    <input type="text" id="itemName"
+           placeholder="Enter item name" required>
+
+    <input type="number" id="itemQuantity"
+           placeholder="Enter quantity" min="1" required>
+
+    <button type="submit">Add Item</button>
+
+</form>
+
+<h3>Available Resources</h3>
+
+<div id="inventoryList"></div>
+      <h2>Volunteer Management</h2>
+
+<form id="volunteerForm">
+
+    <input type="text" id="volunteerName"
+           placeholder="Enter volunteer name" required>
+
+    <input type="tel" id="volunteerPhone"
+           placeholder="Enter phone number" required>
+
+    <button type="submit">Register Volunteer</button>
+
+</form>
+
+<h3>Registered Volunteers</h3>
+
+<div id="volunteerList"></div>
+      <h2>Expense Management</h2>
+
+<form id="expenseForm">
+
+    <input type="text" id="expenseName"
+           placeholder="Enter expense description" required>
+
+    <input type="number" id="expenseAmount"
+           placeholder="Enter expense amount (₹)"
+           min="1" required>
+
+    <button type="submit">Add Expense</button>
+
+</form>
+
+<h3>Expense Records</h3>
+
+<div id="expenseList"></div>
+
+<h3 id="totalExpenses">Total Expenses: ₹0</h3>
+
+<h3 id="remainingBalance">Remaining Balance: ₹0</h3>
+      <h2>Reports</h2>
+
+<div class="card">
+    <h3>Donation Summary</h3>
+    <p id="reportDonations">₹0</p>
+
+    <h3>Inventory Summary</h3>
+    <p id="reportInventory">0 items</p>
+
+    <h3>Volunteer Summary</h3>
+    <p id="reportVolunteers">0 volunteers</p>
+<h3>Expense Summary</h3>
+<p id="reportExpenses">₹0</p>
+
+<h3>Remaining Balance</h3>
+<p id="reportBalance">₹0</p>
+</div>
+        <div class="container">
+
+            <div class="card" onclick="document.getElementById('donationForm').scrollIntoView({behavior:'smooth'})">
+    <h3>Donations</h3>
+    <p>Manage donations and donor records.</p>
+            </div>
+
+            <div class="card" onclick="document.getElementById('inventoryForm').scrollIntoView({behavior:'smooth'})">
+    <h3>Inventory</h3>
+    <p>Track available food, clothes and books.</p>
+            </div>
+
+            <div class="card" onclick="document.getElementById('volunteerForm').scrollIntoView({behavior:'smooth'})">
+    <h3>Volunteers</h3>
+    <p>Manage volunteer information.</p>
+            </div>
+
+            <div class="card" onclick="document.getElementById('reportDonations').scrollIntoView({behavior:'smooth'})">
+    <h3>Reports</h3>
+    <p>View donation and resource reports.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Helping Hands NGO</p>
+    </footer>
+
+    <script src="script.js"></script>
+  <script>
+    function logout() {
+    localStorage.removeItem("isLoggedIn");
+    window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>
