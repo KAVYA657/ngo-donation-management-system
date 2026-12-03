@@ -9,7 +9,7 @@ import {
 let donations = JSON.parse(localStorage.getItem("donations")) || [];
 let inventory = JSON.parse(localStorage.getItem("inventory")) || [];
 let volunteers = JSON.parse(localStorage.getItem("volunteers")) || [];
-
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 // Get HTML elements
 const donationForm = document.getElementById("donationForm");
 const inventoryForm = document.getElementById("inventoryForm");
@@ -187,10 +187,6 @@ volunteerForm.addEventListener("submit", async function(event) {
 // Display saved records when page opens
 displayRecords();
 // Expense Management
-
-let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
-
-
 function displayExpenses() {
     expenseList.innerHTML = "";
 
