@@ -269,11 +269,24 @@ async function loadUserDonations() {
         const moneySnapshot = await getDocs(
             collectionGroup(db, "donations")
         );
-alert("Money donations found: " + moneySnapshot.size);
         const itemSnapshot = await getDocs(
             collectionGroup(db, "itemDonations")
         );
-      
+      let totalUserDonations = 0;
+
+moneySnapshot.forEach(function(docSnap) {
+    const data = docSnap.data();
+    totalUserDonations += Number(data.amount || 0);
+});
+
+document.getElementById("dashboardDonations").textContent =
+    "₹" + totalUserDonations;
+
+document.getElementById("totalAmount").textContent =
+    "Total Donations: ₹" + totalUserDonations;
+
+document.getElementById("reportDonations").textContent =
+    "₹" + totalUserDonations;
         function createTable(containerId, headings, rows) {
 
             const container = document.getElementById(containerId);
