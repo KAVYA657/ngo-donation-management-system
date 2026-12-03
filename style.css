@@ -536,3 +536,24 @@ footer p {
 .logout-btn:hover {
     background: #49336B;
 }
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 20px;
+}
+#donations button,
+#inventory button {
+    width: auto;
+    padding: 7px 12px;
+    font-size: 13px;
+    margin: 8px 0;
+    border-radius: 6px;
+}
