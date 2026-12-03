@@ -566,3 +566,20 @@ section {
     border-radius: 5px;
     display: inline-block;
 }
+.pdf-btn {
+    display: block !important;
+    margin: 8px 0 !important;
+}
+
+#userDonationTable,
+#userItemTable {
+    text-align: left !important;
+    overflow-x: auto;
+    width: 100%;
+}
+
+#userDonationTable table,
+#userItemTable table {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
