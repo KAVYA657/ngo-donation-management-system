@@ -347,27 +347,16 @@ window.downloadItemPDF = function() {
         return;
     }
 
-    const printWindow = window.open("", "_self");
+    const originalContent = document.body.innerHTML;
 
-    printWindow.document.write(`
-        <html>
-        <head>
-            <title>Item Donation Records</title>
-            <style>
-                body { font-family: Arial; padding: 20px; }
-                h2 { text-align: center; }
-                table { width: 100%; border-collapse: collapse; }
-                th, td { border: 1px solid black; padding: 8px; }
-            </style>
-        </head>
-        <body>
-            <h2>Helping Hands NGO</h2>
-            <h3>Item Donation Records</h3>
-            ${table.outerHTML}
-        </body>
-        </html>
-    `);
+    document.body.innerHTML = `
+        <h2>Helping Hands NGO</h2>
+        <h3>Item Donation Records</h3>
+        ${table.outerHTML}
+    `;
 
-    printWindow.document.close();
-    printWindow.print();
+    window.print();
+
+    document.body.innerHTML = originalContent;
+    window.location.reload();
 };
