@@ -315,7 +315,7 @@ window.downloadMoneyPDF = function() {
         return;
     }
 
-    const printWindow = window.open("", "_blank");
+    const printWindow = window.open("", "_self");
 
     printWindow.document.write(`
         <html>
