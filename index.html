@@ -230,7 +230,7 @@
     <p>© 2026 Helping Hands NGO</p>
 </footer>
 
-<script type="module" src="script.js"></scrip>
+<script type="module" src="script.js"></script>
 
 <script type="module">
     import { auth } from "./firebase.js";
@@ -241,10 +241,11 @@
             await signOut(auth);
             window.location.href = "login.html";
         } catch (error) {
-            alert(error.message);
+            alert("Logout failed: " + error.message);
         }
     };
 </script>
-
 </body>
 </html>
+
+
