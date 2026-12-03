@@ -337,5 +337,37 @@ window.downloadMoneyPDF = function() {
     `);
 
     printWindow.document.close();
+    printWindow.print(); 
+};
+window.downloadItemPDF = function() {
+    const table = document.querySelector("#userItemTable table");
+
+    if (!table || table.rows.length <= 1) {
+        alert("No item donation records available!");
+        return;
+    }
+
+    const printWindow = window.open("", "_self");
+
+    printWindow.document.write(`
+        <html>
+        <head>
+            <title>Item Donation Records</title>
+            <style>
+                body { font-family: Arial; padding: 20px; }
+                h2 { text-align: center; }
+                table { width: 100%; border-collapse: collapse; }
+                th, td { border: 1px solid black; padding: 8px; }
+            </style>
+        </head>
+        <body>
+            <h2>Helping Hands NGO</h2>
+            <h3>Item Donation Records</h3>
+            ${table.outerHTML}
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
     printWindow.print();
 };
