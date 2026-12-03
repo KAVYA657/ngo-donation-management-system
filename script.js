@@ -14,30 +14,19 @@ let donations = JSON.parse(localStorage.getItem("donations")) || [];
 let inventory = JSON.parse(localStorage.getItem("inventory")) || [];
 let volunteers = JSON.parse(localStorage.getItem("volunteers")) || [];
 let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+let totalUserDonations = 0;
 // Get HTML elements
-const donationForm = document.getElementById("donationForm");
 const inventoryForm = document.getElementById("inventoryForm");
 const volunteerForm = document.getElementById("volunteerForm");
-
-const donationList = document.getElementById("donationList");
 const inventoryList = document.getElementById("inventoryList");
 const volunteerList = document.getElementById("volunteerList");
 const expenseForm = document.getElementById("expenseForm");
 const expenseList = document.getElementById("expenseList");
 // Save and display all records
+
 function displayRecords() {
-    donationList.innerHTML = "";
     inventoryList.innerHTML = "";
     volunteerList.innerHTML = "";
-
-    let total = 0;
-
-    donations.forEach(function(d) {
-        const record = document.createElement("p");
-        record.textContent = d.name + " donated ₹" + d.amount;
-        donationList.appendChild(record);
-        total += d.amount;
-    });
 
     inventory.forEach(function(item) {
         const record = document.createElement("p");
@@ -51,66 +40,26 @@ function displayRecords() {
         volunteerList.appendChild(record);
     });
 
-    document.getElementById("totalAmount").textContent =
-        "Total Donations: ₹" + total;
     document.getElementById("dashboardInventory").textContent =
         inventory.length;
+
     document.getElementById("dashboardVolunteers").textContent =
         volunteers.length;
-// Update Reports
-document.getElementById("reportDonations").textContent =
-    "₹" + total;
 
-const totalItems = inventory.reduce(function(sum, item) {
-    return sum + item.quantity;
-}, 0);
+    const totalItems = inventory.reduce(function(sum, item) {
+        return sum + item.quantity;
+    }, 0);
 
-document.getElementById("reportInventory").textContent =
-    totalItems + " items";
+    document.getElementById("reportInventory").textContent =
+        totalItems + " items";
 
-document.getElementById("reportVolunteers").textContent =
-    volunteers.length + " volunteers";
-    localStorage.setItem("donations", JSON.stringify(donations));
+    document.getElementById("reportVolunteers").textContent =
+        volunteers.length + " volunteers";
+
     localStorage.setItem("inventory", JSON.stringify(inventory));
     localStorage.setItem("volunteers", JSON.stringify(volunteers));
 }
 
-// Add donation
-donationForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const name = document.getElementById("donorName").value.trim();
-    const amount = Number(document.getElementById("donationAmount").value);
-
-    if (name === "" || amount <= 0) return;
-
-    try {
-        if (!auth.currentUser) {
-            alert("Please login first!");
-            return;
-        }
-
-        await addDoc(
-            collection(db, "users", auth.currentUser.uid, "donations"),
-            {
-                name: name,
-                amount: amount,
-                createdAt: new Date()
-            }
-        );
-
-        donations.push({ name: name, amount: amount });
-
-        donationForm.reset();
-        displayRecords();
-        displayExpenses();
-
-        alert("Donation saved successfully!");
-
-    } catch (error) {
-        alert("Error saving donation: " + error.message);
-    }
-});
 // Add inventory
 inventoryForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -201,11 +150,7 @@ function displayExpenses() {
 
         totalExpense += expense.amount;
     });
-
-    const totalDonation = donations.reduce(function(sum, d) {
-        return sum + d.amount;
-    }, 0);
-
+    const totalDonation = totalUserDonations;
     document.getElementById("totalExpenses").textContent =
         "Total Expenses: ₹" + totalExpense;
 
@@ -267,18 +212,17 @@ async function loadUserDonations() {
         const itemSnapshot = await getDocs(
             collectionGroup(db, "itemDonations")
         );
-      let totalUserDonations = 0;
-
+      totalUserDonations = 0;
 moneySnapshot.forEach(function(docSnap) {
     const data = docSnap.data();
     totalUserDonations += Number(data.amount || 0);
 });
-
+displayExpenses();
 document.getElementById("dashboardDonations").textContent =
     "₹" + totalUserDonations;
 
 document.getElementById("totalAmount").textContent =
-    "Total Donations: ₹" + totalUserDonations;
+    "Total User Money Donations: ₹" + totalUserDonations;
 
 document.getElementById("reportDonations").textContent =
     "₹" + totalUserDonations;
