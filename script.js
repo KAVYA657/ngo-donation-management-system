@@ -1,377 +1,452 @@
-import { db, auth } from "./firebase.js";
+import { auth, db } from "./firebase.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
     collection,
     collectionGroup,
     addDoc,
-    getDocs
+    getDocs,
+    doc,
+    getDoc,
+    serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import {
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-// Load saved records
-let donations = JSON.parse(localStorage.getItem("donations")) || [];
-let inventory = JSON.parse(localStorage.getItem("inventory")) || [];
-let volunteers = JSON.parse(localStorage.getItem("volunteers")) || [];
-let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
-let totalUserDonations = 0;
-// Get HTML elements
-const volunteerForm = document.getElementById("volunteerForm");
+
+// Dashboard elements
 const inventoryList = document.getElementById("inventoryList");
 const volunteerList = document.getElementById("volunteerList");
-const expenseForm = document.getElementById("expenseForm");
 const expenseList = document.getElementById("expenseList");
-// Save and display all records
 
-function displayRecords() {
-    inventoryList.innerHTML = "";
-    volunteerList.innerHTML = "";
+const volunteerForm = document.getElementById("volunteerForm");
+const expenseForm = document.getElementById("expenseForm");
 
-    inventory.forEach(function(item) {
-        const record = document.createElement("p");
-        record.textContent =
-            item.name + " - Quantity: " + item.quantity;
-        inventoryList.appendChild(record);
+let totalUserDonations = 0;
+let totalExpenses = 0;
+
+let moneyRowsForPrint = [];
+let itemRowsForPrint = [];
+
+// Create tables
+function showTable(containerId, headings, rows) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const table = document.createElement("table");
+    table.border = "1";
+    table.cellPadding = "8";
+
+    const header = document.createElement("tr");
+
+    headings.forEach(function(heading) {
+        const th = document.createElement("th");
+        th.textContent = heading;
+        header.appendChild(th);
     });
 
-    volunteers.forEach(function(v) {
+    table.appendChild(header);
+
+    rows.forEach(function(row) {
+        const tr = document.createElement("tr");
+
+        row.forEach(function(value) {
+            const td = document.createElement("td");
+            td.textContent = String(value ?? "");
+            tr.appendChild(td);
+        });
+
+        table.appendChild(tr);
+    });
+
+    container.replaceChildren(table);
+}
+// Format donation date
+function formatDate(data) {
+    if (!data.createdAt) return "Not available";
+
+    const date = data.createdAt.toDate
+        ? data.createdAt.toDate()
+        : new Date(data.createdAt);
+
+    return Number.isNaN(date.getTime())
+        ? "Not available"
+        : date.toLocaleDateString();
+}
+
+// Load money and item donations from Firebase
+async function loadUserDonations() {
+
+    const moneySnapshot = await getDocs(
+        collectionGroup(db, "donations")
+    );
+
+    const itemSnapshot = await getDocs(
+        collectionGroup(db, "itemDonations")
+    );
+
+    console.log("Money records:", moneySnapshot.size);
+    console.log("Item records:", itemSnapshot.size);
+
+    totalUserDonations = 0;
+    moneyRowsForPrint = [];
+
+    moneySnapshot.forEach(function(docSnap) {
+
+        const data = docSnap.data();
+        const amount = Number(data.amount || 0);
+
+        if (data.name && data.email && amount > 0) {
+
+            totalUserDonations += amount;
+
+            moneyRowsForPrint.push([
+                data.name,
+                data.address || "",
+                data.email,
+                "₹" + amount,
+                formatDate(data)
+            ]);
+        }
+    });
+
+    showTable(
+        "userDonationTable",
+        ["Name", "Address", "Email", "Amount", "Date"],
+        moneyRowsForPrint
+    );
+
+    document.getElementById("dashboardDonations").textContent =
+        "₹" + totalUserDonations;
+
+    document.getElementById("totalAmount").textContent =
+        "Total User Money Donations: ₹" + totalUserDonations;
+
+    document.getElementById("reportDonations").textContent =
+        "₹" + totalUserDonations;
+}
+// Load donated items into inventory
+async function loadItemDonations() {
+
+    const itemSnapshot = await getDocs(
+        collectionGroup(db, "itemDonations")
+    );
+
+    itemRowsForPrint = [];
+
+    const resourceTotals = {};
+
+    itemSnapshot.forEach(function(docSnap) {
+
+        const data = docSnap.data();
+        const quantity = Number(data.quantity || 0);
+
+        if (data.name && data.email && data.itemName && quantity > 0) {
+
+            itemRowsForPrint.push([
+                data.name,
+                data.address || "",
+                data.email,
+                data.itemName,
+                quantity,
+                formatDate(data)
+            ]);
+
+            resourceTotals[data.itemName] =
+                (resourceTotals[data.itemName] || 0) + quantity;
+        }
+    });
+
+    showTable(
+        "userItemTable",
+        ["Name", "Address", "Email", "Item", "Quantity", "Date"],
+        itemRowsForPrint
+    );
+
+    inventoryList.replaceChildren();
+
+    let totalItems = 0;
+
+    Object.entries(resourceTotals).forEach(function(entry) {
+
         const record = document.createElement("p");
+
         record.textContent =
-            v.name + " - Phone: " + v.phone;
-        volunteerList.appendChild(record);
+            entry[0] + " - Quantity: " + entry[1];
+
+        inventoryList.appendChild(record);
+
+        totalItems += entry[1];
     });
 
     document.getElementById("dashboardInventory").textContent =
-        inventory.length;
-
-    document.getElementById("dashboardVolunteers").textContent =
-        volunteers.length;
-
-    const totalItems = inventory.reduce(function(sum, item) {
-        return sum + Number(item.quantity || 0);
-    }, 0);
+        totalItems;
 
     document.getElementById("reportInventory").textContent =
         totalItems + " items";
-
-    document.getElementById("reportVolunteers").textContent =
-        volunteers.length + " volunteers";
-
-    localStorage.setItem("inventory", JSON.stringify(inventory));
-    localStorage.setItem("volunteers", JSON.stringify(volunteers));
 }
-// Register volunteer
-volunteerForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
+// Load volunteers from Firebase
+async function loadVolunteers(user) {
 
-    const name = document.getElementById("volunteerName").value.trim();
-    const phone = document.getElementById("volunteerPhone").value.trim();
+    const snapshot = await getDocs(
+        collection(db, "users", user.uid, "volunteers")
+    );
 
-    if (name === "" || phone === "") return;
+    volunteerList.replaceChildren();
 
-    try {
-        if (!auth.currentUser) {
-            alert("Please login first!");
-            return;
-        }
+    snapshot.forEach(function(docSnap) {
 
-        await addDoc(
-            collection(db, "users", auth.currentUser.uid, "volunteers"),
-            {
-                name: name,
-                phone: phone,
-                createdAt: new Date()
-            }
-        );
-
-        volunteers.push({ name: name, phone: phone });
-
-        volunteerForm.reset();
-        displayRecords();
-
-        alert("Volunteer saved successfully!");
-
-    } catch (error) {
-        alert("Error saving volunteer: " + error.message);
-    }
-});
-
-// Display saved records when page opens
-displayRecords();
-// Expense Management
-function displayExpenses() {
-    expenseList.innerHTML = "";
-
-    let totalExpense = 0;
-
-    expenses.forEach(function(expense) {
+        const data = docSnap.data();
         const record = document.createElement("p");
 
         record.textContent =
-            expense.name + " - ₹" + expense.amount;
+            (data.name || "") + " - Phone: " + (data.phone || "");
 
-        expenseList.appendChild(record);
-
-        totalExpense += expense.amount;
+        volunteerList.appendChild(record);
     });
-    const totalDonation = totalUserDonations;
-    document.getElementById("totalExpenses").textContent =
-        "Total Expenses: ₹" + totalExpense;
 
-    document.getElementById("remainingBalance").textContent =
-        "Remaining Balance: ₹" + (totalDonation - totalExpense);
-  document.getElementById("reportExpenses").textContent =
-    "₹" + totalExpense;
+    document.getElementById("dashboardVolunteers").textContent =
+        snapshot.size;
 
-document.getElementById("reportBalance").textContent =
-    "₹" + (totalDonation - totalExpense);
-
-    localStorage.setItem("expenses", JSON.stringify(expenses));
+    document.getElementById("reportVolunteers").textContent =
+        snapshot.size + " volunteers";
 }
 
-// Add expense
-expenseForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
 
-    const name = document.getElementById("expenseName").value.trim();
-    const amount = Number(document.getElementById("expenseAmount").value);
+// Load expenses from Firebase
+async function loadExpenses(user) {
 
-    if (name === "" || amount <= 0) return;
+    const snapshot = await getDocs(
+        collection(db, "users", user.uid, "expenses")
+    );
 
-    try {
-        if (!auth.currentUser) {
-            alert("Please login first!");
+    expenseList.replaceChildren();
+
+    totalExpenses = 0;
+
+    snapshot.forEach(function(docSnap) {
+
+        const data = docSnap.data();
+        const amount = Number(data.amount || 0);
+
+        totalExpenses += amount;
+
+        const record = document.createElement("p");
+
+        record.textContent =
+            (data.name || "") + " - ₹" + amount;
+
+        expenseList.appendChild(record);
+    });
+
+    updateExpenseSummary();
+}
+
+
+// Update expense reports
+function updateExpenseSummary() {
+
+    const balance = totalUserDonations - totalExpenses;
+
+    document.getElementById("totalExpenses").textContent =
+        "Total Expenses: ₹" + totalExpenses;
+
+    document.getElementById("remainingBalance").textContent =
+        "Remaining Balance: ₹" + balance;
+
+    document.getElementById("reportExpenses").textContent =
+        "₹" + totalExpenses;
+
+    document.getElementById("reportBalance").textContent =
+        "₹" + balance;
+}
+// Print donation tables
+function printTable(title, headings, rows) {
+
+    const printWindow = window.open("", "_blank");
+
+    if (!printWindow) {
+        alert("Please allow pop-ups to print.");
+        return;
+    }
+
+    const table = document.createElement("table");
+
+    table.border = "1";
+    table.cellPadding = "8";
+    table.style.borderCollapse = "collapse";
+    table.style.width = "100%";
+
+    const header = document.createElement("tr");
+
+    headings.forEach(function(heading) {
+        const th = document.createElement("th");
+        th.textContent = heading;
+        header.appendChild(th);
+    });
+
+    table.appendChild(header);
+
+    rows.forEach(function(row) {
+        const tr = document.createElement("tr");
+
+        row.forEach(function(value) {
+            const td = document.createElement("td");
+            td.textContent = String(value ?? "");
+            tr.appendChild(td);
+        });
+
+        table.appendChild(tr);
+    });
+
+    printWindow.document.write(
+        "<html><head><title>" + title +
+        "</title></head><body><h2>" + title +
+        "</h2></body></html>"
+    );
+
+    printWindow.document.body.appendChild(table);
+    printWindow.document.close();
+    printWindow.focus();
+    printWindow.print();
+}
+
+
+// Money donation print button
+window.downloadMoneyPDF = function() {
+
+    printTable(
+        "User Money Donations",
+        ["Name", "Address", "Email", "Amount", "Date"],
+        moneyRowsForPrint
+    );
+};
+
+
+// Item donation print button
+window.downloadItemPDF = function() {
+
+    printTable(
+        "User Item Donations",
+        ["Name", "Address", "Email", "Item", "Quantity", "Date"],
+        itemRowsForPrint
+    );
+};
+// Add volunteer to Firebase
+if (volunteerForm) {
+
+    volunteerForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const user = auth.currentUser;
+
+        if (!user) {
+            alert("Please log in first.");
             return;
         }
 
-        await addDoc(
-            collection(db, "users", auth.currentUser.uid, "expenses"),
-            {
-                name: name,
-                amount: amount,
-                createdAt: new Date()
-            }
-        );
+        const name = document.getElementById("volunteerName").value.trim();
+        const phone = document.getElementById("volunteerPhone").value.trim();
 
-        expenses.push({ name: name, amount: amount });
+        try {
+            await addDoc(
+                collection(db, "users", user.uid, "volunteers"),
+                {
+                    name: name,
+                    phone: phone,
+                    createdAt: serverTimestamp()
+                }
+            );
 
-        expenseForm.reset();
-        displayExpenses();
+            volunteerForm.reset();
+            await loadVolunteers(user);
+            alert("Volunteer added successfully!");
 
-        alert("Expense saved successfully!");
+        } catch(error) {
+            alert("Error: " + error.message);
+        }
+    });
+}
 
-    } catch (error) {
-        alert("Error saving expense: " + error.message);
+
+// Add expense to Firebase
+if (expenseForm) {
+
+    expenseForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const user = auth.currentUser;
+
+        if (!user) {
+            alert("Please log in first.");
+            return;
+        }
+
+        const name = document.getElementById("expenseName").value.trim();
+        const amount = Number(document.getElementById("expenseAmount").value);
+
+        if (!name || amount <= 0) {
+            alert("Enter a valid expense.");
+            return;
+        }
+
+        try {
+            await addDoc(
+                collection(db, "users", user.uid, "expenses"),
+                {
+                    name: name,
+                    amount: amount,
+                    createdAt: serverTimestamp()
+                }
+            );
+
+            expenseForm.reset();
+            await loadExpenses(user);
+            alert("Expense added successfully!");
+
+        } catch(error) {
+            alert("Error: " + error.message);
+        }
+    });
+}
+// Check admin login and load dashboard data
+onAuthStateChanged(auth, async function(user) {
+
+    if (!user) {
+        window.location.href = "login.html";
+        return;
     }
-});
-displayExpenses();
-
-
-async function loadUserDonations() {
 
     try {
-        const moneySnapshot = await getDocs(
-            collectionGroup(db, "donations")
+
+        const adminSnapshot = await getDoc(
+            doc(db, "admins", user.uid)
         );
-        const itemSnapshot = await getDocs(
-            collectionGroup(db, "itemDonations")
-        );
-      console.log("Money records:", moneySnapshot.size);
-      totalUserDonations = 0;
 
-moneySnapshot.forEach(function(docSnap) {
-    const data = docSnap.data();
-    const amount = Number(data.amount || 0);
-
-    if (data.name && data.email && amount > 0) {
-        totalUserDonations += amount;
-    }
-});
-displayExpenses();
-document.getElementById("dashboardDonations").textContent =
-    "₹" + totalUserDonations;
-
-document.getElementById("totalAmount").textContent =
-    "Total User Money Donations: ₹" + totalUserDonations;
-
-document.getElementById("reportDonations").textContent =
-    "₹" + totalUserDonations;
-        function createTable(containerId, headings, rows) {
-
-            const container = document.getElementById(containerId);
-            const table = document.createElement("table");
-
-            table.border = "1";
-            table.cellPadding = "8";
-
-            const headerRow = document.createElement("tr");
-
-            headings.forEach(function(heading) {
-                const th = document.createElement("th");
-                th.textContent = heading;
-                headerRow.appendChild(th);
-            });
-
-            table.appendChild(headerRow);
-
-            rows.forEach(function(row) {
-                const tr = document.createElement("tr");
-
-                row.forEach(function(value) {
-                    const td = document.createElement("td");
-                    td.textContent = String(value ?? "");
-                    tr.appendChild(td);
-                });
-
-                table.appendChild(tr);
-            });
-
-            container.replaceChildren(table);
+        if (
+            !adminSnapshot.exists() ||
+            adminSnapshot.data().role !== "admin"
+        ) {
+            window.location.href = "user.html";
+            return;
         }
 
-        function getDate(data) {
-            if (data.createdAt?.toDate) {
-                return data.createdAt.toDate().toLocaleDateString();
-            }
-            return "Not available";
-        }
-const moneyRows = [];
+        await loadUserDonations();
+        await loadItemDonations();
+        await loadVolunteers(user);
+        await loadExpenses(user);
 
-moneySnapshot.forEach(function(docSnap) {
-    const d = docSnap.data();
-    const amount = Number(d.amount || 0);
+        console.log("Admin dashboard loaded successfully!");
 
-    if (d.name && d.email && amount > 0) {
-        moneyRows.push([
-            d.name,
-            d.address || "",
-            d.email,
-            "₹" + amount,
-            getDate(d)
-        ]);
-    }
-});
+    } catch(error) {
 
-createTable(
-    "userDonationTable",
-    ["Name", "Address", "Email", "Amount", "Date"],
-    moneyRows
-);
-        const itemRows = [];
-itemSnapshot.forEach(function(docSnap) {
-    const d = docSnap.data();
-    const quantity = Number(d.quantity || 0);
+        console.error("Dashboard loading error:", error);
 
-    if (d.name && d.email && d.itemName && quantity > 0) {
-        itemRows.push([
-            d.name,
-            d.address || "",
-            d.email,
-            d.itemName,
-            quantity,
-            getDate(d)
-        ]);
-    }
-});
-
-        createTable(
-            "userItemTable",
-            ["Name", "Address", "Email", "Item", "Quantity", "Date"],
-            itemRows
+        alert(
+            "Unable to load dashboard records: " +
+            error.message
         );
-// Display donated items as available resources
-const resourceTotals = {};
-
-itemSnapshot.forEach(function(docSnap) {
-    const d = docSnap.data();
-    const itemName = d.itemName;
-const quantity = Number(d.quantity || 0);
-
-if (!d.name || !d.email || !itemName || quantity <= 0) {
-    return;
-}
-
-    resourceTotals[itemName] =
-        (resourceTotals[itemName] || 0) + quantity;
-});
-
-const inventoryList = document.getElementById("inventoryList");
-inventoryList.innerHTML = "";
-
-let totalItems = 0;
-
-Object.entries(resourceTotals).forEach(function(entry) {
-    const record = document.createElement("p");
-    record.textContent = entry[0] + " - Quantity: " + entry[1];
-    inventoryList.appendChild(record);
-    totalItems += entry[1];
-});
-
-document.getElementById("reportInventory").textContent =
-    totalItems + " items";
-
-document.getElementById("dashboardInventory").textContent =
-    totalItems;
-    } catch (error) {
-        alert("Unable to load donations: " + error.message);
-    }
-}
-
-onAuthStateChanged(auth, function(user) {
-    if (user) {
-        loadUserDonations();
     }
 });
-window.downloadMoneyPDF = function() {
-    const table = document.querySelector("#userDonationTable table");
-
-    if (!table || table.rows.length <= 1) {
-        alert("No donation records available!");
-        return;
-    }
-
-    const printWindow = window.open("", "_self");
-
-    printWindow.document.write(`
-        <html>
-        <head>
-            <title>Money Donation Records</title>
-            <style>
-                body { font-family: Arial; padding: 20px; }
-                h2 { text-align: center; }
-                table { width: 100%; border-collapse: collapse; }
-                th, td { border: 1px solid black; padding: 8px; }
-            </style>
-        </head>
-        <body>
-            <h2>Helping Hands NGO</h2>
-            <h3>Money Donation Records</h3>
-            ${table.outerHTML}
-        </body>
-        </html>
-    `);
-
-    printWindow.document.close();
-    printWindow.print(); 
-};
-window.downloadItemPDF = function() {
-    const table = document.querySelector("#userItemTable table");
-
-    if (!table || table.rows.length <= 1) {
-        alert("No item donation records available!");
-        return;
-    }
-
-    const originalContent = document.body.innerHTML;
-
-    document.body.innerHTML = `
-        <h2>Helping Hands NGO</h2>
-        <h3>Item Donation Records</h3>
-        ${table.outerHTML}
-    `;
-
-    window.print();
-
-    document.body.innerHTML = originalContent;
-    window.location.reload();
-};
