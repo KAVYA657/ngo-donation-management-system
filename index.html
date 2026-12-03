@@ -107,19 +107,6 @@
       </section>
 <section id="inventory">
     <h2>Inventory Management</h2>
-
-    <form id="inventoryForm">
-
-        <input type="text" id="itemName"
-               placeholder="Enter item name" required>
-
-        <input type="number" id="itemQuantity"
-               placeholder="Enter quantity" min="1" required>
-
-        <button type="submit">Add Item</button>
-
-    </form>
-
     <h3>Available Resources</h3>
 <h3>User Item Donations</h3>
 <div id="userItemTable"></div>
@@ -189,12 +176,12 @@
 </div>
         <div class="container">
 
-            <div class="card" onclick="document.getElementById('donationForm').scrollIntoView({behavior:'smooth'})">
+            <div class="card" onclick="document.getElementById('donations').scrollIntoView({behavior:'smooth'})">
     <h3>Donations</h3>
     <p>Manage donations and donor records.</p>
             </div>
 
-            <div class="card" onclick="document.getElementById('inventoryForm').scrollIntoView({behavior:'smooth'})">
+            <div class="card" onclick="document.getElementById('inventory').scrollIntoView({behavior:'smooth'})">
     <h3>Inventory</h3>
     <p>Track available food, clothes and books.</p>
             </div>

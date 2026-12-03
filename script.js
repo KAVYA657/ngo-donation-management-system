@@ -16,7 +16,6 @@ let volunteers = JSON.parse(localStorage.getItem("volunteers")) || [];
 let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 let totalUserDonations = 0;
 // Get HTML elements
-const inventoryForm = document.getElementById("inventoryForm");
 const volunteerForm = document.getElementById("volunteerForm");
 const inventoryList = document.getElementById("inventoryList");
 const volunteerList = document.getElementById("volunteerList");
@@ -59,43 +58,6 @@ function displayRecords() {
     localStorage.setItem("inventory", JSON.stringify(inventory));
     localStorage.setItem("volunteers", JSON.stringify(volunteers));
 }
-
-// Add inventory
-inventoryForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const name = document.getElementById("itemName").value.trim();
-    const quantity = Number(document.getElementById("itemQuantity").value);
-
-    if (name === "" || quantity <= 0) return;
-
-    try {
-        if (!auth.currentUser) {
-            alert("Please login first!");
-            return;
-        }
-
-        await addDoc(
-            collection(db, "users", auth.currentUser.uid, "inventory"),
-            {
-                name: name,
-                quantity: quantity,
-                createdAt: new Date()
-            }
-        );
-
-        inventory.push({ name: name, quantity: quantity });
-
-        inventoryForm.reset();
-        displayRecords();
-
-        alert("Inventory saved successfully!");
-
-    } catch (error) {
-        alert("Error saving inventory: " + error.message);
-    }
-});
-
 // Register volunteer
 volunteerForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -306,7 +268,35 @@ document.getElementById("reportDonations").textContent =
             ["Name", "Address", "Email", "Item", "Quantity", "Date"],
             itemRows
         );
+// Display donated items as available resources
+const resourceTotals = {};
 
+itemSnapshot.forEach(function(docSnap) {
+    const d = docSnap.data();
+    const itemName = d.itemName || "Unknown Item";
+    const quantity = Number(d.quantity || 0);
+
+    resourceTotals[itemName] =
+        (resourceTotals[itemName] || 0) + quantity;
+});
+
+const inventoryList = document.getElementById("inventoryList");
+inventoryList.innerHTML = "";
+
+let totalItems = 0;
+
+Object.entries(resourceTotals).forEach(function(entry) {
+    const record = document.createElement("p");
+    record.textContent = entry[0] + " - Quantity: " + entry[1];
+    inventoryList.appendChild(record);
+    totalItems += entry[1];
+});
+
+document.getElementById("reportInventory").textContent =
+    totalItems + " items";
+
+document.getElementById("dashboardInventory").textContent =
+    totalItems;
     } catch (error) {
         alert("Unable to load donations: " + error.message);
     }
