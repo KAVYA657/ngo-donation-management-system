@@ -113,7 +113,7 @@ donationForm.addEventListener("submit", async function(event) {
     }
 });
 // Add inventory
-inventoryForm.addEventListener("submit", function(event) {
+inventoryForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const name = document.getElementById("itemName").value.trim();
@@ -121,14 +121,35 @@ inventoryForm.addEventListener("submit", function(event) {
 
     if (name === "" || quantity <= 0) return;
 
-    inventory.push({ name: name, quantity: quantity });
+    try {
+        if (!auth.currentUser) {
+            alert("Please login first!");
+            return;
+        }
 
-    inventoryForm.reset();
-    displayRecords();
+        await addDoc(
+            collection(db, "users", auth.currentUser.uid, "inventory"),
+            {
+                name: name,
+                quantity: quantity,
+                createdAt: new Date()
+            }
+        );
+
+        inventory.push({ name: name, quantity: quantity });
+
+        inventoryForm.reset();
+        displayRecords();
+
+        alert("Inventory saved successfully!");
+
+    } catch (error) {
+        alert("Error saving inventory: " + error.message);
+    }
 });
 
 // Register volunteer
-volunteerForm.addEventListener("submit", function(event) {
+volunteerForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const name = document.getElementById("volunteerName").value.trim();
@@ -136,10 +157,31 @@ volunteerForm.addEventListener("submit", function(event) {
 
     if (name === "" || phone === "") return;
 
-    volunteers.push({ name: name, phone: phone });
+    try {
+        if (!auth.currentUser) {
+            alert("Please login first!");
+            return;
+        }
 
-    volunteerForm.reset();
-    displayRecords();
+        await addDoc(
+            collection(db, "users", auth.currentUser.uid, "volunteers"),
+            {
+                name: name,
+                phone: phone,
+                createdAt: new Date()
+            }
+        );
+
+        volunteers.push({ name: name, phone: phone });
+
+        volunteerForm.reset();
+        displayRecords();
+
+        alert("Volunteer saved successfully!");
+
+    } catch (error) {
+        alert("Error saving volunteer: " + error.message);
+    }
 });
 
 // Display saved records when page opens
