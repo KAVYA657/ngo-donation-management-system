@@ -1,15 +1,9 @@
-import { db, auth } from "./firebase.js";
 
-import {
-    collection,
-    addDoc,
-    getDocs
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 // Load saved records
 let donations = JSON.parse(localStorage.getItem("donations")) || [];
 let inventory = JSON.parse(localStorage.getItem("inventory")) || [];
 let volunteers = JSON.parse(localStorage.getItem("volunteers")) || [];
-let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
 // Get HTML elements
 const donationForm = document.getElementById("donationForm");
 const inventoryForm = document.getElementById("inventoryForm");
@@ -18,8 +12,7 @@ const volunteerForm = document.getElementById("volunteerForm");
 const donationList = document.getElementById("donationList");
 const inventoryList = document.getElementById("inventoryList");
 const volunteerList = document.getElementById("volunteerList");
-const expenseForm = document.getElementById("expenseForm");
-const expenseList = document.getElementById("expenseList");
+
 // Save and display all records
 function displayRecords() {
     donationList.innerHTML = "";
@@ -77,7 +70,7 @@ document.getElementById("reportVolunteers").textContent =
 }
 
 // Add donation
-donationForm.addEventListener("submit", async function(event) {
+donationForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const name = document.getElementById("donorName").value.trim();
@@ -85,35 +78,15 @@ donationForm.addEventListener("submit", async function(event) {
 
     if (name === "" || amount <= 0) return;
 
-    try {
-        if (!auth.currentUser) {
-            alert("Please login first!");
-            return;
-        }
+    donations.push({ name: name, amount: amount });
 
-        await addDoc(
-            collection(db, "users", auth.currentUser.uid, "donations"),
-            {
-                name: name,
-                amount: amount,
-                createdAt: new Date()
-            }
-        );
-
-        donations.push({ name: name, amount: amount });
-
-        donationForm.reset();
-        displayRecords();
-        displayExpenses();
-
-        alert("Donation saved successfully!");
-
-    } catch (error) {
-        alert("Error saving donation: " + error.message);
-    }
+    donationForm.reset();
+    displayRecords();
+    displayExpenses();
 });
+
 // Add inventory
-inventoryForm.addEventListener("submit", async function(event) {
+inventoryForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const name = document.getElementById("itemName").value.trim();
@@ -121,35 +94,14 @@ inventoryForm.addEventListener("submit", async function(event) {
 
     if (name === "" || quantity <= 0) return;
 
-    try {
-        if (!auth.currentUser) {
-            alert("Please login first!");
-            return;
-        }
+    inventory.push({ name: name, quantity: quantity });
 
-        await addDoc(
-            collection(db, "users", auth.currentUser.uid, "inventory"),
-            {
-                name: name,
-                quantity: quantity,
-                createdAt: new Date()
-            }
-        );
-
-        inventory.push({ name: name, quantity: quantity });
-
-        inventoryForm.reset();
-        displayRecords();
-
-        alert("Inventory saved successfully!");
-
-    } catch (error) {
-        alert("Error saving inventory: " + error.message);
-    }
+    inventoryForm.reset();
+    displayRecords();
 });
 
 // Register volunteer
-volunteerForm.addEventListener("submit", async function(event) {
+volunteerForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const name = document.getElementById("volunteerName").value.trim();
@@ -157,36 +109,21 @@ volunteerForm.addEventListener("submit", async function(event) {
 
     if (name === "" || phone === "") return;
 
-    try {
-        if (!auth.currentUser) {
-            alert("Please login first!");
-            return;
-        }
+    volunteers.push({ name: name, phone: phone });
 
-        await addDoc(
-            collection(db, "users", auth.currentUser.uid, "volunteers"),
-            {
-                name: name,
-                phone: phone,
-                createdAt: new Date()
-            }
-        );
-
-        volunteers.push({ name: name, phone: phone });
-
-        volunteerForm.reset();
-        displayRecords();
-
-        alert("Volunteer saved successfully!");
-
-    } catch (error) {
-        alert("Error saving volunteer: " + error.message);
-    }
+    volunteerForm.reset();
+    displayRecords();
 });
 
 // Display saved records when page opens
 displayRecords();
 // Expense Management
+
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+const expenseForm = document.getElementById("expenseForm");
+const expenseList = document.getElementById("expenseList");
+
 function displayExpenses() {
     expenseList.innerHTML = "";
 
@@ -221,8 +158,7 @@ document.getElementById("reportBalance").textContent =
     localStorage.setItem("expenses", JSON.stringify(expenses));
 }
 
-// Add expense
-expenseForm.addEventListener("submit", async function(event) {
+expenseForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const name = document.getElementById("expenseName").value.trim();
@@ -230,31 +166,13 @@ expenseForm.addEventListener("submit", async function(event) {
 
     if (name === "" || amount <= 0) return;
 
-    try {
-        if (!auth.currentUser) {
-            alert("Please login first!");
-            return;
-        }
+    expenses.push({
+        name: name,
+        amount: amount
+    });
 
-        await addDoc(
-            collection(db, "users", auth.currentUser.uid, "expenses"),
-            {
-                name: name,
-                amount: amount,
-                createdAt: new Date()
-            }
-        );
-
-        expenses.push({ name: name, amount: amount });
-
-        expenseForm.reset();
-        displayExpenses();
-
-        alert("Expense saved successfully!");
-
-    } catch (error) {
-        alert("Error saving expense: " + error.message);
-    }
+    expenseForm.reset();
+    displayExpenses();
 });
 
 displayExpenses();
