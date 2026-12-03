@@ -94,21 +94,23 @@
 <section id="inventory">
     <h2>Inventory Management</h2>
 
-    <input type="text" id="itemName"
-           placeholder="Enter item name" required>
+    <form id="inventoryForm">
 
-    <input type="number" id="itemQuantity"
-           placeholder="Enter quantity" min="1" required>
+        <input type="text" id="itemName"
+               placeholder="Enter item name" required>
 
-    <button type="submit">Add Item</button>
+        <input type="number" id="itemQuantity"
+               placeholder="Enter quantity" min="1" required>
 
-</>
+        <button type="submit">Add Item</button>
 
-<h3>Available Resources</h3>
+    </form>
 
-<div id="inventoryList"></div>
+    <h3>Available Resources</h3>
+
+    <div id="inventoryList"></div>
 </section>
-      <section id="volunteers">
+  <section id="volunteers">
     <h2>Volunteer Management</h2>
 
 <form id="volunteerForm">
@@ -215,7 +217,7 @@
             alert(error.message);
         }
     };
-</scrip>
+</script>
 
 </body>
 </html>
