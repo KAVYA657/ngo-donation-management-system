@@ -221,7 +221,8 @@ document.getElementById("reportBalance").textContent =
     localStorage.setItem("expenses", JSON.stringify(expenses));
 }
 
-expenseForm.addEventListener("submit", function(event) {
+// Add expense
+expenseForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const name = document.getElementById("expenseName").value.trim();
@@ -229,13 +230,31 @@ expenseForm.addEventListener("submit", function(event) {
 
     if (name === "" || amount <= 0) return;
 
-    expenses.push({
-        name: name,
-        amount: amount
-    });
+    try {
+        if (!auth.currentUser) {
+            alert("Please login first!");
+            return;
+        }
 
-    expenseForm.reset();
-    displayExpenses();
+        await addDoc(
+            collection(db, "users", auth.currentUser.uid, "expenses"),
+            {
+                name: name,
+                amount: amount,
+                createdAt: new Date()
+            }
+        );
+
+        expenses.push({ name: name, amount: amount });
+
+        expenseForm.reset();
+        displayExpenses();
+
+        alert("Expense saved successfully!");
+
+    } catch (error) {
+        alert("Error saving expense: " + error.message);
+    }
 });
 
 displayExpenses();
