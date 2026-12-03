@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Helping Hands NGO</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3efff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background: #7553a6;
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 25px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border-radius: 7px;
+        }
+
+        input {
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #7553a6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5d4088;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Helping Hands NGO</h2>
+    <button style="width:auto" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Welcome!</h2>
+        <p>Thank you for supporting our NGO.</p>
+        <p id="userEmail"></p>
+    </div>
+
+    <div class="card">
+        <h2>Donate Money</h2>
+
+        <form id="moneyForm">
+            <input type="text" id="fullName"
+                   placeholder="Full name" required>
+
+            <input type="text" id="address"
+                   placeholder="Address" required>
+
+            <input type="number" id="amount"
+                   placeholder="Donation amount (₹)"
+                   min="1" required>
+
+            <button type="submit">Donate Money</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Donate Items</h2>
+
+        <form id="itemForm">
+            <input type="text" id="itemFullName"
+                   placeholder="Full name" required>
+
+            <input type="text" id="itemAddress"
+                   placeholder="Address" required>
+
+            <input type="text" id="itemName"
+                   placeholder="Item name" required>
+
+            <input type="number" id="quantity"
+                   placeholder="Quantity" min="1" required>
+
+            <button type="submit">Donate Items</button>
+        </form>
+    </div>
+
+</div>
+
+<script type="module" src="user.js"></script>
+
+</body>
+</html>
