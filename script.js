@@ -53,13 +53,8 @@ function displayRecords() {
 
     document.getElementById("totalAmount").textContent =
         "Total Donations: ₹" + total;
-
-    document.getElementById("dashboardDonations").textContent =
-        "₹" + total;
-
     document.getElementById("dashboardInventory").textContent =
         inventory.length;
-
     document.getElementById("dashboardVolunteers").textContent =
         volunteers.length;
 // Update Reports
