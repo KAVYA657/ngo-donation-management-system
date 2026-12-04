@@ -58,12 +58,13 @@
 
     <div class="app-layout">
       <nav class="top-nav">
-    <a href="#dashboard">⌂ Dashboard</a>
-    <a href="donations.html">♡ Donations</a>
-    <a href="inventory.html">▣ Inventory</a>
-    <a href="volunteers.html">♙ Volunteers</a>
-    <a href="expenses.html">₹ Expenses</a>
-    <a href="reports.html">▤ Reports</a>
+    <button type="button" onclick="showSection('dashboard')">⌂ Dashboard</button>
+    <button type="button" onclick="showSection('donations')">♡ Donations</button>
+    <button type="button" onclick="showSection('inventory')">▣ Inventory</button>
+    <button type="button" onclick="showSection('volunteers')">♙ Volunteers</button>
+    <button type="button" onclick="showSection('expenses')">₹ Expenses</button>
+    <button type="button" onclick="showSection('reports')">▤ Reports</button>
+    <button type="button" onclick="logout()">Logout</button>
       </nav>
 
 <main class="main-content">
@@ -73,7 +74,8 @@
         <p>Manage donations, resources and volunteers from one place.</p>
     </section>
 
-    <div class="container">
+<div id="dashboardContent">
+<div class="container">
 
         <div class="card">
             <h3>Total Donations</h3>
@@ -89,40 +91,9 @@
             <h3>Volunteers</h3>
             <p id="dashboardVolunteers">0</p>
         </div>
-
+</div>
     </div>
 
-    <div class="container">
-
-        <class="card" onclick="window.location.href='donations.html'">
-            <h3>Donations</h3>
-            <div class="card" onclick="
-    document.getElementById('dashboard').style.display='none';
-    document.querySelectorAll('.container').forEach(el => el.style.display='none');
-    document.getElementById('donationsSection').style.display='block';
-">
-
-        <div class="card" onclick="window.location.href='inventory.html'">
-            <h3>Inventory</h3>
-            <p>Track available food, clothes and books.</p>
-        </div>
-
-        <div class="card" onclick="window.location.href='volunteers.html'">
-            <h3>Volunteers</h3>
-            <p>Manage volunteer information.</p>
-        </div>
-
-        <div class="card" onclick="window.location.href='expenses.html'">
-            <h3>Expenses</h3>
-            <p>Manage and view expense records.</p>
-        </div>
-
-        <div class="card" onclick="window.location.href='reports.html'">
-            <h3>Reports</h3>
-            <p>View donation and resource reports.</p>
-        </div>
-
-    </div>
 <section id="donationsSection" style="display: none;">
 
     <h2>Donation Management</h2>
@@ -152,7 +123,20 @@
 <footer>
     <p>© 2026 Helping Hands NGO</p>
 </footer>
+<script>
+function showSection(sectionName) {
+    document.getElementById("dashboardContent").style.display = "none";
+    document.getElementById("donationsSection").style.display = "none";
 
+    if (sectionName === "dashboard") {
+        document.getElementById("dashboardContent").style.display = "block";
+        document.getElementById("dashboard").style.display = "block";
+    } else {
+        document.getElementById("dashboard").style.display = "none";
+        document.getElementById(sectionName + "Section").style.display = "block";
+    }
+}
+</script>
 <script type="module" src="script.js"></script>
 <script type="module" src="donations.js"></script>
 <script type="module">
