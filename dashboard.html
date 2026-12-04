@@ -117,6 +117,106 @@
     </button>
 
 </section>
+  <section id="inventorySection" style="display: none;">
+
+    <h2>Inventory Management</h2>
+
+    <h3>Available Resources</h3>
+
+    <h2 id="totalItems">Loading...</h2>
+
+    <div id="inventoryList"></div>
+
+    <h3>Item Donation Records</h3>
+
+    <div id="itemDonationTable"></div>
+
+    <button onclick="window.print()">
+        Print / Save as PDF
+    </button>
+
+  </section>
+  <section id="volunteersSection" style="display: none;">
+
+    <h2>Volunteer Management</h2>
+
+    <h3>Register New Volunteer</h3>
+
+    <form id="volunteerForm">
+        <input type="text" id="volunteerName"
+               placeholder="Enter volunteer name" required>
+
+        <input type="tel" id="volunteerPhone"
+               placeholder="Enter phone number" required>
+
+        <button type="submit">Register Volunteer</button>
+    </form>
+
+    <h3>Registered Volunteers</h3>
+
+    <div id="volunteerList">Loading volunteers...</div>
+
+    <button onclick="window.print()">Print / Save as PDF</button>
+
+  </section>
+  <section id="expensesSection" style="display: none;">
+
+    <h2>Expense Management</h2>
+
+    <h3>Add New Expense</h3>
+
+    <form id="expenseForm">
+        <input type="text" id="expenseName"
+               placeholder="Enter expense description" required>
+
+        <input type="number" id="expenseAmount"
+               placeholder="Enter expense amount (₹)"
+               min="1" required>
+
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <h3>Expense Records</h3>
+
+    <h2 id="totalExpenses">Loading total...</h2>
+
+    <div id="expenseList">Loading expenses...</div>
+
+    <button onclick="window.print()">Print / Save as PDF</button>
+
+  </section>
+  <section id="reportsSection" style="display: none;">
+
+    <h2>Reports and Analytics</h2>
+
+    <div class="report-box">
+        <h3>Donation Summary</h3>
+        <p id="reportDonations">Loading...</p>
+    </div>
+
+    <div class="report-box">
+        <h3>Inventory Summary</h3>
+        <p id="reportInventory">Loading...</p>
+    </div>
+
+    <div class="report-box">
+        <h3>Volunteer Summary</h3>
+        <p id="reportVolunteers">Loading...</p>
+    </div>
+
+    <div class="report-box">
+        <h3>Expense Summary</h3>
+        <p id="reportExpenses">Loading...</p>
+    </div>
+
+    <div class="report-box">
+        <h3>Remaining Balance</h3>
+        <p id="reportBalance">Loading...</p>
+    </div>
+
+    <button onclick="window.print()">Print / Save as PDF</button>
+
+  </section>
 </main>
 </div>
 
@@ -127,7 +227,10 @@
 function showSection(sectionName) {
     document.getElementById("dashboardContent").style.display = "none";
     document.getElementById("donationsSection").style.display = "none";
-
+    document.getElementById("inventorySection").style.display = "none";
+    document.getElementById("volunteersSection").style.display = "none";
+    document.getElementById("expensesSection").style.display = "none";
+  document.getElementById("reportsSection").style.display = "none";
     if (sectionName === "dashboard") {
         document.getElementById("dashboardContent").style.display = "block";
         document.getElementById("dashboard").style.display = "block";
@@ -139,6 +242,10 @@ function showSection(sectionName) {
 </script>
 <script type="module" src="script.js"></script>
 <script type="module" src="donations.js"></script>
+  <script type="module" src="inventory.js"></script>
+  <script type="module" src="volunteers.js"></script>
+  <script type="module" src="expenses.js"></script>
+  <script type="module" src="reports.js"></script>
 <script type="module">
     import { auth } from "./firebase.js";
     import { signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
