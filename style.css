@@ -577,3 +577,45 @@ section {
     margin-left: 0 !important;
     margin-right: auto !important;
 }
+#donationTable {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#donationTable table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#donationTable th,
+#donationTable td {
+    border: 1px solid #7651A8;
+    padding: 12px;
+    text-align: left;
+}
+
+#donationTable th {
+    background: #7651A8;
+    color: white;
+}
+
+#donationTable tr:nth-child(even) {
+    background: #F1EAF9;
+}
+@media print {
+    button {
+        display: none;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    #donationTable th {
+        background: #7651A8 !important;
+        color: white !important;
+        print-color-adjust: exact;
+    }
+}
