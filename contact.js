@@ -30,6 +30,6 @@ contactForm.addEventListener("submit", async function(event) {
 
     } catch (error) {
         console.error(error);
-        alert("Unable to send message. Please try again.");
+        alert("Error: " + error.message);
     }
 });
