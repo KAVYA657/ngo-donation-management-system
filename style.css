@@ -335,7 +335,7 @@ form button {
 }
 
 .main-content section h2 {
-    color: #7651A8;
+    color: #FFFFFF;
     font-size: 22px;
     padding-bottom: 12px;
     border-bottom: 2px solid #E9DDF7;
@@ -774,4 +774,7 @@ section {
 .report-box p {
     font-size: 18px;
     font-weight: bold;
+}
+#dashboard h2 {
+    color: white !important;
 }
