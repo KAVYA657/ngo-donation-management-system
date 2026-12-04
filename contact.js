@@ -10,7 +10,7 @@ const contactForm = document.getElementById("contactForm");
 
 contactForm.addEventListener("submit", async function(event) {
     event.preventDefault();
-
+alert("Button clicked!");
     const name = document.getElementById("name").value.trim();
     const email = document.getElementById("email").value.trim();
     const subject = document.getElementById("subject").value.trim();
