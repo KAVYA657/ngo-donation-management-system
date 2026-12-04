@@ -17,6 +17,7 @@ alert("Button clicked!");
     const message = document.getElementById("message").value.trim();
 
     try {
+      alert("Connecting to Firebase...");
         await addDoc(collection(db, "messages"), {
             name: name,
             email: email,
