@@ -619,3 +619,47 @@ section {
         print-color-adjust: exact;
     }
 }
+#itemDonationTable {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#itemDonationTable table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#itemDonationTable th,
+#itemDonationTable td {
+    border: 1px solid #7651A8;
+    padding: 12px;
+    text-align: left;
+}
+
+#itemDonationTable th {
+    background: #7651A8;
+    color: white;
+}
+
+#itemDonationTable tr:nth-child(even) {
+    background: #F1EAF9;
+}
+@media print {
+    #itemDonationTable table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+    }
+
+    #itemDonationTable th,
+    #itemDonationTable td {
+        border: 1px solid black !important;
+        padding: 10px !important;
+        color: black !important;
+    }
+
+    #itemDonationTable th {
+        background: #eeeeee !important;
+        print-color-adjust: exact;
+    }
+}
