@@ -711,3 +711,51 @@ section {
         display: none;
     }
 }
+#expenseList {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#expenseList table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#expenseList th,
+#expenseList td {
+    border: 1px solid #7651A8;
+    padding: 12px;
+    text-align: left;
+}
+
+#expenseList th {
+    background: #7651A8;
+    color: white;
+}
+
+#expenseList tr:nth-child(even) {
+    background: #F1EAF9;
+}
+@media print {
+    #expenseList table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    #expenseList th,
+    #expenseList td {
+        border: 1px solid black !important;
+        padding: 10px !important;
+        color: black !important;
+    }
+
+    #expenseList th {
+        background: #eeeeee !important;
+        print-color-adjust: exact;
+    }
+
+    button {
+        display: none;
+    }
+}
