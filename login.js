@@ -35,7 +35,7 @@ window.login = async function () {
         if (adminSnap.exists() && adminSnap.data().role === "admin") {
 
             alert("Admin login successful!");
-            window.location.href = "index.html";
+            window.location.href = "dashboard.html";
 
         } else {
 
