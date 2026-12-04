@@ -94,10 +94,13 @@
 
     <div class="container">
 
-        <div class="card" onclick="window.location.href='donations.html'">
+        < class="card" onclick="window.location.href='donations.html'">
             <h3>Donations</h3>
-            <p>Manage donations and donor records.</p>
-        </div>
+            <div class="card" onclick="
+    document.getElementById('dashboard').style.display='none';
+    document.querySelectorAll('.container').forEach(el => el.style.display='none');
+    document.getElementById('donationsSection').style.display='block';
+">
 
         <div class="card" onclick="window.location.href='inventory.html'">
             <h3>Inventory</h3>
@@ -120,7 +123,29 @@
         </div>
 
     </div>
+<section id="donationsSection" style="display: none;">
 
+    <h2>Donation Management</h2>
+
+    <h3>Money Donation Records</h3>
+
+    <h2 id="totalAmount">Loading total...</h2>
+
+    <div id="donationTable"></div>
+
+    <button onclick="window.print()">
+        🖨 Print / Save as PDF
+    </button>
+
+    <button onclick="
+        document.getElementById('donationsSection').style.display='none';
+        document.getElementById('dashboard').style.display='block';
+        document.querySelectorAll('.container').forEach(el => el.style.display='grid');
+    ">
+        Back to Dashboard
+    </button>
+
+</section>
 </main>
 </div>
 
@@ -129,7 +154,7 @@
 </footer>
 
 <script type="module" src="script.js"></script>
-
+<script type="module" src="donations.js"></script>
 <script type="module">
     import { auth } from "./firebase.js";
     import { signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
