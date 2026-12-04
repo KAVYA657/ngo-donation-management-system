@@ -663,3 +663,51 @@ section {
         print-color-adjust: exact;
     }
 }
+#volunteerList {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#volunteerList table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#volunteerList th,
+#volunteerList td {
+    border: 1px solid #7651A8;
+    padding: 12px;
+    text-align: left;
+}
+
+#volunteerList th {
+    background: #7651A8;
+    color: white;
+}
+
+#volunteerList tr:nth-child(even) {
+    background: #F1EAF9;
+}
+@media print {
+    #volunteerList table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    #volunteerList th,
+    #volunteerList td {
+        border: 1px solid black !important;
+        padding: 10px !important;
+        color: black !important;
+    }
+
+    #volunteerList th {
+        background: #eeeeee !important;
+        print-color-adjust: exact;
+    }
+
+    button {
+        display: none;
+    }
+}
