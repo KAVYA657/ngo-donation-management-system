@@ -15,9 +15,10 @@ alert("Button clicked!");
     const email = document.getElementById("email").value.trim();
     const subject = document.getElementById("subject").value.trim();
     const message = document.getElementById("message").value.trim();
-
+alert("All form fields loaded!");
     try {
       alert("Connecting to Firebase...");
+      
         await addDoc(collection(db, "messages"), {
             name: name,
             email: email,
