@@ -3,14 +3,14 @@ import { auth, db } from "./firebase.js";
 
 import {
     onAuthStateChanged,
-    signOut
+    signOut  
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
     collection,
-    addDoc
+    addDoc,
+    getDocs
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
 // Check login
 onAuthStateChanged(auth, function(user) {
 
@@ -21,6 +21,7 @@ onAuthStateChanged(auth, function(user) {
 
     document.getElementById("userEmail").textContent =
         "Logged in as: " + user.email;
+  loadMyDonations(user);
 
 });
 
@@ -111,3 +112,114 @@ document.getElementById("itemForm").addEventListener("submit", async function(ev
     }
 
 });
+// Load user's donation records
+async function loadMyDonations(user) {
+
+    const donationSnapshot = await getDocs(
+        collection(db, "users", user.uid, "donations")
+    );
+
+    let donationHTML = `
+    <div class="table-wrapper">
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Amount</th>
+        </tr>
+`;
+
+donationSnapshot.forEach((doc) => {
+    const data = doc.data();
+
+    donationHTML += `
+        <tr>
+            <td>${data.name}</td>
+            <td>${data.address}</td>
+            <td>₹${data.amount}</td>
+        </tr>
+    `;
+});
+
+donationHTML += `
+    </table>
+    </div>
+`;
+
+document.getElementById("myDonationTable").innerHTML = donationHTML;
+
+    const itemSnapshot = await getDocs(
+        collection(db, "users", user.uid, "itemDonations")
+    );
+
+    let itemHTML = `
+    <div class="table-wrapper">
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Item</th>
+            <th>Quantity</th>
+        </tr>
+`;
+
+itemSnapshot.forEach((doc) => {
+    const data = doc.data();
+
+    itemHTML += `
+        <tr>
+            <td>${data.name}</td>
+            <td>${data.address}</td>
+            <td>${data.itemName}</td>
+            <td>${data.quantity}</td>
+        </tr>
+    `;
+});
+
+itemHTML += `
+    </table>
+    </div>
+`;
+
+document.getElementById("myInventoryTable").innerHTML = itemHTML;
+}
+window.printMyDonations = function() {
+    printOnly("myDonationsSection");
+};
+
+window.printMyInventory = function() {
+    printOnly("myInventorySection");
+};
+
+function printOnly(sectionId) {
+    const content = document.getElementById(sectionId).innerHTML;
+    const printWindow = window.open("", "_blank");
+
+    printWindow.document.write(`
+        <html>
+        <head>
+            <title>Helping Hands NGO Report</title>
+            <style>
+                body { font-family: Arial; padding: 20px; }
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+                th, td {
+                    border: 1px solid #333;
+                    padding: 10px;
+                    text-align: left;
+                }
+                th { background: #eee; }
+                button { display: none; }
+            </style>
+        </head>
+        <body>
+            ${content}
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+    printWindow.print();
+};

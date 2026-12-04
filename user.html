@@ -58,6 +58,26 @@
         button:hover {
             background: #5d4088;
         }
+      table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: #7553a6;
+    color: white;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
     </style>
 </head>
 
@@ -115,7 +135,25 @@
     </div>
 
 </div>
+<div class="card" id="myDonationsSection">
+    <h2>My Donations</h2>
 
+    <div id="myDonationTable"></div>
+
+    <button onclick="printMyDonations()">
+        Print / Save as PDF
+    </button>
+</div>
+
+<div class="card" id="myInventorySection">
+    <h2>My Inventory</h2>
+
+    <div id="myInventoryTable"></div>
+
+    <button onclick="printMyInventory()">
+        Print / Save as PDF
+    </button>
+</div>
 <script type="module" src="user.js"></script>
 
 </body>
