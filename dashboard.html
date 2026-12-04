@@ -67,136 +67,61 @@
       </nav>
 
 <main class="main-content">
-      <section id="dashboard">
-    <h2>Welcome to Helping Hands NGO</h2>
-    <p>Manage donations, resources and volunteers from one place.</p>
-      </section>
 
-<div class="container">
+    <section id="dashboard">
+        <h2>Welcome to Helping Hands NGO</h2>
+        <p>Manage donations, resources and volunteers from one place.</p>
+    </section>
 
-    <div class="card">
-        <h3>Total Donations</h3>
-        <p id="dashboardDonations">₹0</p>
-    </div>
-    <div class="card">
-        <h3>Inventory Items</h3>
-        <p id="dashboardInventory">0</p>
-    </div>
+    <div class="container">
 
-    <div class="card">
-        <h3>Volunteers</h3>
-        <p id="dashboardVolunteers">0</p>
-    </div>
-</div>
-</section>
-      <section id="donations">
-    <h2>Donation Records</h2>
-
-    <h3 id="totalAmount">Total User Money Donations: ₹0</h3>
-
-    <h3>User Money Donations</h3>
-        <button class="pdf-btn" onclick="downloadMoneyPDF()">
-    🖨️
-        </button>
-    <div id="userDonationTable"></div>
-      </section>
-<section id="inventory">
-    <h2>Inventory Management</h2>
-    <h3>Available Resources</h3>
-<h3>User Item Donations</h3>
-  <button class="pdf-btn" onclick="downloadItemPDF()">
-    🖨️
-  </button>
-<div id="userItemTable"></div>
-    <div id="inventoryList"></div>
-</section>
-  <section id="volunteers">
-    <h2>Volunteer Management</h2>
-
-<form id="volunteerForm">
-
-    <input type="text" id="volunteerName"
-           placeholder="Enter volunteer name" required>
-
-    <input type="tel" id="volunteerPhone"
-           placeholder="Enter phone number" required>
-
-    <button type="submit">Register Volunteer</button>
-
-</form>
-
-<h3>Registered Volunteers</h3>
-
-<div id="volunteerList"></div>
-      </section>
-      <section id="expenses">
-    <h2>Expense Management</h2>
-
-<form id="expenseForm">
-
-    <input type="text" id="expenseName"
-           placeholder="Enter expense description" required>
-
-    <input type="number" id="expenseAmount"
-           placeholder="Enter expense amount (₹)"
-           min="1" required>
-
-    <button type="submit">Add Expense</button>
-
-</form>
-
-<h3>Expense Records</h3>
-
-<div id="expenseList"></div>
-      </section>
-
-<h3 id="totalExpenses">Total Expenses: ₹0</h3>
-
-<h3 id="remainingBalance">Remaining Balance: ₹0</h3>
-      <h2>Reports</h2>
-
-<div class="card">
-    <h3>Donation Summary</h3>
-    <p id="reportDonations">₹0</p>
-
-    <h3>Inventory Summary</h3>
-    <p id="reportInventory">0 items</p>
-
-    <h3>Volunteer Summary</h3>
-    <p id="reportVolunteers">0 volunteers</p>
-<h3>Expense Summary</h3>
-<p id="reportExpenses">₹0</p>
-
-<h3>Remaining Balance</h3>
-<p id="reportBalance">₹0</p>
-</div>
-</section>
-</div>
-        <div class="container">
-
-            <div class="card" onclick="document.getElementById('donations').scrollIntoView({behavior:'smooth'})">
-    <h3>Donations</h3>
-    <p>Manage donations and donor records.</p>
-            </div>
-
-            <div class="card" onclick="document.getElementById('inventory').scrollIntoView({behavior:'smooth'})">
-    <h3>Inventory</h3>
-    <p>Track available food, clothes and books.</p>
-            </div>
-
-            <div class="card" onclick="document.getElementById('volunteerForm').scrollIntoView({behavior:'smooth'})">
-    <h3>Volunteers</h3>
-    <p>Manage volunteer information.</p>
-            </div>
-
-            <div class="card" onclick="document.getElementById('reportDonations').scrollIntoView({behavior:'smooth'})">
-    <section id="reports">
-    <h2>Reports and Analytics</h2>
-    <p>View donation and resource reports.</p>
-            </div>
-
+        <div class="card">
+            <h3>Total Donations</h3>
+            <p id="dashboardDonations">₹0</p>
         </div>
-      </main>
+
+        <div class="card">
+            <h3>Inventory Items</h3>
+            <p id="dashboardInventory">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Volunteers</h3>
+            <p id="dashboardVolunteers">0</p>
+        </div>
+
+    </div>
+
+    <div class="container">
+
+        <div class="card" onclick="window.location.href='donations.html'">
+            <h3>Donations</h3>
+            <p>Manage donations and donor records.</p>
+        </div>
+
+        <div class="card" onclick="window.location.href='inventory.html'">
+            <h3>Inventory</h3>
+            <p>Track available food, clothes and books.</p>
+        </div>
+
+        <div class="card" onclick="window.location.href='volunteers.html'">
+            <h3>Volunteers</h3>
+            <p>Manage volunteer information.</p>
+        </div>
+
+        <div class="card" onclick="window.location.href='expenses.html'">
+            <h3>Expenses</h3>
+            <p>Manage and view expense records.</p>
+        </div>
+
+        <div class="card" onclick="window.location.href='reports.html'">
+            <h3>Reports</h3>
+            <p>View donation and resource reports.</p>
+        </div>
+
+    </div>
+
+</main>
 </div>
 
 <footer>
