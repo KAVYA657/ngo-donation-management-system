@@ -10,7 +10,18 @@
 
     <h1>Helping Hands NGO</h1>
     <h2>Expense Management</h2>
+<h3>Add New Expense</h3>
 
+<form id="expenseForm">
+    <input type="text" id="expenseName"
+           placeholder="Enter expense description" required>
+
+    <input type="number" id="expenseAmount"
+           placeholder="Enter expense amount (₹)"
+           min="1" required>
+
+    <button type="submit">Add Expense</button>
+</form>
     <h3>Expense Records</h3>
 
     <h2 id="totalExpenses">Loading total...</h2>

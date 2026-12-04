@@ -1,4 +1,3 @@
-
 import { auth, db } from "./firebase.js";
 
 import {
@@ -8,15 +7,62 @@ import {
 import {
     collection,
     getDocs,
+    addDoc,
+    serverTimestamp,
     doc,
     getDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const expenseList = document.getElementById("expenseList");
+const expenseForm = document.getElementById("expenseForm");
 const totalExpenses = document.getElementById("totalExpenses");
 
-onAuthStateChanged(auth, async function(user) {
+async function loadExpenses(user) {
+    const snapshot = await getDocs(
+        collection(db, "users", user.uid, "expenses")
+    );
 
+    let total = 0;
+
+    const table = document.createElement("table");
+    const header = document.createElement("tr");
+
+    ["Expense Description", "Amount (₹)"].forEach(function(item) {
+        const th = document.createElement("th");
+        th.textContent = item;
+        header.appendChild(th);
+    });
+
+    table.appendChild(header);
+
+    snapshot.forEach(function(docSnap) {
+        const data = docSnap.data();
+        const amount = Number(data.amount || 0);
+        total += amount;
+
+        const row = document.createElement("tr");
+
+        [data.name || "", amount].forEach(function(value) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        table.appendChild(row);
+    });
+
+    totalExpenses.textContent = "Total Expenses: ₹" + total;
+
+    expenseList.replaceChildren();
+
+    if (snapshot.empty) {
+        expenseList.textContent = "No expenses recorded yet.";
+    } else {
+        expenseList.appendChild(table);
+    }
+}
+
+onAuthStateChanged(auth, async function(user) {
     if (!user) {
         window.location.href = "login.html";
         return;
@@ -31,54 +77,41 @@ onAuthStateChanged(auth, async function(user) {
             return;
         }
 
-        const snapshot = await getDocs(
-            collection(db, "users", user.uid, "expenses")
-        );
+        await loadExpenses(user);
 
-        const table = document.createElement("table");
-        const header = document.createElement("tr");
+        expenseForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
 
-        ["Expense Description", "Amount"].forEach(function(item) {
-            const th = document.createElement("th");
-            th.textContent = item;
-            header.appendChild(th);
+            const name = document.getElementById("expenseName").value.trim();
+            const amount = Number(document.getElementById("expenseAmount").value);
+
+            if (!name || amount <= 0) {
+                alert("Enter a valid expense.");
+                return;
+            }
+
+            try {
+                await addDoc(
+                    collection(db, "users", user.uid, "expenses"),
+                    {
+                        name: name,
+                        amount: amount,
+                        createdAt: serverTimestamp()
+                    }
+                );
+
+                expenseForm.reset();
+                await loadExpenses(user);
+
+                alert("Expense added successfully!");
+
+            } catch(error) {
+                alert("Error: " + error.message);
+            }
         });
 
-        table.appendChild(header);
-
-        let total = 0;
-
-        snapshot.forEach(function(docSnap) {
-            const data = docSnap.data();
-            const amount = Number(data.amount || 0);
-
-            total += amount;
-
-            const row = document.createElement("tr");
-
-            [
-                data.name || "",
-                "₹" + amount
-            ].forEach(function(value) {
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
-            });
-
-            table.appendChild(row);
-        });
-
-        totalExpenses.textContent = "Total Expenses: ₹" + total;
-
-        if (snapshot.empty) {
-            expenseList.textContent = "No expenses recorded yet.";
-        } else {
-            expenseList.replaceChildren(table);
-        }
-
-    } catch (error) {
+    } catch(error) {
         console.error(error);
-        expenseList.textContent =
-            "Unable to load expenses. Please try again.";
+        expenseList.textContent = "Unable to load expenses.";
     }
 });
