@@ -759,3 +759,19 @@ section {
         display: none;
     }
 }
+.report-box {
+    background: #F1EAF9;
+    border: 1px solid #D8C9EB;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+.report-box h3 {
+    color: #60408D;
+}
+
+.report-box p {
+    font-size: 18px;
+    font-weight: bold;
+}
