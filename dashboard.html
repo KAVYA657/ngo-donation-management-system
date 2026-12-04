@@ -1,24 +1,228 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Helping Hands NGO - Dashboard</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  
+<script type="module">
+    import { auth, db } from "./firebase.js";
 
-    <h1>Helping Hands NGO</h1>
-    <h2>Donation and Resource Management System</h2>
+    import {
+        onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-    <p>Welcome! You have successfully logged in.</p>
+    import {
+        doc,
+        getDoc
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-    <button onclick="logout()">Logout</button>
+    onAuthStateChanged(auth, async (user) => {
 
-    <script>
-        function logout() {
+        if (!user) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        try {
+            const adminRef = doc(db, "admins", user.uid);
+            const adminSnap = await getDoc(adminRef);
+
+            if (!adminSnap.exists() ||
+                adminSnap.data().role !== "admin") {
+                window.location.href = "user.html";
+            }
+
+        } catch (error) {
+            alert("Unable to verify admin access. Please try again.");
             window.location.href = "login.html";
         }
-    </script>
 
+    });
+</script>
+
+    <title>NGO Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+    <header style="position: relative; padding: 25px 15px; text-align: center;">
+
+    <button onclick="logout()" class="logout-btn"
+        style="position: absolute; top: 10px; right: 10px;">
+        Logout
+    </button>
+
+    <h1 style="text-align: center; margin-top: 35px;">
+        Helping Hands NGO
+    </h1>
+
+    </header>
+
+    <div class="app-layout">
+
+<aside class="sidebar">
+    <h2>Helping Hands</h2>
+
+    <nav>
+    <a href="#dashboard">⌂ Dashboard</a>
+    <a href="#donations">♡ Donations</a>
+    <a href="#inventory">▣ Inventory</a>
+    <a href="#volunteers">♙ Volunteers</a>
+    <a href="#expenses">₹ Expenses</a>
+    <a href="#reports">▤ Reports</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+      <section id="dashboard">
+    <h2>Welcome to Helping Hands NGO</h2>
+    <p>Manage donations, resources and volunteers from one place.</p>
+      </section>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Total Donations</h3>
+        <p id="dashboardDonations">₹0</p>
+    </div>
+    <div class="card">
+        <h3>Inventory Items</h3>
+        <p id="dashboardInventory">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Volunteers</h3>
+        <p id="dashboardVolunteers">0</p>
+    </div>
+</div>
+</section>
+      <section id="donations">
+    <h2>Donation Records</h2>
+
+    <h3 id="totalAmount">Total User Money Donations: ₹0</h3>
+
+    <h3>User Money Donations</h3>
+        <button class="pdf-btn" onclick="downloadMoneyPDF()">
+    🖨️
+        </button>
+    <div id="userDonationTable"></div>
+      </section>
+<section id="inventory">
+    <h2>Inventory Management</h2>
+    <h3>Available Resources</h3>
+<h3>User Item Donations</h3>
+  <button class="pdf-btn" onclick="downloadItemPDF()">
+    🖨️
+  </button>
+<div id="userItemTable"></div>
+    <div id="inventoryList"></div>
+</section>
+  <section id="volunteers">
+    <h2>Volunteer Management</h2>
+
+<form id="volunteerForm">
+
+    <input type="text" id="volunteerName"
+           placeholder="Enter volunteer name" required>
+
+    <input type="tel" id="volunteerPhone"
+           placeholder="Enter phone number" required>
+
+    <button type="submit">Register Volunteer</button>
+
+</form>
+
+<h3>Registered Volunteers</h3>
+
+<div id="volunteerList"></div>
+      </section>
+      <section id="expenses">
+    <h2>Expense Management</h2>
+
+<form id="expenseForm">
+
+    <input type="text" id="expenseName"
+           placeholder="Enter expense description" required>
+
+    <input type="number" id="expenseAmount"
+           placeholder="Enter expense amount (₹)"
+           min="1" required>
+
+    <button type="submit">Add Expense</button>
+
+</form>
+
+<h3>Expense Records</h3>
+
+<div id="expenseList"></div>
+      </section>
+
+<h3 id="totalExpenses">Total Expenses: ₹0</h3>
+
+<h3 id="remainingBalance">Remaining Balance: ₹0</h3>
+      <h2>Reports</h2>
+
+<div class="card">
+    <h3>Donation Summary</h3>
+    <p id="reportDonations">₹0</p>
+
+    <h3>Inventory Summary</h3>
+    <p id="reportInventory">0 items</p>
+
+    <h3>Volunteer Summary</h3>
+    <p id="reportVolunteers">0 volunteers</p>
+<h3>Expense Summary</h3>
+<p id="reportExpenses">₹0</p>
+
+<h3>Remaining Balance</h3>
+<p id="reportBalance">₹0</p>
+</div>
+</section>
+</div>
+        <div class="container">
+
+            <div class="card" onclick="document.getElementById('donations').scrollIntoView({behavior:'smooth'})">
+    <h3>Donations</h3>
+    <p>Manage donations and donor records.</p>
+            </div>
+
+            <div class="card" onclick="document.getElementById('inventory').scrollIntoView({behavior:'smooth'})">
+    <h3>Inventory</h3>
+    <p>Track available food, clothes and books.</p>
+            </div>
+
+            <div class="card" onclick="document.getElementById('volunteerForm').scrollIntoView({behavior:'smooth'})">
+    <h3>Volunteers</h3>
+    <p>Manage volunteer information.</p>
+            </div>
+
+            <div class="card" onclick="document.getElementById('reportDonations').scrollIntoView({behavior:'smooth'})">
+    <section id="reports">
+    <h2>Reports and Analytics</h2>
+    <p>View donation and resource reports.</p>
+            </div>
+
+        </div>
+      </main>
+</div>
+
+<footer>
+    <p>© 2026 Helping Hands NGO</p>
+</footer>
+
+<script type="module" src="script.js"></script>
+
+<script type="module">
+    import { auth } from "./firebase.js";
+    import { signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    window.logout = async function () {
+        try {
+            await signOut(auth);
+            window.location.href = "login.html";
+        } catch (error) {
+            alert("Logout failed: " + error.message);
+        }
+    };
+</script>
 </body>
 </html>
+
