@@ -1,4 +1,3 @@
-
 import { auth, db } from "./firebase.js";
 
 import {
@@ -11,6 +10,17 @@ import {
     addDoc,
     getDocs
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+window.showSection = function(sectionId) {
+    document.querySelectorAll(".page-section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    const selectedSection = document.getElementById(sectionId);
+
+    if (selectedSection) {
+        selectedSection.classList.add("active");
+    }
+};
 // Check login
 onAuthStateChanged(auth, function(user) {
 
@@ -21,7 +31,13 @@ onAuthStateChanged(auth, function(user) {
 
     document.getElementById("userEmail").textContent =
         "Logged in as: " + user.email;
-  loadMyDonations(user);
+  loadMyDonations(user).catch(error => {
+    document.getElementById("myDonationTable").textContent =
+        "Error loading donations: " + error.message;
+
+    document.getElementById("myInventoryTable").textContent =
+        "Error loading inventory: " + error.message;
+});
 
 });
 

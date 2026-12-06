@@ -78,25 +78,127 @@ th {
 .table-wrapper {
     overflow-x: auto;
 }
+      
+/* User Dashboard Navigation */
+.nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 1100px;
+}
+
+.nav-menu button {
+    width: auto;
+    flex: 1;
+    min-width: 120px;
+}
+
+/* Dashboard Sections */
+.page-section {
+    display: none;
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+.page-section.active {
+    display: block;
+}
+
+/* Summary Cards */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.summary-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.summary-card h3 {
+    color: #7553a6;
+    margin-top: 0;
+}
+
+.summary-card p {
+    font-size:14px;
+    font-weight:normal;
+    line-height:1.5;
+}
+
+@media (max-width: 500px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
     </style>
 </head>
 
 <body>
 
-<header>
-    <h2>Helping Hands NGO</h2>
-    <button style="width:auto" onclick="logout()">Logout</button>
-</header>
+  </header>
+
+<nav class="nav-menu">
+    <button onclick="showSection('dashboardSection')">
+        Dashboard
+    </button>
+
+    <button onclick="showSection('moneySection')">
+        Donate Money
+    </button>
+
+    <button onclick="showSection('itemsSection')">
+        Donate Items
+    </button>
+
+    <button onclick="showSection('myDonationsSection')">
+        My Donations
+    </button>
+
+    <button onclick="showSection('myInventorySection')">
+        My Inventory
+    </button>
+
+    <button onclick="showSection('helpSection')">
+        Help Requests
+    </button>
+</nav>
 
 <div class="container">
 
+  
+<section id="dashboardSection" class="page-section active">
+
     <div class="card">
-        <h2>Welcome!</h2>
-        <p>Thank you for supporting our NGO.</p>
+        <h2>Welcome to Helping Hands NGO!</h2>
+        <p>Thank you for being part of our mission to help people in need.</p>
         <p id="userEmail"></p>
     </div>
 
-    <div class="card">
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <h3>Donate Money</h3>
+            <p>Support people in need through financial contributions.</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Donate Items</h3>
+            <p>Contribute useful items such as food, clothes and books.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <section id="moneySection" class="page-section">
+<div class="card">
         <h2>Donate Money</h2>
 
         <form id="moneyForm">
@@ -112,9 +214,11 @@ th {
 
             <button type="submit">Donate Money</button>
         </form>
-    </div>
+</div>
+    </section>
 
-    <div class="card">
+    <section id="itemsSection" class="page-section">
+<div class="card">
         <h2>Donate Items</h2>
 
         <form id="itemForm">
@@ -133,9 +237,10 @@ th {
             <button type="submit">Donate Items</button>
         </form>
     </div>
-
-</div>
-<div class="card" id="myDonationsSection">
+</section>
+  
+<section id="myDonationsSection" class="page-section">
+<div class="card">
     <h2>My Donations</h2>
 
     <div id="myDonationTable"></div>
@@ -144,8 +249,9 @@ th {
         Print / Save as PDF
     </button>
 </div>
-
-<div class="card" id="myInventorySection">
+</section>
+<section id="myInventorySection" class="page-section">
+<div class="card">
     <h2>My Inventory</h2>
 
     <div id="myInventoryTable"></div>
@@ -154,6 +260,14 @@ th {
         Print / Save as PDF
     </button>
 </div>
+</section>
+  <section id="helpSection" class="page-section">
+    <div class="card">
+        <h2>Help Requests</h2>
+        <p>Submit a request for assistance from Helping Hands NGO.</p>
+        <p>This feature is under development.</p>
+    </div>
+  </section>
 <script type="module" src="user.js"></script>
 
 </body>
