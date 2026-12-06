@@ -216,6 +216,9 @@ window.printMyInventory = function() {
 };
 
 function printOnly(sectionId) {
+  window.printMyHelpRequests = function() {
+    printOnly("myHelpRequestsSection");
+};
     const content = document.getElementById(sectionId).innerHTML;
     const printWindow = window.open("", "_blank");
 
