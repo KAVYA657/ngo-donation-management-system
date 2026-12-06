@@ -276,11 +276,50 @@ th {
 </section>
   <section id="helpSection" class="page-section">
     <div class="card">
-        <h2>Help Requests</h2>
-        <p>Submit a request for assistance from Helping Hands NGO.</p>
-        <p>This feature is under development.</p>
+        <h2>Submit a Help Request</h2>
+        <p>Tell us what assistance you need.</p>
+
+        <form id="helpRequestForm">
+
+            <input type="text"
+                id="applicantName"
+                placeholder="Applicant Name / NGO Name"
+                required>
+
+            <input type="tel"
+                id="requestPhone"
+                placeholder="Phone Number"
+                required>
+
+            <input type="text"
+                id="requestAddress"
+                placeholder="Full Address"
+                required>
+
+            <input type="email"
+                id="requestEmail"
+                placeholder="Email (Optional)">
+
+            <select id="requestType" required>
+                <option value="">Select Request Type</option>
+                <option value="Inventory">Inventory</option>
+                <option value="Scholarship">Scholarship</option>
+                <option value="Donation">Donation</option>
+            </select>
+
+            <textarea
+                id="requestDescription"
+                placeholder="Describe the help you need..."
+                rows="5"
+                required></textarea>
+
+            <button type="submit">
+                Submit Help Request
+            </button>
+
+        </form>
     </div>
-  </section>
+</section>
 <script type="module" src="user.js"></script>
 
 </body>

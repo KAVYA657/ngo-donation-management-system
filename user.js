@@ -239,3 +239,45 @@ function printOnly(sectionId) {
     printWindow.document.close();
     printWindow.print();
 };
+// Submit Help Request
+const helpRequestForm = document.getElementById("helpRequestForm");
+
+if (helpRequestForm) {
+    helpRequestForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const user = auth.currentUser;
+
+        if (!user) {
+            alert("Please log in first.");
+            return;
+        }
+
+        const applicantName = document.getElementById("applicantName").value.trim();
+        const phone = document.getElementById("requestPhone").value.trim();
+        const address = document.getElementById("requestAddress").value.trim();
+        const email = document.getElementById("requestEmail").value.trim();
+        const requestType = document.getElementById("requestType").value;
+        const description = document.getElementById("requestDescription").value.trim();
+
+        try {
+            await addDoc(collection(db, "helpRequests"), {
+                userId: user.uid,
+                applicantName: applicantName,
+                phone: phone,
+                address: address,
+                email: email,
+                requestType: requestType,
+                description: description,
+                status: "Pending",
+                createdAt: new Date()
+            });
+
+            alert("Help request submitted successfully!");
+            helpRequestForm.reset();
+
+        } catch (error) {
+            alert("Error submitting request: " + error.message);
+        }
+    });
+}
