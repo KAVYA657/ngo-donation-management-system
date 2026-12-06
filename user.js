@@ -43,7 +43,10 @@ onAuthStateChanged(auth, function(user) {
     document.getElementById("myInventoryTable").textContent =
         "Error loading inventory: " + error.message;
 });
-
+loadMyHelpRequests(user).catch(error => {
+    document.getElementById("myHelpRequestsList").textContent =
+        "Error loading help requests: " + error.message;
+});
 });
 
 // Logout
@@ -387,3 +390,43 @@ window.printMyHelpRequests = function() {
     printWindow.document.close();
     printWindow.print();
 };
+async function loadMyHelpRequests(user) {
+    const container = document.getElementById("myHelpRequestsList");
+
+    container.textContent = "Loading your requests...";
+
+    const q = query(
+        collection(db, "helpRequests"),
+        where("userId", "==", user.uid)
+    );
+
+    const snapshot = await getDocs(q);
+
+    container.replaceChildren();
+
+    if (snapshot.empty) {
+        container.textContent = "You have not submitted any help requests yet.";
+        return;
+    }
+
+    snapshot.forEach(function(requestDoc) {
+        const data = requestDoc.data();
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = data.requestType + " Request";
+        card.appendChild(heading);
+
+        const description = document.createElement("p");
+        description.textContent = "Description: " + data.description;
+        card.appendChild(description);
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + data.status;
+        card.appendChild(status);
+
+        container.appendChild(card);
+    });
+}
