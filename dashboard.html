@@ -59,6 +59,7 @@
     <button type="button" onclick="showSection('volunteers')">♙ Volunteers</button>
     <button type="button" onclick="showSection('expenses')">₹ Expenses</button>
     <button type="button" onclick="showSection('reports')">▤ Reports</button>
+    <button type="button" onclick="showSection('helpRequests')">📩 Help Requests</button>
     <button type="button" onclick="logout()">Logout</button>
       </nav>
 
@@ -212,6 +213,15 @@
     <button onclick="window.print()">Print / Save as PDF</button>
 
   </section>
+  <section id="helpRequestsSection" style="display: none;">
+
+    <h2>Help Requests Management</h2>
+
+    <div id="helpRequestsList">
+        Loading help requests...
+    </div>
+
+  </section>
 </main>
 </div>
 
@@ -225,7 +235,8 @@ function showSection(sectionName) {
     document.getElementById("inventorySection").style.display = "none";
     document.getElementById("volunteersSection").style.display = "none";
     document.getElementById("expensesSection").style.display = "none";
-  document.getElementById("reportsSection").style.display = "none";
+    document.getElementById("reportsSection").style.display = "none";
+    document.getElementById("helpRequestsSection").style.display = "none";
     if (sectionName === "dashboard") {
         document.getElementById("dashboardContent").style.display = "block";
         document.getElementById("dashboard").style.display = "block";
@@ -241,6 +252,7 @@ function showSection(sectionName) {
   <script type="module" src="volunteers.js"></script>
   <script type="module" src="expenses.js"></script>
   <script type="module" src="reports.js"></script>
+  <script type="module" src="helpRequests.js"></script>
 <script type="module">
     import { auth } from "./firebase.js";
     import { signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";

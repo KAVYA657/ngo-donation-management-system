@@ -123,8 +123,9 @@ nav a:first-child {
     justify-content: center;
 }
 
-.heart {
-    font-size: 110px;
+.hero-symbol {
+    font-size: 150px;
+    text-align: center;
 }
 
 /* CARDS */
