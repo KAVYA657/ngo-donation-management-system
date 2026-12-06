@@ -135,7 +135,22 @@ th {
         grid-template-columns: 1fr;
     }
 }
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
+.table-heading h2 {
+    margin: 0;
+}
+
+.print-btn {
+    width: auto;
+    padding: 8px 12px;
+    font-size: 20px;
+    margin: 0;
+}
     </style>
 </head>
 
@@ -241,24 +256,22 @@ th {
   
 <section id="myDonationsSection" class="page-section">
 <div class="card">
+    <div class="table-heading">
     <h2>My Donations</h2>
-
+    <button class="print-btn" onclick="printMyDonations()" title="Print / Save as PDF">🖨️</button>
+</div>
     <div id="myDonationTable"></div>
-
-    <button onclick="printMyDonations()">
-        Print / Save as PDF
-    </button>
 </div>
 </section>
 <section id="myInventorySection" class="page-section">
 <div class="card">
+    <div class="table-heading">
     <h2>My Inventory</h2>
+    <button class="print-btn" onclick="printMyInventory()" title="Print / Save as PDF">🖨️</button>
+</div>
 
     <div id="myInventoryTable"></div>
 
-    <button onclick="printMyInventory()">
-        Print / Save as PDF
-    </button>
 </div>
 </section>
   <section id="helpSection" class="page-section">
