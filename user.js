@@ -8,7 +8,9 @@ import {
 import {
     collection,
     addDoc,
-    getDocs
+    getDocs,
+    query,
+    where
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 window.showSection = function(sectionId) {
     document.querySelectorAll(".page-section").forEach(section => {
@@ -20,6 +22,9 @@ window.showSection = function(sectionId) {
     if (selectedSection) {
         selectedSection.classList.add("active");
     }
+  if (sectionId === "myHelpRequestsSection") {
+    loadMyHelpRequests();
+  }
 };
 // Check login
 onAuthStateChanged(auth, function(user) {
@@ -281,3 +286,104 @@ if (helpRequestForm) {
         }
     });
 }
+// Load My Help Requests
+async function loadMyHelpRequests() {
+
+    const user = auth.currentUser;
+    const container = document.getElementById("myHelpRequestsList");
+
+    if (!user || !container) return;
+
+    container.textContent = "Loading your requests...";
+
+    try {
+        const requestsQuery = query(
+            collection(db, "helpRequests"),
+            where("userId", "==", user.uid)
+        );
+
+        const snapshot = await getDocs(requestsQuery);
+
+        container.replaceChildren();
+
+        if (snapshot.empty) {
+            container.textContent = "You have not submitted any help requests yet.";
+            return;
+        }
+
+        snapshot.forEach(function(requestDoc) {
+
+            const data = requestDoc.data();
+
+            const card = document.createElement("div");
+            card.className = "card";
+
+            function addDetail(label, value) {
+                const p = document.createElement("p");
+                p.textContent = label + ": " + (value || "Not provided");
+                card.appendChild(p);
+            }
+
+            const heading = document.createElement("h3");
+            heading.textContent = data.requestType || "Help Request";
+            card.appendChild(heading);
+
+            addDetail("Applicant", data.applicantName);
+            addDetail("Description", data.description);
+            addDetail("Status", data.status);
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        container.textContent = "Error loading requests: " + error.message;
+    }
+}
+// Print My Help Requests
+window.printMyHelpRequests = function() {
+
+    const container = document.getElementById("myHelpRequestsList");
+
+    if (!container || !container.textContent.trim()) {
+        alert("No help requests to print.");
+        return;
+    }
+
+    const printWindow = window.open("", "_blank");
+
+    if (!printWindow) {
+        alert("Please allow pop-ups to print.");
+        return;
+    }
+
+    const content = container.innerText
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+    printWindow.document.write(`
+        <html>
+        <head>
+            <title>My Help Requests</title>
+            <style>
+                body {
+                    font-family: Arial;
+                    padding: 20px;
+                }
+                pre {
+                    white-space: pre-wrap;
+                    font-family: Arial;
+                    line-height: 1.6;
+                }
+            </style>
+        </head>
+        <body>
+            <h2>My Help Requests</h2>
+            <pre>${content}</pre>
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+    printWindow.print();
+};
