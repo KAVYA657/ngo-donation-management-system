@@ -92,25 +92,14 @@
 
 <section id="donationsSection" style="display: none;">
 
+    <div class="table-heading">
     <h2>Donation Management</h2>
-
-    <h3>Money Donation Records</h3>
+    <button class="print-btn" onclick="window.print()" title="Print / Save as PDF">🖨️</button>
+</div>
 
     <h2 id="totalAmount">Loading total...</h2>
 
     <div id="donationTable"></div>
-
-    <button onclick="window.print()">
-        🖨 Print / Save as PDF
-    </button>
-
-    <button onclick="
-        document.getElementById('donationsSection').style.display='none';
-        document.getElementById('dashboard').style.display='block';
-        document.querySelectorAll('.container').forEach(el => el.style.display='grid');
-    ">
-        Back to Dashboard
-    </button>
 
 </section>
   <section id="inventorySection" style="display: none;">
