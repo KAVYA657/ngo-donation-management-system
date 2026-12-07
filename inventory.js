@@ -12,7 +12,6 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const totalItems = document.getElementById("totalItems");
-const inventoryList = document.getElementById("inventoryList");
 const itemDonationTable = document.getElementById("itemDonationTable");
 
 onAuthStateChanged(auth, async function(user) {
@@ -86,15 +85,6 @@ onAuthStateChanged(auth, async function(user) {
         });
 
         totalItems.textContent = "Total Items: " + total;
-
-        inventoryList.replaceChildren();
-
-        Object.entries(resourceTotals).forEach(function(entry) {
-            const record = document.createElement("p");
-            record.textContent = entry[0] + " - Quantity: " + entry[1];
-            inventoryList.appendChild(record);
-        });
-
         itemDonationTable.replaceChildren(table);
 
     } catch (error) {

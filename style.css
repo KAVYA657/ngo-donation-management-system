@@ -802,3 +802,144 @@ section {
     box-sizing: border-box;
     overflow-x: auto;
 }
+#donationsSection > .card {
+    background: white;
+    border: 1px solid #E9DDF7;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(118, 81, 168, 0.12);
+    text-align: left;
+}
+#donationsSection > h2,
+#donationsSection #totalAmount {
+    color: black !important;
+    border-left: none !important;
+    padding-left: 0 !important;
+}
+#donationTable tbody tr,
+#donationTable tbody tr:nth-child(odd),
+#donationTable tbody tr:nth-child(even),
+#donationTable tbody td {
+    background: white !important;
+}
+  /* Inventory heading and total */
+#inventorySection > h2,
+#inventorySection #totalItems {
+    color: black !important;
+    border-left: none !important;
+    padding-left: 0 !important;
+}
+
+/* White inventory card */
+#inventorySection > .card {
+    background: white;
+    border: 1px solid #E9DDF7;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(118, 81, 168, 0.12);
+    text-align: left;
+}
+
+/* White inventory table rows */
+#itemDonationTable tbody tr,
+#itemDonationTable tbody td {
+    background: white !important;
+}
+
+/* Volunteer Management Card Design */
+
+#volunteersSection > h2 {
+    color: black !important;
+    border-left: none !important;
+    padding-left: 0 !important;
+}
+
+.volunteer-outer-card {
+    background: white !important;
+    border: 1px solid #E9DDF7;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(118, 81, 168, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    cursor: default;
+}
+
+.volunteer-inner-card {
+    background: white !important;
+    border: 1px solid #E9DDF7;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(118, 81, 168, 0.08);
+    cursor: default;
+}
+
+.volunteer-inner-card:hover,
+.volunteer-outer-card:hover {
+    transform: none;
+}
+
+.volunteer-inner-card h3 {
+    color: #7651A8 !important;
+    text-align: center;
+}
+
+.volunteer-inner-card form {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 20px auto 0;
+    padding: 10px;
+}
+
+.volunteer-inner-card h3 {
+    color: black !important;
+}
+
+/* Expense Management Card Design */
+
+#expensesSection > h2,
+#expensesSection #totalExpenses {
+    color: black !important;
+    border-left: none !important;
+    padding-left: 0 !important;
+}
+
+.expense-outer-card {
+    background: white !important;
+    border: 1px solid #E9DDF7;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(118, 81, 168, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    cursor: default;
+}
+
+.expense-inner-card {
+    background: white !important;
+    border: 1px solid #E9DDF7;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(118, 81, 168, 0.08);
+    cursor: default;
+}
+
+.expense-outer-card:hover,
+.expense-inner-card:hover {
+    transform: none;
+}
+
+.expense-inner-card h3 {
+    color: black !important;
+}
+
+.expense-inner-card form {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 20px auto 0;
+    padding: 10px;
+}

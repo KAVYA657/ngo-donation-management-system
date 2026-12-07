@@ -94,91 +94,130 @@
 
     <h2>Donation Management</h2>
 
-    <div style="text-align: right; margin-bottom: 10px;">
-        <button class="print-btn"
-            onclick="window.print()"
-            style="width: auto; display: inline-block; padding: 8px 12px;"
-            title="Print / Save as PDF">🖨️</button>
+    <div class="card">
+
+        <div style="text-align: right; margin-bottom: 10px;">
+            <button class="print-btn"
+                onclick="window.print()"
+                style="width: auto; display: inline-block; padding: 8px 12px;"
+                title="Print / Save as PDF">🖨️</button>
+        </div>
+
+        <h2 id="totalAmount">Loading total...</h2>
+
+        <div id="donationTable"></div>
+
     </div>
 
-    <h2 id="totalAmount">Loading total...</h2>
-
-    <div id="donationTable"></div>
 </section>
   <section id="inventorySection" style="display: none;">
 
     <h2>Inventory Management</h2>
+
+    <div class="card">
+
         <div style="text-align: right; margin-bottom: 10px;">
-        <button class="print-btn"
-            onclick="window.print()"
-            style="width: auto; display: inline-block; padding: 8px 12px;"
-            title="Print / Save as PDF">🖨️</button>
+            <button class="print-btn"
+                onclick="window.print()"
+                style="width: auto; display: inline-block; padding: 8px 12px;"
+                title="Print / Save as PDF">🖨️</button>
         </div>
 
-    <h2 id="totalItems">Loading...</h2>
+        <h2 id="totalItems">Loading...</h2>
 
-    <div id="inventoryList"></div>
+        <h3>Item Donation Records</h3>
 
-    <h3>Item Donation Records</h3>
+        <div id="itemDonationTable"></div>
 
-    <div id="itemDonationTable"></div>
+    </div>
 
-  </section>
-  <section id="volunteersSection" style="display: none;">
+</section>
+
+<section id="volunteersSection" style="display: none;">
 
     <h2>Volunteer Management</h2>
 
-    <h3>Register New Volunteer</h3>
+    <div class="card volunteer-outer-card">
 
-    <form id="volunteerForm">
-        <input type="text" id="volunteerName"
-               placeholder="Enter volunteer name" required>
+        <div class="card volunteer-inner-card">
 
-        <input type="tel" id="volunteerPhone"
-               placeholder="Enter phone number" required>
+            <h3>Register New Volunteer</h3>
 
-        <button type="submit">Register Volunteer</button>
-    </form>
-    <div style="text-align: right; margin-bottom: 10px;">
-        <button class="print-btn"
-            onclick="window.print()"
-            style="width: auto; display: inline-block; padding: 8px 12px;"
-            title="Print / Save as PDF">🖨️</button>
+            <form id="volunteerForm">
+                <input type="text" id="volunteerName"
+                       placeholder="Enter volunteer name" required>
+
+                <input type="tel" id="volunteerPhone"
+                       placeholder="Enter phone number" required>
+
+                <button type="submit">Register Volunteer</button>
+            </form>
+
+        </div>
+
+        <div class="card volunteer-inner-card">
+
+            <div style="text-align: right; margin-bottom: 10px;">
+                <button class="print-btn"
+                    onclick="window.print()"
+                    style="width: auto; display: inline-block; padding: 8px 12px;"
+                    title="Print / Save as PDF">🖨️</button>
+            </div>
+
+            <h3>Registered Volunteers</h3>
+
+            <div id="volunteerList">Loading volunteers...</div>
+
+        </div>
+
     </div>
-    <h3>Registered Volunteers</h3>
 
-    <div id="volunteerList">Loading volunteers...</div>
-
-  </section>
-  <section id="expensesSection" style="display: none;">
+</section>
+  
+<section id="expensesSection" style="display: none;">
 
     <h2>Expense Management</h2>
 
-    <h3>Add New Expense</h3>
+    <div class="card expense-outer-card">
 
-    <form id="expenseForm">
-        <input type="text" id="expenseName"
-               placeholder="Enter expense description" required>
+        <div class="card expense-inner-card">
 
-        <input type="number" id="expenseAmount"
-               placeholder="Enter expense amount (₹)"
-               min="1" required>
+            <h3>Add New Expense</h3>
 
-        <button type="submit">Add Expense</button>
-    </form>
-    <div style="text-align: right; margin-bottom: 10px;">
-        <button class="print-btn"
-            onclick="window.print()"
-            style="width: auto; display: inline-block; padding: 8px 12px;"
-            title="Print / Save as PDF">🖨️</button>
+            <form id="expenseForm">
+                <input type="text" id="expenseName"
+                       placeholder="Enter expense description" required>
+
+                <input type="number" id="expenseAmount"
+                       placeholder="Enter expense amount (₹)"
+                       min="1" required>
+
+                <button type="submit">Add Expense</button>
+            </form>
+
+        </div>
+
+        <div class="card expense-inner-card">
+
+            <div style="text-align: right; margin-bottom: 10px;">
+                <button class="print-btn"
+                    onclick="window.print()"
+                    style="width: auto; display: inline-block; padding: 8px 12px;"
+                    title="Print / Save as PDF">🖨️</button>
+            </div>
+
+            <h3>Expense Records</h3>
+
+            <h2 id="totalExpenses">Loading total...</h2>
+
+            <div id="expenseList">Loading expenses...</div>
+
+        </div>
+
     </div>
-    <h3>Expense Records</h3>
 
-    <h2 id="totalExpenses">Loading total...</h2>
+</section>
 
-    <div id="expenseList">Loading expenses...</div>
-
-  </section>
   <section id="reportsSection" style="display: none;">
     <div style="text-align: right; margin-bottom: 10px;">
         <button class="print-btn"
