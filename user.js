@@ -110,9 +110,14 @@ document.getElementById("itemForm").addEventListener("submit", async function(ev
     const name = document.getElementById("itemFullName").value.trim();
     const address = document.getElementById("itemAddress").value.trim();
     const itemName = document.getElementById("itemName").value.trim();
+    const category = document.getElementById("itemCategory").value;
     const quantity = Number(document.getElementById("quantity").value);
+    const unit = document.getElementById("itemUnit").value;
 
-    if (!name || !address || !itemName || quantity <= 0) return;
+    if (!name || !address || !itemName || !category || !unit || quantity <= 0) {
+        alert("Please fill all donation details.");
+        return;
+    }
 
     try {
 
@@ -123,7 +128,10 @@ document.getElementById("itemForm").addEventListener("submit", async function(ev
                 address: address,
                 email: user.email,
                 itemName: itemName,
+                category: category,
                 quantity: quantity,
+                unit: unit,
+                status: "Pending Collection",
                 createdAt: new Date()
             }
         );
@@ -136,6 +144,7 @@ document.getElementById("itemForm").addEventListener("submit", async function(ev
     }
 
 });
+
 // Load user's donation records
 async function loadMyDonations(user) {
 

@@ -72,6 +72,10 @@
 
 <div id="dashboardContent">
 <div class="container">
+<div class="card" id="chartCard">
+    <h3>Donation and Expense Overview</h3>
+    <canvas id="donationExpenseChart"></canvas>
+</div>
 
         <div class="card">
             <h3>Total Donations</h3>
@@ -87,8 +91,13 @@
             <h3>Volunteers</h3>
             <p id="dashboardVolunteers">0</p>
         </div>
+  <div class="card">
+    <h3>Available Balance</h3>
+    <p id="dashboardBalance">₹0</p>
+  </div>
 </div>
-    </div>
+</div>
+
 
 <section id="donationsSection" style="display: none;">
 
@@ -286,7 +295,9 @@ function showSection(sectionName) {
     }
 }
 </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script type="module" src="script.js"></script>
+  <script type="module" src="dashboardChart.js"></script>
 <script type="module" src="donations.js"></script>
   <script type="module" src="inventory.js"></script>
   <script type="module" src="volunteers.js"></script>
