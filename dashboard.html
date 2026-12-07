@@ -108,6 +108,12 @@
   <section id="inventorySection" style="display: none;">
 
     <h2>Inventory Management</h2>
+        <div style="text-align: right; margin-bottom: 10px;">
+        <button class="print-btn"
+            onclick="window.print()"
+            style="width: auto; display: inline-block; padding: 8px 12px;"
+            title="Print / Save as PDF">🖨️</button>
+        </div>
 
     <h2 id="totalItems">Loading...</h2>
 
@@ -116,10 +122,6 @@
     <h3>Item Donation Records</h3>
 
     <div id="itemDonationTable"></div>
-
-    <button onclick="window.print()">
-        Print / Save as PDF
-    </button>
 
   </section>
   <section id="volunteersSection" style="display: none;">
@@ -137,12 +139,15 @@
 
         <button type="submit">Register Volunteer</button>
     </form>
-
+    <div style="text-align: right; margin-bottom: 10px;">
+        <button class="print-btn"
+            onclick="window.print()"
+            style="width: auto; display: inline-block; padding: 8px 12px;"
+            title="Print / Save as PDF">🖨️</button>
+    </div>
     <h3>Registered Volunteers</h3>
 
     <div id="volunteerList">Loading volunteers...</div>
-
-    <button onclick="window.print()">Print / Save as PDF</button>
 
   </section>
   <section id="expensesSection" style="display: none;">
@@ -161,18 +166,26 @@
 
         <button type="submit">Add Expense</button>
     </form>
-
+    <div style="text-align: right; margin-bottom: 10px;">
+        <button class="print-btn"
+            onclick="window.print()"
+            style="width: auto; display: inline-block; padding: 8px 12px;"
+            title="Print / Save as PDF">🖨️</button>
+    </div>
     <h3>Expense Records</h3>
 
     <h2 id="totalExpenses">Loading total...</h2>
 
     <div id="expenseList">Loading expenses...</div>
 
-    <button onclick="window.print()">Print / Save as PDF</button>
-
   </section>
   <section id="reportsSection" style="display: none;">
-
+    <div style="text-align: right; margin-bottom: 10px;">
+        <button class="print-btn"
+            onclick="window.print()"
+            style="width: auto; display: inline-block; padding: 8px 12px;"
+            title="Print / Save as PDF">🖨️</button>
+    </div>
     <h2>Reports and Analytics</h2>
 
     <div class="report-box">
@@ -199,8 +212,6 @@
         <h3>Remaining Balance</h3>
         <p id="reportBalance">Loading...</p>
     </div>
-
-    <button onclick="window.print()">Print / Save as PDF</button>
 
   </section>
   <section id="helpRequestsSection" style="display: none;">
