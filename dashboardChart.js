@@ -1,4 +1,3 @@
-
 import { auth, db } from "./firebase.js";
 
 import {
@@ -14,6 +13,38 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 let chart;
+let inventoryChart;
+let availableStock = 0;
+let distributedStock = 0;
+
+function updateInventoryChart() {
+    const canvas = document.getElementById("inventoryStockChart");
+
+    if (!canvas) return;
+
+    if (inventoryChart) {
+        inventoryChart.data.datasets[0].data = [
+            availableStock,
+            distributedStock
+        ];
+        inventoryChart.update();
+        return;
+    }
+
+    inventoryChart = new Chart(canvas, {
+        type: "pie",
+        data: {
+            labels: ["Available Stock", "Distributed Stock"],
+            datasets: [{
+                data: [availableStock, distributedStock],
+                backgroundColor: ["#269B72", "#E6A044"]
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+}
 let totalDonations = 0;
 let totalExpenses = 0;
 
@@ -66,7 +97,30 @@ onAuthStateChanged(auth, async function(user) {
         if (!adminSnap.exists() || adminSnap.data().role !== "admin") {
             return;
         }
+onSnapshot(
+    collectionGroup(db, "itemDonations"),
+    function(snapshot) {
+        availableStock = 0;
+        distributedStock = 0;
 
+        snapshot.forEach(function(item) {
+            const data = item.data();
+
+            if (data.status !== "Received") return;
+
+            const quantity = Number(data.quantity) || 0;
+            const distributed = Number(data.distributedQuantity) || 0;
+
+            availableStock += Math.max(0, quantity - distributed);
+            distributedStock += distributed;
+        });
+
+        updateInventoryChart();
+    },
+    function(error) {
+        console.error("Inventory chart error:", error);
+    }
+);
         onSnapshot(
             collectionGroup(db, "donations"),
             function(snapshot) {

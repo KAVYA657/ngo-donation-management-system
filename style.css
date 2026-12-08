@@ -943,3 +943,43 @@ section {
     margin: 20px auto 0;
     padding: 10px;
 }
+#chartCard,
+#inventoryChartCard {
+    width: 48%;
+    max-width: 500px;
+    margin: 20px 0;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+#chartCard canvas,
+#inventoryChartCard canvas {
+    width: 100% !important;
+    height: 250px !important;
+    max-height: 250px;
+}
+
+@media (max-width: 600px) {
+    #chartCard,
+    #inventoryChartCard {
+        width: 100%;
+    }
+}
+.chart-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    flex-wrap: nowrap;
+    width: 100%;
+}
+@media (max-width: 600px) {
+    .chart-container {
+        flex-wrap: wrap;
+    }
+
+    #chartCard,
+    #inventoryChartCard {
+        width: 100%;
+    }
+}

@@ -127,7 +127,14 @@ nav a:first-child {
     font-size: 150px;
     text-align: center;
 }
-
+.hero-symbol img {
+    width: 100%;
+    max-width: 350px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+}
 /* CARDS */
 .cards {
     display: grid;
