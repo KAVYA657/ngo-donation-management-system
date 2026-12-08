@@ -5,6 +5,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
+  collection,
     collectionGroup,
     getDocs,
     doc,
@@ -78,9 +79,6 @@ const volunteers = await getVolunteers(user);
             const quantity = Number(data.quantity || 0);
 
             if (data.name && data.email && data.itemName && quantity > 0) {
-
-                resourceTotals[data.itemName] =
-                    (resourceTotals[data.itemName] || 0) + quantity;
 
                 if (data.status === "Received") {
     total += quantity;
