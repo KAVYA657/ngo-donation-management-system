@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -22,7 +21,15 @@
             justify-content: space-between;
             align-items: center;
         }
+      header h1 {
+    font-family: "Times New Roman", Times, serif;
+    margin: 0;
+}
 
+header h2 {
+    margin: 0;
+    color: white;
+}
         .container {
             max-width: 600px;
             margin: 25px auto;
@@ -151,12 +158,66 @@ th {
     font-size: 20px;
     margin: 0;
 }
+      footer {
+    background: #60408D;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    margin-left: -20px;
+    margin-right: -20px;
+    width: calc(100% + 40px);
+    box-sizing: border-box;
+}
+
+footer h2 {
+    color: white;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 27px;
+}
+
+footer p {
+    line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}body {
+    padding-bottom: 0;
+}
+
+footer {
+    margin-left: -20px;
+    margin-right: -20px;
+    width: auto;
+  }
+      html, body {
+    width: 100%;
+    margin: 0;
+}
+
+footer {
+    position: relative;
+    left: -20px;
+    width: calc(100% + 40px);
+    box-sizing: border-box;
+}
     </style>
 </head>
 
 <body>
 
-  </header>
+<header>
+    <h1>🪷 Helping Hands NGO</h1>
+    <h2>User Dashboard</h2>
+</header>
 
 <nav class="nav-menu">
     <button onclick="showSection('dashboardSection')">
@@ -356,7 +417,19 @@ th {
 
     </div>
 </section>
-
+<footer id="footer">
+    <h2>
+        Small acts. Big impact.
+        <svg viewBox="0 0 24 24" width="22" height="22"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round"
+             style="vertical-align: middle;">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>
+        </svg>
+    </h2>
+    <p>© 2026 Helping Hands NGO.<br>All rights reserved.</p>
+</footer>
 <script type="module" src="user.js"></script>
 
 </body>

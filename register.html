@@ -10,17 +10,15 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #F7F4FC;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 15px;
-        }
+    font-family: Arial, sans-serif;
+    background: #F7F4FC;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
 
         .register-box {
+          margin: 35px auto;
             background: white;
             padding: 30px 25px;
             border-radius: 16px;
@@ -84,15 +82,129 @@
             font-size: 12px;
             color: #888;
             margin-top: 22px;
-        }
+        }/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 4%;
+    background: white;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.header h1 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 30px;
+    color: #7651A8;
+}
+
+nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #7651A8;
+    border: 1px solid #7651A8;
+    border-radius: 30px;
+    padding: 12px 24px;
+    font-weight: bold;
+}
+@media (max-width: 700px) {
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        padding: 9px 13px;
+    }
+}
+      footer {
+    background: #60408D;
+    color: white;
+    padding: 30px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+footer h2 {
+    color: white;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 27px;
+}
+
+footer p {
+    line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+      nav a.active {
+    background: #7651A8;
+    color: white;
+      }
     </style>
 </head>
 
 <body>
 
-    <div class="register-box">
+<header class="header">
+    <div class="logo">
+        <div class="logo-icon">🪷</div>
+        <h1>Helping Hands NGO</h1>
+    </div>
 
-        <div class="logo">🌱</div>
+    <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html" class="active">Login</a>
+    </nav>
+</header>
+
+<div class="register-box">
+
+        <div class="logo">🪷</div>
 
         <h2>Helping Hands NGO</h2>
 
@@ -124,9 +236,22 @@
             Together, We Can Make a Difference
         </p>
 
-    </div>
+        </div>
+
+    <footer id="footer">
+        <h2>
+            Small acts. Big impact.
+            <svg viewBox="0 0 24 24" width="22" height="22"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round"
+                 style="vertical-align: middle;">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>
+            </svg>
+        </h2>
+        <p>© 2026 Helping Hands NGO.<br>All rights reserved.</p>
+    </footer>
 
     <script type="module" src="register.js"></script>
-
 </body>
 </html>

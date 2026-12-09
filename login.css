@@ -1,12 +1,9 @@
 body {
     margin: 0;
-    padding: 20px;
+    padding: 0;
     font-family: Arial, sans-serif;
     background-color: #F7F4FC;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 90vh;
+    min-height: 100vh;
 }
 
 form {
@@ -44,4 +41,107 @@ button {
 
 a {
     color: #7651A8;
+}
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 4%;
+    background: #FFFFFF;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.header h1 {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 30px;
+}
+
+nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #7651A8;
+    border: 1px solid #7651A8;
+    border-radius: 30px;
+    padding: 12px 24px;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        padding: 9px 13px;
+    }
+}
+footer {
+    background: #60408D;
+    color: white;
+    padding: 30px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+footer h2 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 27px;
+}
+
+footer p {
+    line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+footer h2 {
+    color: white;
+}
+nav a.active {
+    background: #7651A8;
+    color: white;
 }

@@ -63,10 +63,6 @@ nav a {
     font-weight: bold;
 }
 
-nav a:first-child {
-    background: #7651A8;
-    color: white;
-}
 /* HERO */
 .hero {
     min-height: 420px;
@@ -359,4 +355,38 @@ footer p {
         flex-direction: column;
         text-align: center;
     }
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo-icon {
+    margin-right: 0;
+    flex-shrink: 0;
+}
+
+.logo {
+    justify-content: flex-start;
+    gap: 6px;
+}
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+.logo h2 {
+    margin-left: 0;
+    padding-left: 0;
+}
+.header h1 {
+    font-family: "Times New Roman", Times, serif !important;
+}
+nav a.active {
+    background: #7651A8;
+    color: white;
 }
