@@ -43,14 +43,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
-    <header style="position: relative; padding: 25px 15px; text-align: center;">
-
-    <h1 style="text-align: center; margin-top: 35px;">
-        Helping Hands NGO
-    </h1>
-
-    </header>
-
+<header class="main-header">
+    <h1>🪷 Helping Hands NGO</h1>
+    <h2>Admin Dashboard</h2>
+</header>
     <div class="app-layout">
       <nav class="top-nav">
     <button type="button" onclick="showSection('dashboard')">⌂ Dashboard</button>
@@ -93,7 +89,6 @@
     <p id="dashboardBalance">₹0</p>
   </div>
 </div>
-</div>
 <div class="chart-container">
 
     <div class="card" id="chartCard">
@@ -107,7 +102,7 @@
     </div>
 
 </div>
-
+    </div>
 <section id="donationsSection" style="display: none;">
 
     <h2>Donation Management</h2>
@@ -282,10 +277,6 @@
   </section>
 </main>
 </div>
-
-<footer>
-    <p>© 2026 Helping Hands NGO</p>
-</footer>
 <script>
 function showSection(sectionName) {
     document.getElementById("dashboardContent").style.display = "none";
@@ -326,6 +317,19 @@ function showSection(sectionName) {
         }
     };
 </script>
+  <footer id="footer">
+    <h2>
+        Small acts. Big impact.
+        <svg viewBox="0 0 24 24" width="22" height="22"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round"
+             style="vertical-align: middle;">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>
+        </svg>
+    </h2>
+    <p>© 2026 Helping Hands NGO.<br>All rights reserved.</p>
+  </footer>
 </body>
 </html>
 
