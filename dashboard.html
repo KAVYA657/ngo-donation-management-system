@@ -1,174 +1,209 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-  
-<script type="module">
-    import { auth, db } from "./firebase.js";
+    <title>Helping Hands NGO - Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
 
-    import {
-        onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    <script type="module">
+        import { auth, db } from "./firebase.js";
 
-    import {
-        doc,
-        getDoc
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-    onAuthStateChanged(auth, async (user) => {
+        import {
+            doc,
+            getDoc
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-        if (!user) {
-            window.location.href = "login.html";
-            return;
-        }
-
-        try {
-            const adminRef = doc(db, "admins", user.uid);
-            const adminSnap = await getDoc(adminRef);
-
-            if (!adminSnap.exists() ||
-                adminSnap.data().role !== "admin") {
-                window.location.href = "user.html";
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = "login.html";
+                return;
             }
 
-        } catch (error) {
-            alert("Unable to verify admin access. Please try again.");
-            window.location.href = "login.html";
-        }
+            try {
+                const adminRef = doc(db, "admins", user.uid);
+                const adminSnap = await getDoc(adminRef);
 
-    });
-</script>
-
-    <title>NGO Management System</title>
-    <link rel="stylesheet" href="style.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                if (!adminSnap.exists() ||
+                    adminSnap.data().role !== "admin") {
+                    window.location.href = "user.html";
+                }
+            } catch (error) {
+                alert("Unable to verify admin access. Please try again.");
+                window.location.href = "login.html";
+            }
+        });
+    </script>
 </head>
 
-<header class="main-header">
-    <h1>🪷 Helping Hands NGO</h1>
-    <h2>Admin Dashboard</h2>
-</header>
-    <div class="app-layout">
-      <nav class="top-nav">
-    <button type="button" onclick="showSection('dashboard')">⌂ Dashboard</button>
-    <button type="button" onclick="showSection('donations')">♡ Donations</button>
-    <button type="button" onclick="showSection('inventory')">▣ Inventory</button>
-    <button type="button" onclick="showSection('volunteers')">♙ Volunteers</button>
-    <button type="button" onclick="showSection('expenses')">₹ Expenses</button>
-    <button type="button" onclick="showSection('reports')">▤ Reports</button>
-    <button type="button" onclick="showSection('helpRequests')">📩 Help Requests</button>
-    <button type="button" onclick="logout()">Logout</button>
-      </nav>
+<body>
 
-<main class="main-content">
+<div class="app-layout">
 
-    <section id="dashboard">
-        <h2 style="color: white;">Welcome to Helping Hands NGO</h2>
-        <p>Manage donations, resources and volunteers from one place.</p>
-    </section>
+    <!-- SIDEBAR -->
+    <nav class="top-nav">
 
-<div id="dashboardContent">
-<div class="container">
-
-
-        <div class="card">
-            <h3>Total Donations</h3>
-            <p id="dashboardDonations">₹0</p>
+        <div class="sidebar-brand">
+            <h2>🪷 Helping Hands NGO</h2>
         </div>
 
-        <div class="card">
-            <h3>Inventory Items</h3>
-            <p id="dashboardInventory">0</p>
+        <div class="sidebar-links">
+
+            <button type="button" class="active"
+                data-section="dashboard"
+                onclick="showSection('dashboard')">
+                ⌂ Dashboard
+            </button>
+
+            <button type="button"
+                data-section="donations"
+                onclick="showSection('donations')">
+                ♡ Donations
+            </button>
+
+            <button type="button"
+                data-section="inventory"
+                onclick="showSection('inventory')">
+                ▣ Inventory
+            </button>
+
+            <button type="button"
+                data-section="reports"
+                onclick="showSection('reports')">
+                ▤ Reports
+            </button>
+
         </div>
 
-        <div class="card">
-            <h3>Volunteers</h3>
-            <p id="dashboardVolunteers">0</p>
-        </div>
-  <div class="card">
-    <h3>Available Balance</h3>
-    <p id="dashboardBalance">₹0</p>
-  </div>
-</div>
-<div class="chart-container">
+        <button type="button" class="logout-link"
+            onclick="logout()">
+            ↪ Logout
+        </button>
 
-    <div class="card" id="chartCard">
-        <h3>Donation and Expense Overview</h3>
-        <canvas id="donationExpenseChart"></canvas>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="main-header">
+
+    <div class="mobile-menu-area">
+        <button type="button" id="menuToggle"
+            class="menu-toggle" onclick="toggleSidebar()">
+            ☰
+        </button>
     </div>
+
+    <h1>Admin Overview</h1>
+
+    <div class="admin-profile">
+        <span>Admin</span>
+    </div>
+
+</header>
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="welcome-banner">
+                <h2>Welcome back, Admin</h2>
+                <p>Manage donations, track inventory stock, and monitor NGO resources.</p>
+            </div>
+
+        </section>
+
+        <div id="dashboardContent">
+
+            <!-- SUMMARY CARDS -->
+            <div class="container">
+
+                <div class="card">
+                    <h3>Total Donations</h3>
+                    <p id="dashboardDonations">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Inventory Items</h3>
+                    <p id="dashboardInventory">0</p>
+                </div>
+
+            </div>
+
+            <!-- CHART AND RECENT DONATIONS -->
+<div class="dashboard-bottom-grid">
 
     <div class="card" id="inventoryChartCard">
         <h3>Inventory Stock Distribution</h3>
-        <canvas id="inventoryStockChart"></canvas>
+
+        <div class="chart-wrapper">
+            <canvas id="inventoryStockChart"></canvas>
+        </div>
+    </div>
+
+    <div class="card recent-donations-card">
+        <h3>Recent Donations</h3>
+
+        <div id="recentDonationsTable">
+            Loading donations...
+        </div>
     </div>
 
 </div>
-    </div>
-<section id="donationsSection" style="display: none;">
 
-    <h2>Donation Management</h2>
+        <!-- DONATIONS -->
+        <section id="donationsSection" style="display:none">
 
-    <div class="card">
+            <h2>Donation Management</h2>
 
-        <div style="text-align: right; margin-bottom: 10px;">
-            <button class="print-btn"
-                onclick="window.print()"
-                style="width: auto; display: inline-block; padding: 8px 12px;"
-                title="Print / Save as PDF">🖨️</button>
-        </div>
+            <div class="card">
 
-        <h2 id="totalAmount">Loading total...</h2>
+                <div style="text-align: right; margin-bottom: 10px;">
+                    <button class="print-btn"
+                        onclick="window.print()"
+                        style="width: auto; display: inline-block; padding: 8px 12px;"
+                        title="Print / Save as PDF">🖨️</button>
+                </div>
 
-        <div id="donationTable"></div>
+                <h2 id="totalAmount">Loading total...</h2>
 
-    </div>
+                <div id="donationTable"></div>
 
-</section>
-  <section id="inventorySection" style="display: none;">
+            </div>
 
-    <h2>Inventory Management</h2>
+        </section>
 
-    <div class="card">
+        <!-- INVENTORY -->
+        <section id="inventorySection" style="display: none;">
 
-        <div style="text-align: right; margin-bottom: 10px;">
-            <button class="print-btn"
-                onclick="window.print()"
-                style="width: auto; display: inline-block; padding: 8px 12px;"
-                title="Print / Save as PDF">🖨️</button>
-        </div>
+            <h2>Inventory Management</h2>
 
-        <h2 id="totalItems">Loading...</h2>
+            <div class="card">
 
-        <h3>Item Donation Records</h3>
+                <div style="text-align: right; margin-bottom: 10px;">
+                    <button class="print-btn"
+                        onclick="window.print()"
+                        style="width: auto; display: inline-block; padding: 8px 12px;"
+                        title="Print / Save as PDF">🖨️</button>
+                </div>
 
-        <div id="itemDonationTable"></div>
+                <h2 id="totalItems">Loading...</h2>
 
-    </div>
+                <div id="inventoryList"></div>
 
-</section>
+                <h3>Item Donation Records</h3>
 
-<section id="volunteersSection" style="display: none;">
+                <div id="itemDonationTable"></div>
 
-    <h2>Volunteer Management</h2>
+            </div>
 
-    <div class="card volunteer-outer-card">
+        </section>
 
-        <div class="card volunteer-inner-card">
-
-            <h3>Register New Volunteer</h3>
-
-            <form id="volunteerForm">
-                <input type="text" id="volunteerName"
-                       placeholder="Enter volunteer name" required>
-
-                <input type="tel" id="volunteerPhone"
-                       placeholder="Enter phone number" required>
-
-                <button type="submit">Register Volunteer</button>
-            </form>
-
-        </div>
-
-        <div class="card volunteer-inner-card">
+        <!-- REPORTS -->
+        <section id="reportsSection" style="display: none;">
 
             <div style="text-align: right; margin-bottom: 10px;">
                 <button class="print-btn"
@@ -177,136 +212,69 @@
                     title="Print / Save as PDF">🖨️</button>
             </div>
 
-            <h3>Registered Volunteers</h3>
+            <h2>Reports and Analytics</h2>
 
-            <div id="volunteerList">Loading volunteers...</div>
-
-        </div>
-
-    </div>
-
-</section>
-  
-<section id="expensesSection" style="display: none;">
-
-    <h2>Expense Management</h2>
-
-    <div class="card expense-outer-card">
-
-        <div class="card expense-inner-card">
-
-            <h3>Add New Expense</h3>
-
-            <form id="expenseForm">
-                <input type="text" id="expenseName"
-                       placeholder="Enter expense description" required>
-
-                <input type="number" id="expenseAmount"
-                       placeholder="Enter expense amount (₹)"
-                       min="1" required>
-
-                <button type="submit">Add Expense</button>
-            </form>
-
-        </div>
-
-        <div class="card expense-inner-card">
-
-            <div style="text-align: right; margin-bottom: 10px;">
-                <button class="print-btn"
-                    onclick="window.print()"
-                    style="width: auto; display: inline-block; padding: 8px 12px;"
-                    title="Print / Save as PDF">🖨️</button>
+            <div class="report-box">
+                <h3>Donation Summary</h3>
+                <p id="reportDonations">Loading...</p>
             </div>
 
-            <h3>Expense Records</h3>
+            <div class="report-box">
+                <h3>Inventory Summary</h3>
+                <p id="reportInventory">Loading...</p>
+            </div>
 
-            <h2 id="totalExpenses">Loading total...</h2>
+        </section>
 
-            <div id="expenseList">Loading expenses...</div>
-
-        </div>
-
-    </div>
-
-</section>
-
-  <section id="reportsSection" style="display: none;">
-    <div style="text-align: right; margin-bottom: 10px;">
-        <button class="print-btn"
-            onclick="window.print()"
-            style="width: auto; display: inline-block; padding: 8px 12px;"
-            title="Print / Save as PDF">🖨️</button>
-    </div>
-    <h2>Reports and Analytics</h2>
-
-    <div class="report-box">
-        <h3>Donation Summary</h3>
-        <p id="reportDonations">Loading...</p>
-    </div>
-
-    <div class="report-box">
-        <h3>Inventory Summary</h3>
-        <p id="reportInventory">Loading...</p>
-    </div>
-
-    <div class="report-box">
-        <h3>Volunteer Summary</h3>
-        <p id="reportVolunteers">Loading...</p>
-    </div>
-
-    <div class="report-box">
-        <h3>Expense Summary</h3>
-        <p id="reportExpenses">Loading...</p>
-    </div>
-
-    <div class="report-box">
-        <h3>Remaining Balance</h3>
-        <p id="reportBalance">Loading...</p>
-    </div>
-
-  </section>
-  <section id="helpRequestsSection" style="display: none;">
-
-    <h2>Help Requests Management</h2>
-
-    <div id="helpRequestsList">
-        Loading help requests...
-    </div>
-
-  </section>
-</main>
+    </main>
 </div>
+
+<!-- SECTION NAVIGATION -->
 <script>
 function showSection(sectionName) {
+
     document.getElementById("dashboardContent").style.display = "none";
+    document.getElementById("dashboard").style.display = "none";
+
     document.getElementById("donationsSection").style.display = "none";
     document.getElementById("inventorySection").style.display = "none";
-    document.getElementById("volunteersSection").style.display = "none";
-    document.getElementById("expensesSection").style.display = "none";
     document.getElementById("reportsSection").style.display = "none";
-    document.getElementById("helpRequestsSection").style.display = "none";
+
     if (sectionName === "dashboard") {
-        document.getElementById("dashboardContent").style.display = "block";
         document.getElementById("dashboard").style.display = "block";
+        document.getElementById("dashboardContent").style.display = "block";
     } else {
-        document.getElementById("dashboard").style.display = "none";
         document.getElementById(sectionName + "Section").style.display = "block";
     }
+
+    document.querySelectorAll(".sidebar-links button").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.section === sectionName
+        );
+    });
 }
+  function toggleSidebar() {
+    document.querySelector(".top-nav").classList.toggle("sidebar-open");
+  }
 </script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- EXISTING PROJECT SCRIPTS -->
 <script type="module" src="script.js"></script>
-  <script type="module" src="dashboardChart.js"></script>
 <script type="module" src="donations.js"></script>
-  <script type="module" src="inventory.js"></script>
-  <script type="module" src="volunteers.js"></script>
-  <script type="module" src="expenses.js"></script>
-  <script type="module" src="reports.js"></script>
-  <script type="module" src="helpRequests.js"></script>
+<script type="module" src="inventory.js"></script>
+<script type="module" src="reports.js"></script>
+
+<!-- LOGOUT -->
 <script type="module">
     import { auth } from "./firebase.js";
-    import { signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    import {
+        signOut
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
     window.logout = async function () {
         try {
@@ -317,19 +285,6 @@ function showSection(sectionName) {
         }
     };
 </script>
-  <footer id="footer">
-    <h2>
-        Small acts. Big impact.
-        <svg viewBox="0 0 24 24" width="22" height="22"
-             fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round"
-             stroke-linejoin="round"
-             style="vertical-align: middle;">
-            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>
-        </svg>
-    </h2>
-    <p>© 2026 Helping Hands NGO.<br>All rights reserved.</p>
-  </footer>
+
 </body>
 </html>
-

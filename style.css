@@ -1,17 +1,35 @@
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #f4f8f5;
+    background: #F7F4FC;
     color: #333;
 }
 
+section {
+    scroll-margin-top: 20px;
+}
+
+/* =========================================
+   2. GENERAL WEBSITE STYLES
+   Home, About, Contact, Login, Register
+========================================= */
+
 header {
-    background: #176b50;
+    background: #7651A8;
     color: white;
     text-align: center;
     padding: 30px 15px;
@@ -32,9 +50,8 @@ main {
 }
 
 main h2 {
-    color: #176b50;
-    margin-bottom: 15px;
-    margin-top: 15px;
+    color: #7651A8;
+    margin: 15px 0;
 }
 
 main p {
@@ -42,27 +59,31 @@ main p {
     margin-bottom: 20px;
 }
 
+/* General Cards */
+
 .container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin-top: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0;
 }
 
 .card {
     background: white;
-    padding: 22px 12px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-    cursor: pointer;
-    transition: transform 0.2s;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #E9DDF7;
+    box-shadow: 0 4px 12px rgba(118, 81, 168, 0.10);
+    transition: 0.3s ease;
 }
+
 .card:hover {
     transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(118, 81, 168, 0.15);
 }
 
 .card h3 {
-    color: #176b50;
+    color: #7651A8;
     margin-bottom: 10px;
 }
 
@@ -70,450 +91,62 @@ main p {
     font-size: 14px;
 }
 
-footer {
-    background: #176b50;
-    color: white;
-    text-align: center;
-    padding: 15px;
-    margin-top: 30px;
-}
-
-@media (max-width: 400px) {
-    .container {
-        grid-template-columns: 1fr;
-    }
-}
-/* Form Design */
+/* General Forms */
 
 form {
-    max-width: 500px;
-    margin: 20px auto;
-    padding: 20px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-}
-
-input {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
-}
-
-button {
-    width: 100%;
-    padding: 12px;
-    background: #176b50;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #10543e;
-}
-
-#donationList p,
-#inventoryList p,
-#volunteerList p {
-    background: white;
-    padding: 12px;
-    margin: 8px auto;
-    max-width: 500px;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-}
-.logout-btn {
-    position: absolute !important;
-    top: 10px !important;
-    right: 10px !important;
-    left: auto !important;
-    width: auto !important;
-    margin: 0 !important;
-    padding: 10px 18px;
-    z-index: 1000;
-}
-/* Lavender Purple Theme */
-
-body {
-    background-color: #F7F4FC;
-}
-
-.main-header {
-    background-color: #7651A8;
-    color: white;
-    padding: 25px 15px;
-    text-align: center;
-    border-radius: 0;
-}
-
-.main-header h1 {
-    color: white;
-    font-family: "Times New Roman", Times, serif;
-    margin: 20px 0 10px;
-}
-
-.main-header h2 {
-    color: white;
-    margin: 0;
-}
-
-button {
-    background-color: #7651A8;
-    color: white;
-    border: none;
-}
-
-.card {
-    background-color: white;
-    border: 1px solid #E9DDF7;
-}
-
-.card:hover {
-    border-color: #7651A8;
-}
-.card {
-    border-radius: 15px;
-    box-shadow: 0 4px 12px rgba(118, 81, 168, 0.12);
-    transition: 0.3s ease;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 7px 18px rgba(118, 81, 168, 0.22);
-}
-h2, h3 {
-    color: #7651A8 !important;
-}
-h1 {
-    color: white !important;
-}
-footer {
-    background-color: #7651A8 !important;
-    color: white !important;
-}
-/* Professional Dashboard Layout */
-
-
-/* Mobile Responsive Layout */
-
-@media (max-width: 700px) {
-    .app-layout {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        min-width: 0;
-        box-sizing: border-box;
-    }
-
-    .sidebar h2 {
-        margin-bottom: 15px;
-    }
-
-    .sidebar nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .sidebar nav a {
-        padding: 10px;
-        font-size: 14px;
-    }
-
-    .main-content {
-        padding: 15px;
-    }
-}
-/* Professional Summary Cards */
-
-.container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-    margin: 25px 0;
-}
-
-.card {
-    background: white;
-    padding: 24px;
-    border-radius: 14px;
-    border: 1px solid #E9DDF7;
-    box-shadow: 0 4px 15px rgba(118, 81, 168, 0.08);
-    transition: 0.3s ease;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(118, 81, 168, 0.15);
-}
-
-.card h3 {
-    color: #7651A8;
-    font-size: 16px;
-}
-
-.card p {
-    font-size: 25px;
-    font-weight: bold;
-    color: #49336B;
-}
-/* Professional Form Styling */
-.app-layout {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    background: #F7F4FC;
-}
-
-.top-nav {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 10px;
-    background: #7651A8;
-    padding: 15px;
-    overflow-x: auto;
-}
-
-.top-nav button {
-    flex-shrink: 0;
-    white-space: nowrap;
-}
-
-.top-nav a,
-.top-nav button {
-    color: white;
-    text-decoration: none;
-    padding: 12px 16px;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    font-size: 15px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.top-nav a:hover,
-.top-nav button:hover {
-    background: #60408D;
-}
-.main-content {
-    flex: 1;
-    width: 100%;
-    min-width: 0;
-    padding: 25px;
-    box-sizing: border-box;
-}
-form {
-    background: white;
-    padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(118, 81, 168, 0.08);
-    border: 1px solid #E9DDF7;
-    margin: 20px 0;
     max-width: 600px;
+    margin: 20px auto;
+    padding: 25px;
+    background: white;
+    border: 1px solid #E9DDF7;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(118, 81, 168, 0.08);
 }
 
-form input {
+input,
+textarea,
+select {
     width: 100%;
-    padding: 13px;
+    padding: 12px;
     margin: 10px 0;
     border: 1px solid #D8CBE8;
     border-radius: 8px;
-    box-sizing: border-box;
     font-size: 15px;
+    background: #FDFCFF;
 }
 
-form input:focus {
+input:focus,
+textarea:focus,
+select:focus {
     outline: none;
     border-color: #7651A8;
     box-shadow: 0 0 0 3px rgba(118, 81, 168, 0.12);
 }
 
-form button {
-    padding: 12px 22px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-}
-/* Section Headings */
+/* General Buttons */
 
-.main-content section {
-    background: #FCFAFF;
-    padding: 22px;
-    margin: 25px 0;
-    border-radius: 14px;
-}
-
-.main-content section h2 {
-    color: #FFFFFF;
-    font-size: 22px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid #E9DDF7;
-}
-
-.main-content > section > h3 {
-    color: #60408D;
-    margin-top: 22px;
-}
-/* Professional Records */
-
-#donationList,
-#inventoryList,
-#volunteerList,
-#expenseList {
-    display: grid;
-    gap: 12px;
-    margin: 20px 0;
-}
-
-#donationList > *,
-#inventoryList > *,
-#volunteerList > *,
-#expenseList > * {
-    background: white;
-    padding: 16px;
-    border: 1px solid #E9DDF7;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(118, 81, 168, 0.06);
-}
-/* Reports Styling */
-
-#reports .card {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 15px;
-}
-
-#reports .card h3 {
-    margin-bottom: 5px;
-}
-
-#reports .card p {
-    margin-top: 5px;
-    font-size: 22px;
-    font-weight: bold;
-    color: #60408D;
-}
-/* Sticky Sidebar */
-
-.sidebar {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    box-sizing: border-box;
-    align-self: flex-start;
-    overflow-y: auto;
-}
-.sidebar nav a {
-    display: block;
-    font-weight: 500;
-    border-left: 3px solid transparent;
-}
-
-.sidebar nav a:hover {
-    background: rgba(255, 255, 255, 0.18);
-    border-left: 3px solid white;
-    padding-left: 20px;
-}
-#dashboard {
-    background: linear-gradient(135deg, #7651A8, #A78BCE);
-    color: white;
-    padding: 30px;
-    border-radius: 16px;
-    margin-bottom: 25px;
-}
-
-#dashboard h2 {
-    color: white;
-    font-size: 26px;
-    border: none;
-}
-
-#dashboard p {
-    color: white;
-    font-size: 15px;
-}
-.container .card {
-    border-top: 4px solid #7651A8;
-}
-
-.container .card h3 {
-    font-size: 16px;
-    margin-bottom: 12px;
-}
-
-.container .card p {
-    font-size: 28px;
-    color: #60408D;
-}
-.sidebar nav a:active {
-    background: rgba(255, 255, 255, 0.25);
-}
-.sidebar nav a {
-    margin-bottom: 5px;
-    letter-spacing: 0.3px;
-}
-.main-content section h2 {
-    border-left: 4px solid #7651A8;
-    padding-left: 12px;
-}
 button {
+    background: #7651A8;
+    color: white;
+    border: none;
     border-radius: 8px;
     padding: 12px 20px;
     font-size: 15px;
     font-weight: 600;
+    cursor: pointer;
     transition: 0.3s ease;
 }
 
 button:hover {
     background: #60408D;
-    transform: translateY(-2px);
-}
-form {
-    max-width: 650px;
-    margin: 20px auto;
-}
-
-form input {
-    background: #FDFCFF;
 }
 
 form button {
     min-width: 140px;
 }
-#reports .card {
-    padding: 25px;
-    border-top: 4px solid #7651A8;
-}
 
-#reports .card p {
-    font-size: 24px;
-    color: #60408D;
-}
-@media (max-width: 500px) {
-    .container {
-        grid-template-columns: 1fr;
-    }
+/* Footer */
 
-    .main-content section {
-        padding: 15px;
-    }
-
-    .card {
-        padding: 18px;
-    }
-}
 footer {
     background: #7651A8;
     color: white;
@@ -526,78 +159,417 @@ footer p {
     margin: 0;
     color: white;
 }
-#donationList > *,
-#inventoryList > *,
-#volunteerList > *,
-#expenseList > * {
-    border-left: 4px solid #A78BCE;
+
+/* =========================================
+   3. ADMIN DASHBOARD MAIN LAYOUT
+========================================= */
+
+.app-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    min-height: 100vh;
+    background: #F7F4FC;
+}
+
+/* =========================================
+   4. ADMIN LEFT SIDEBAR
+========================================= */
+
+.top-nav {
+    flex: 0 0 240px;
+    width: 240px;
+    min-width: 240px;
+    min-height: 100vh;
+    height: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+
+    padding: 22px 14px;
+    background: #60408D;
+
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 999;
+}
+
+/* Sidebar Brand */
+
+.sidebar-brand {
+    padding: 10px 8px 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    margin-bottom: 15px;
+}
+
+.sidebar-brand h2 {
+    color: white !important;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Sidebar Navigation */
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar-links button,
+.logout-link {
+    width: 100%;
+    background: transparent;
+    color: white;
+    border: none;
+    text-align: left;
+    padding: 13px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
     transition: 0.2s ease;
 }
 
-#donationList > *:hover,
-#inventoryList > *:hover,
-#volunteerList > *:hover,
-#expenseList > *:hover {
-    border-left-color: #7651A8;
-    transform: translateX(3px);
-}
-.logout-btn {
-    background: #60408D;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    padding: 10px 18px;
-    border-radius: 8px;
+.sidebar-links button:hover,
+.sidebar-links button.active {
+    background: #7651A8;
+    color: white;
 }
 
-.logout-btn:hover {
+.logout-link {
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.logout-link:hover {
     background: #49336B;
 }
+
+/* =========================================
+   5. ADMIN MAIN CONTENT
+========================================= */
+
 .main-content {
-    max-width: 1400px;
-    margin: 0 auto;
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0 25px 30px;
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
+/* =========================================
+   6. ADMIN HEADER
+========================================= */
+
+.main-header {
+    position: relative;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    background: white;
+    color: #60408D;
+    padding: 20px 25px;
+    margin: 0 -25px 25px;
+
+    border-bottom: 1px solid #E9DDF7;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 
-section {
-    scroll-margin-top: 20px;
-}
-#donations button,
-#inventory button {
-    width: auto;
-    padding: 7px 12px;
-    font-size: 13px;
-    margin: 8px 0;
-    border-radius: 6px;
-}
-.pdf-btn {
-    width: auto !important;
-    min-width: 0 !important;
-    padding: 5px 10px !important;
-    font-size: 12px !important;
-    font-weight: 500;
-    border-radius: 5px;
-    display: inline-block;
-}
-.pdf-btn {
-    display: block !important;
-    margin: 8px 0 !important;
+.main-header h1 {
+    color: #292333 !important;
+    font-family: Arial, sans-serif;
+    font-size: 23px;
+    margin: 0;
 }
 
-#userDonationTable,
-#userItemTable {
-    text-align: left !important;
-    overflow-x: auto;
+.main-header h2 {
+    color: #7651A8 !important;
+    margin: 0;
+}
+
+.admin-profile {
+    color: #60408D;
+    font-weight: 600;
+    padding: 9px 15px;
+    background: #F7F4FC;
+    border-radius: 20px;
+}
+
+/* =========================================
+   7. MOBILE MENU BUTTON
+========================================= */
+
+.mobile-menu-area {
+    display: none;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+#menuToggle {
+    width: 42px;
+    height: 42px;
+    padding: 5px;
+    font-size: 22px;
+    background: #7651A8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* =========================================
+   8. WELCOME BANNER
+========================================= */
+
+.welcome-banner {
+    width: 100%;
+    box-sizing: border-box;
+
+    background: linear-gradient(120deg, #60408D, #9272BB);
+    color: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+
+    text-align: left;
+}
+
+.welcome-banner h2 {
+    color: white !important;
+    margin: 0 0 9px;
+    font-size: 23px;
+    text-align: left;
+}
+
+.welcome-banner p {
+    color: white;
+    margin: 0;
+    font-size: 14px;
+    text-align: left;
+}
+
+/* =========================================
+   9. DASHBOARD SUMMARY CARDS
+========================================= */
+
+#dashboardContent .container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0 0 22px;
+}
+
+#dashboardContent .container .card {
+    background: white;
+    border-radius: 13px;
+    padding: 22px;
+    border: 1px solid #EEE8F5;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    text-align: left;
+}
+
+#dashboardContent .container .card h3 {
+    color: #51445F;
+    font-size: 15px;
+    margin: 0 0 12px;
+}
+
+#dashboardContent .container .card p {
+    color: #60408D;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 0;
+}
+
+#dashboardDonations,
+#dashboardInventory {
+    font-size: 32px;
+    font-weight: 800;
+    color: #60408D;
+    margin-top: 12px;
+}
+
+/* =========================================
+   10. DASHBOARD CHARTS AND RECENT DONATIONS
+========================================= */
+
+.dashboard-bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.dashboard-bottom-grid > .card {
+    min-width: 0;
+    background: white;
+}
+
+/* Chart Cards */
+
+#chartCard,
+#inventoryChartCard {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 22px;
+    box-sizing: border-box;
+    background: white;
+    border: 1px solid #EEE8F5;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+#chartCard canvas,
+#inventoryChartCard canvas {
+    max-width: 100%;
+}
+
+#inventoryChartCard {
+    min-height: 330px;
+    margin: 0;
+}
+
+#inventoryChartCard h3 {
+    color: #292333;
+    font-size: 17px;
+    margin: 0 0 18px;
+}
+
+.chart-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 20px;
     width: 100%;
 }
 
-#userDonationTable table,
-#userItemTable table {
-    margin-left: 0 !important;
-    margin-right: auto !important;
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 250px;
 }
+
+#inventoryStockChart {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Recent Donations */
+
+.recent-donations-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.recent-donations-card h3 {
+    margin-bottom: 18px;
+}
+
+#recentDonationsTable {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#recentDonationsTable table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+    background: white;
+}
+
+#recentDonationsTable th {
+    background: #7651A8;
+    color: white;
+    padding: 12px 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+#recentDonationsTable td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #E5E0ED;
+    font-size: 14px;
+}
+
+#recentDonationsTable tr:nth-child(even) {
+    background: #F7F4FC;
+}
+
+/* =========================================
+   11. ADMIN SECTION COMMON STYLES
+========================================= */
+
+.main-content section {
+    background: #FCFAFF;
+    padding: 22px;
+    margin: 25px 0;
+    border-radius: 14px;
+}
+
+.main-content section h2 {
+    color: #292333;
+    font-size: 22px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #E9DDF7;
+    margin-bottom: 18px;
+}
+
+.main-content > section > h3 {
+    color: #60408D;
+    margin-top: 22px;
+}
+
+/* Do not force display on sections.
+   JavaScript controls which section is visible. */
+
+#dashboard,
+#donationsSection,
+#inventorySection,
+#volunteersSection,
+#expensesSection,
+#reportsSection {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* =========================================
+   12. DONATIONS SECTION
+========================================= */
+
+#donationsSection > .card {
+    background: white;
+    border: 1px solid #E9DDF7;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(118,81,168,0.12);
+    text-align: left;
+}
+
+#donationsSection > h2,
+#donationsSection #totalAmount {
+    color: black !important;
+    border-left: none;
+    padding-left: 0;
+}
+
 #donationTable {
     width: 100%;
     overflow-x: auto;
@@ -624,22 +596,32 @@ section {
 #donationTable tr:nth-child(even) {
     background: #F1EAF9;
 }
-@media print {
-    button {
-        display: none;
-    }
 
-    body {
-        background: white;
-        color: black;
-    }
-
-    #donationTable th {
-        background: #7651A8 !important;
-        color: white !important;
-        print-color-adjust: exact;
-    }
+#donationTable tbody tr,
+#donationTable tbody td {
+    background: white;
 }
+
+/* =========================================
+   13. INVENTORY SECTION
+========================================= */
+
+#inventorySection > h2,
+#inventorySection #totalItems {
+    color: black !important;
+    border-left: none;
+    padding-left: 0;
+}
+
+#inventorySection > .card {
+    background: white;
+    border: 1px solid #E9DDF7;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(118,81,168,0.12);
+    text-align: left;
+}
+
 #itemDonationTable {
     width: 100%;
     overflow-x: auto;
@@ -666,24 +648,72 @@ section {
 #itemDonationTable tr:nth-child(even) {
     background: #F1EAF9;
 }
-@media print {
-    #itemDonationTable table {
-        border-collapse: collapse !important;
-        width: 100% !important;
-    }
 
-    #itemDonationTable th,
-    #itemDonationTable td {
-        border: 1px solid black !important;
-        padding: 10px !important;
-        color: black !important;
-    }
-
-    #itemDonationTable th {
-        background: #eeeeee !important;
-        print-color-adjust: exact;
-    }
+#itemDonationTable tbody tr,
+#itemDonationTable tbody td {
+    background: white;
 }
+
+/* Inventory Chart */
+
+#inventoryChartCard {
+    width: 100%;
+    max-width: 750px;
+    min-height: 350px;
+    margin: 25px auto;
+    padding: 25px;
+}
+
+/* =========================================
+   14. VOLUNTEER SECTION
+========================================= */
+
+#volunteersSection > h2 {
+    color: black !important;
+    border-left: none;
+    padding-left: 0;
+}
+
+.volunteer-outer-card {
+    background: white !important;
+    border: 1px solid #E9DDF7;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(118,81,168,0.12);
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    cursor: default;
+}
+
+.volunteer-inner-card {
+    background: white !important;
+    border: 1px solid #E9DDF7;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(118,81,168,0.08);
+    cursor: default;
+}
+
+.volunteer-inner-card:hover,
+.volunteer-outer-card:hover {
+    transform: none;
+}
+
+.volunteer-inner-card h3 {
+    color: black !important;
+    text-align: center;
+}
+
+.volunteer-inner-card form {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 20px auto 0;
+    padding: 10px;
+}
+
 #volunteerList {
     width: 100%;
     overflow-x: auto;
@@ -710,28 +740,57 @@ section {
 #volunteerList tr:nth-child(even) {
     background: #F1EAF9;
 }
-@media print {
-    #volunteerList table {
-        width: 100% !important;
-        border-collapse: collapse !important;
-    }
 
-    #volunteerList th,
-    #volunteerList td {
-        border: 1px solid black !important;
-        padding: 10px !important;
-        color: black !important;
-    }
+/* =========================================
+   15. EXPENSE SECTION
+========================================= */
 
-    #volunteerList th {
-        background: #eeeeee !important;
-        print-color-adjust: exact;
-    }
-
-    button {
-        display: none;
-    }
+#expensesSection > h2,
+#expensesSection #totalExpenses {
+    color: black !important;
+    border-left: none;
+    padding-left: 0;
 }
+
+.expense-outer-card {
+    background: white !important;
+    border: 1px solid #E9DDF7;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(118,81,168,0.12);
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    cursor: default;
+}
+
+.expense-inner-card {
+    background: white !important;
+    border: 1px solid #E9DDF7;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(118,81,168,0.08);
+    cursor: default;
+}
+
+.expense-outer-card:hover,
+.expense-inner-card:hover {
+    transform: none;
+}
+
+.expense-inner-card h3 {
+    color: black !important;
+}
+
+.expense-inner-card form {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 20px auto 0;
+    padding: 10px;
+}
+
 #expenseList {
     width: 100%;
     overflow-x: auto;
@@ -758,28 +817,25 @@ section {
 #expenseList tr:nth-child(even) {
     background: #F1EAF9;
 }
-@media print {
-    #expenseList table {
-        width: 100% !important;
-        border-collapse: collapse !important;
-    }
 
-    #expenseList th,
-    #expenseList td {
-        border: 1px solid black !important;
-        padding: 10px !important;
-        color: black !important;
-    }
+/* =========================================
+   16. REPORTS SECTION
+========================================= */
 
-    #expenseList th {
-        background: #eeeeee !important;
-        print-color-adjust: exact;
-    }
-
-    button {
-        display: none;
-    }
+#reports .card {
+    padding: 25px;
+    border-top: 4px solid #7651A8;
 }
+
+#reports .card h3 {
+    margin-bottom: 5px;
+}
+
+#reports .card p {
+    font-size: 24px;
+    color: #60408D;
+}
+
 .report-box {
     background: #F1EAF9;
     border: 1px solid #D8C9EB;
@@ -796,207 +852,114 @@ section {
     font-size: 18px;
     font-weight: bold;
 }
-#dashboard h2 {
-    color: white !important;
-}
-.top-nav button {
-    display: inline-block !important;
-    flex: 0 0 auto !important;
-    width: auto !important;
-    min-width: max-content;
-    color: white !important;
-}
 
-.top-nav {
-    width: 100%;
-    box-sizing: border-box;
-    overflow-x: auto;
-}
-#donationsSection > .card {
-    background: white;
-    border: 1px solid #E9DDF7;
-    border-radius: 15px;
-    padding: 24px;
-    box-shadow: 0 4px 15px rgba(118, 81, 168, 0.12);
-    text-align: left;
-}
-#donationsSection > h2,
-#donationsSection #totalAmount {
-    color: black !important;
-    border-left: none !important;
-    padding-left: 0 !important;
-}
-#donationTable tbody tr,
-#donationTable tbody tr:nth-child(odd),
-#donationTable tbody tr:nth-child(even),
-#donationTable tbody td {
-    background: white !important;
-}
-  /* Inventory heading and total */
-#inventorySection > h2,
-#inventorySection #totalItems {
-    color: black !important;
-    border-left: none !important;
-    padding-left: 0 !important;
-}
+/* =========================================
+   17. RECORD LISTS
+========================================= */
 
-/* White inventory card */
-#inventorySection > .card {
-    background: white;
-    border: 1px solid #E9DDF7;
-    border-radius: 15px;
-    padding: 24px;
-    box-shadow: 0 4px 15px rgba(118, 81, 168, 0.12);
-    text-align: left;
-}
-
-/* White inventory table rows */
-#itemDonationTable tbody tr,
-#itemDonationTable tbody td {
-    background: white !important;
-}
-
-/* Volunteer Management Card Design */
-
-#volunteersSection > h2 {
-    color: black !important;
-    border-left: none !important;
-    padding-left: 0 !important;
-}
-
-.volunteer-outer-card {
-    background: white !important;
-    border: 1px solid #E9DDF7;
-    border-radius: 15px;
-    padding: 24px;
-    box-shadow: 0 4px 15px rgba(118, 81, 168, 0.12);
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    cursor: default;
-}
-
-.volunteer-inner-card {
-    background: white !important;
-    border: 1px solid #E9DDF7;
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 2px 8px rgba(118, 81, 168, 0.08);
-    cursor: default;
-}
-
-.volunteer-inner-card:hover,
-.volunteer-outer-card:hover {
-    transform: none;
-}
-
-.volunteer-inner-card h3 {
-    color: #7651A8 !important;
-    text-align: center;
-}
-
-.volunteer-inner-card form {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    margin: 20px auto 0;
-    padding: 10px;
-}
-
-.volunteer-inner-card h3 {
-    color: black !important;
-}
-
-/* Expense Management Card Design */
-
-#expensesSection > h2,
-#expensesSection #totalExpenses {
-    color: black !important;
-    border-left: none !important;
-    padding-left: 0 !important;
-}
-
-.expense-outer-card {
-    background: white !important;
-    border: 1px solid #E9DDF7;
-    border-radius: 15px;
-    padding: 24px;
-    box-shadow: 0 4px 15px rgba(118, 81, 168, 0.12);
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    cursor: default;
-}
-
-.expense-inner-card {
-    background: white !important;
-    border: 1px solid #E9DDF7;
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 2px 8px rgba(118, 81, 168, 0.08);
-    cursor: default;
-}
-
-.expense-outer-card:hover,
-.expense-inner-card:hover {
-    transform: none;
-}
-
-.expense-inner-card h3 {
-    color: black !important;
-}
-
-.expense-inner-card form {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    margin: 20px auto 0;
-    padding: 10px;
-}
-#chartCard,
-#inventoryChartCard {
-    width: 48%;
-    max-width: 500px;
+#donationList,
+#inventoryList,
+#volunteerList,
+#expenseList {
+    display: grid;
+    gap: 12px;
     margin: 20px 0;
-    padding: 15px;
-    box-sizing: border-box;
 }
 
-#chartCard canvas,
-#inventoryChartCard canvas {
-    width: 100% !important;
-    height: 250px !important;
-    max-height: 250px;
+#donationList > *,
+#inventoryList > *,
+#volunteerList > *,
+#expenseList > * {
+    background: white;
+    padding: 16px;
+    border: 1px solid #E9DDF7;
+    border-left: 4px solid #A78BCE;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(118,81,168,0.06);
+    transition: 0.2s ease;
 }
 
-@media (max-width: 600px) {
-    #chartCard,
-    #inventoryChartCard {
-        width: 100%;
-    }
+#donationList > *:hover,
+#inventoryList > *:hover,
+#volunteerList > *:hover,
+#expenseList > *:hover {
+    border-left-color: #7651A8;
+    transform: translateX(3px);
 }
-.chart-container {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    gap: 20px;
-    flex-wrap: nowrap;
+
+/* =========================================
+   18. OTHER TABLES
+========================================= */
+
+#userDonationTable,
+#userItemTable {
+    text-align: left;
+    overflow-x: auto;
     width: 100%;
 }
-@media (max-width: 600px) {
-    .chart-container {
-        flex-wrap: wrap;
-    }
 
-    #chartCard,
-    #inventoryChartCard {
-        width: 100%;
-    }
+#userDonationTable table,
+#userItemTable table {
+    margin-left: 0;
+    margin-right: auto;
 }
+
+/* =========================================
+   19. BUTTONS AND PRINT
+========================================= */
+
+#donations button,
+#inventory button {
+    width: auto;
+    padding: 7px 12px;
+    font-size: 13px;
+    margin: 8px 0;
+    border-radius: 6px;
+}
+
+.pdf-btn {
+    display: block;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+    font-weight: 500;
+    border-radius: 5px;
+    margin: 8px 0 !important;
+}
+
+.logout-btn {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    left: auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 10px 18px;
+    background: #60408D;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 8px;
+    z-index: 1000;
+}
+
+.logout-btn:hover {
+    background: #49336B;
+}
+
+/* =========================================
+   20. FOOTER
+========================================= */
+
 #footer {
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+
     background: #60408D;
     color: white;
     padding: 30px 5%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1011,7 +974,6 @@ section {
     font-style: italic;
     font-size: 27px;
     margin: 0;
-    visibility: visible;
 }
 
 #footer p {
@@ -1019,9 +981,322 @@ section {
     line-height: 1.5;
 }
 
-@media (max-width: 700px) {
+/* =========================================
+   21. MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media screen and (max-width: 700px) {
+
+    /* Main layout */
+
+    .app-layout {
+        display: block;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    /* Slide-out sidebar */
+
+    .top-nav {
+        position: fixed;
+        top: 0;
+        left: -260px;
+        bottom: 0;
+
+        width: 250px;
+        min-width: 250px;
+        height: 100vh;
+        min-height: 100vh;
+
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+
+        padding: 20px 14px;
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        z-index: 2000;
+        transition: left 0.3s ease;
+    }
+
+    .top-nav.sidebar-open {
+        left: 0;
+    }
+
+    /* Mobile navigation */
+
+    .sidebar-brand {
+        padding: 5px 8px 12px;
+        margin-bottom: 5px;
+    }
+
+    .sidebar-brand h2 {
+        font-size: 18px;
+    }
+
+    .sidebar-links {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .sidebar-links button {
+        width: 100%;
+        flex: none;
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .logout-link {
+        width: 100%;
+        margin-top: auto;
+        align-self: stretch;
+    }
+
+    /* Main content */
+
+    .main-content {
+        width: 100%;
+        min-width: 0;
+        padding: 0 12px 20px;
+        margin: 0;
+        overflow-x: hidden;
+    }
+
+    /* Header */
+
+    .main-header {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+
+        gap: 12px;
+        padding: 15px;
+        margin: 0 -12px 18px;
+    }
+
+    .mobile-menu-area {
+        display: block;
+        flex: 0 0 auto;
+    }
+
+    .menu-toggle,
+    #menuToggle {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+
+        width: 42px;
+        height: 42px;
+        padding: 5px;
+
+        font-size: 22px;
+        background: #7651A8;
+        color: white;
+        border-radius: 8px;
+        position: relative;
+        z-index: 2001;
+    }
+
+    .main-header h1 {
+        font-size: 19px;
+        margin: 0 !important;
+    }
+
+    .admin-profile {
+        margin-left: auto;
+    }
+
+    /* Welcome banner */
+
+    .welcome-banner {
+        padding: 20px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 20px;
+    }
+
+    /* Dashboard summary cards */
+
+    #dashboardContent .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #dashboardContent .container .card {
+        padding: 14px;
+    }
+
+    #dashboardContent .container .card h3 {
+        font-size: 13px;
+    }
+
+    #dashboardContent .container .card p {
+        font-size: 21px;
+    }
+
+    /* Dashboard bottom section */
+
+    .dashboard-bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .chart-container {
+        flex-wrap: wrap;
+    }
+
+    #chartCard,
+    #inventoryChartCard {
+        width: 100%;
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    #inventoryChartCard {
+        min-height: 320px;
+        margin: 15px 0;
+    }
+
+    .chart-wrapper {
+        height: 230px;
+    }
+
+    /* Admin sections */
+
+    .main-content section {
+        padding: 15px;
+        margin: 18px 0;
+        max-width: 100%;
+    }
+
+    .main-content section h2 {
+        font-size: 19px;
+    }
+
+    #donationsSection > .card,
+    #inventorySection > .card,
+    .volunteer-outer-card,
+    .expense-outer-card {
+        padding: 15px;
+    }
+
+    .volunteer-inner-card,
+    .expense-inner-card {
+        padding: 14px;
+    }
+
+    /* Tables */
+
+    #donationTable,
+    #itemDonationTable,
+    #volunteerList,
+    #expenseList,
+    #recentDonationsTable,
+    #userDonationTable,
+    #userItemTable {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    #donationTable table,
+    #itemDonationTable table,
+    #volunteerList table,
+    #expenseList table,
+    #recentDonationsTable table {
+        min-width: 550px;
+    }
+
+    /* Footer */
+
     #footer {
         flex-direction: column;
         text-align: center;
+        padding: 25px 15px;
+    }
+
+    #footer h2 {
+        font-size: 23px;
+    }
+
+    /* General cards and forms */
+
+    .card {
+        padding: 18px;
+    }
+
+    form {
+        padding: 18px;
+    }
+}
+
+/* =========================================
+   22. SMALL MOBILE SCREENS
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+    #dashboardContent .container {
+        grid-template-columns: 1fr;
+    }
+
+    .main-header h1 {
+        font-size: 17px;
+    }
+
+    #dashboardContent .container .card p {
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   23. PRINT STYLES
+========================================= */
+
+@media print {
+
+    button,
+    .top-nav,
+    .menu-toggle,
+    #menuToggle {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    #donationTable table,
+    #itemDonationTable table,
+    #volunteerList table,
+    #expenseList table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    #donationTable th,
+    #donationTable td,
+    #itemDonationTable th,
+    #itemDonationTable td,
+    #volunteerList th,
+    #volunteerList td,
+    #expenseList th,
+    #expenseList td {
+        border: 1px solid black !important;
+        padding: 10px !important;
+        color: black !important;
+    }
+
+    #donationTable th,
+    #itemDonationTable th,
+    #volunteerList th,
+    #expenseList th {
+        background: #EEEEEE !important;
+        print-color-adjust: exact;
     }
 }

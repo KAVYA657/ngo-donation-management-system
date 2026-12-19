@@ -6,7 +6,6 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
-    collection,
     collectionGroup,
     getDocs,
     doc,
@@ -21,6 +20,7 @@ onAuthStateChanged(auth, async function(user) {
     }
 
     try {
+
         const adminRef = doc(db, "admins", user.uid);
         const adminSnap = await getDoc(adminRef);
 
@@ -37,6 +37,7 @@ onAuthStateChanged(auth, async function(user) {
         let totalDonations = 0;
 
         moneySnapshot.forEach(function(docSnap) {
+
             const data = docSnap.data();
             const amount = Number(data.amount || 0);
 
@@ -53,6 +54,7 @@ onAuthStateChanged(auth, async function(user) {
         let totalItems = 0;
 
         itemSnapshot.forEach(function(docSnap) {
+
             const data = docSnap.data();
             const quantity = Number(data.quantity || 0);
 
@@ -61,25 +63,6 @@ onAuthStateChanged(auth, async function(user) {
             }
         });
 
-        // Load volunteers
-        const volunteerSnapshot = await getDocs(
-            collection(db, "users", user.uid, "volunteers")
-        );
-
-        // Load expenses
-        const expenseSnapshot = await getDocs(
-            collection(db, "users", user.uid, "expenses")
-        );
-
-        let totalExpenses = 0;
-
-        expenseSnapshot.forEach(function(docSnap) {
-            const data = docSnap.data();
-            totalExpenses += Number(data.amount || 0);
-        });
-
-        const balance = totalDonations - totalExpenses;
-
         // Display report values
         document.getElementById("reportDonations").textContent =
             "₹" + totalDonations;
@@ -87,16 +70,8 @@ onAuthStateChanged(auth, async function(user) {
         document.getElementById("reportInventory").textContent =
             totalItems + " items";
 
-        document.getElementById("reportVolunteers").textContent =
-            volunteerSnapshot.size + " volunteers";
-
-        document.getElementById("reportExpenses").textContent =
-            "₹" + totalExpenses;
-
-        document.getElementById("reportBalance").textContent =
-            "₹" + balance;
-
     } catch (error) {
+
         console.error(error);
         alert("Unable to load reports: " + error.message);
     }

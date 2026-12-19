@@ -1,3 +1,4 @@
+
 import { auth, db } from "./firebase.js";
 
 import {
@@ -8,7 +9,8 @@ import {
     collectionGroup,
     getDocs,
     doc,
-    getDoc
+    getDoc,
+    deleteDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const totalAmount = document.getElementById("totalAmount");
@@ -40,19 +42,29 @@ onAuthStateChanged(auth, async function(user) {
 
         const header = document.createElement("tr");
 
-        ["Name", "Address", "Email", "Amount", "Date"].forEach(function(item) {
+        [
+            "Name",
+            "Address",
+            "Email",
+            "Amount",
+            "Delete"
+        ].forEach(function(item) {
+
             const th = document.createElement("th");
             th.textContent = item;
             header.appendChild(th);
+
         });
 
         table.appendChild(header);
 
         snapshot.forEach(function(docSnap) {
+
             const data = docSnap.data();
             const amount = Number(data.amount || 0);
 
             if (data.name && data.email && amount > 0) {
+
                 total += amount;
 
                 const row = document.createElement("tr");
@@ -61,18 +73,52 @@ onAuthStateChanged(auth, async function(user) {
                     data.name,
                     data.address || "",
                     data.email,
-                    "₹" + amount,
-                    data.createdAt?.toDate
-                        ? data.createdAt.toDate().toLocaleDateString()
-                        : ""
+                    "₹" + amount
                 ].forEach(function(value) {
+
                     const cell = document.createElement("td");
                     cell.textContent = value;
                     row.appendChild(cell);
+
                 });
+
+                const deleteCell = document.createElement("td");
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "🗑️";
+                deleteButton.title = "Delete record";
+                deleteButton.style.cursor = "pointer";
+                deleteButton.style.border = "none";
+                deleteButton.style.background = "transparent";
+                deleteButton.style.fontSize = "18px";
+
+                deleteButton.addEventListener("click", async function() {
+
+                    const confirmDelete = confirm(
+                        "Are you sure you want to delete this donation record?"
+                    );
+
+                    if (!confirmDelete) return;
+
+                    try {
+                        await deleteDoc(docSnap.ref);
+
+                        alert("Donation record deleted successfully!");
+
+                        window.location.reload();
+
+                    } catch(error) {
+                        alert("Unable to delete record: " + error.message);
+                    }
+
+                });
+
+                deleteCell.appendChild(deleteButton);
+                row.appendChild(deleteCell);
 
                 table.appendChild(row);
             }
+
         });
 
         totalAmount.textContent = "Total Donations: ₹" + total;
@@ -81,6 +127,9 @@ onAuthStateChanged(auth, async function(user) {
 
     } catch (error) {
         console.error(error);
-        donationTable.textContent = "Unable to load donations. Please try again.";
+
+        donationTable.textContent =
+            "Unable to load donations. Please try again.";
     }
+
 });
