@@ -8,33 +8,43 @@
 
     <script type="module">
 
-        import {
-            onAuthStateChanged
-        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";       import {
-            doc,
-            getDoc
-        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { auth, db } from "./firebase.js";
 
-        onAuthStateChanged(auth, async (user) => {
-            if (!user) {
-                window.location.href = "login.html";
-                return;
+    import {
+        onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    import {
+        doc,
+        getDoc
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    onAuthStateChanged(auth, async (user) => {
+
+        if (!user) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        try {
+            const adminRef = doc(db, "admins", user.uid);
+            const adminSnap = await getDoc(adminRef);
+
+            if (!adminSnap.exists() ||
+                adminSnap.data().role !== "admin") {
+
+                window.location.href = "user.html";
             }
 
-            try {
-                const adminRef = doc(db, "admins", user.uid);
-                const adminSnap = await getDoc(adminRef);
+        } catch (error) {
+            console.error("Admin verification error:", error);
+            alert("Unable to verify admin access. Please try again.");
+            window.location.href = "login.html";
+        }
 
-                if (!adminSnap.exists() ||
-                    adminSnap.data().role !== "admin") {
-                    window.location.href = "user.html";
-                }
-            } catch (error) {
-                alert("Unable to verify admin access. Please try again.");
-                window.location.href = "login.html";
-            }
-        });
-    </script>
+    });
+
+</script>
 </head>
 
 <body>
