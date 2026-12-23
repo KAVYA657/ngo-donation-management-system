@@ -67,7 +67,12 @@
                 onclick="showSection('inventory')">
                 ▣ Inventory
             </button>
-
+          
+            <button type="button"
+                data-section="distribution"
+            onclick="showSection('distribution')">
+              ♧ Distribution
+</button>
             <button type="button"
                 data-section="reports"
                 onclick="showSection('reports')">
@@ -198,6 +203,61 @@
             </div>
 
         </section>
+      <!-- DISTRIBUTION MANAGEMENT -->
+<section id="distributionSection" style="display:none">
+
+    <h2>Distribution Management</h2>
+
+    
+<div class="card">
+    <h3>Record New Distribution</h3>
+
+    <form id="distributionForm">
+
+        <label>NGO Name</label>
+        <input type="text" id="ngoName" required
+               placeholder="Enter NGO name">
+
+        <label>Contact Number</label>
+        <input type="tel" id="ngoContact" required
+               placeholder="Enter contact number">
+
+        <label>Distribution Type</label>
+        <select id="distributionType" required>
+            <option value="">Select Type</option>
+            <option value="Money">Money</option>
+            <option value="Items">Items</option>
+        </select>
+
+        <label>Amount (₹)</label>
+        <input type="number" id="distributionAmount"
+               min="1" placeholder="Enter amount">
+
+        <label>Item Name</label>
+        <input type="text" id="distributionItem"
+               placeholder="Enter item name">
+
+        <label>Quantity</label>
+        <input type="number" id="distributionQuantity"
+               min="1" placeholder="Enter quantity">
+
+        <label>Distribution Date</label>
+        <input type="date" id="distributionDate" required>
+
+        <button type="submit">Save Distribution</button>
+
+    </form>
+</div>
+
+<div class="card">
+    <h3>NGO Distribution Records</h3>
+    <div id="distributionRecords">
+        No distribution records yet.
+    </div>
+</div>
+
+
+</section>
 
         <!-- REPORTS -->
         <section id="reportsSection" style="display: none;">
@@ -235,6 +295,7 @@ function showSection(sectionName) {
 
     document.getElementById("donationsSection").style.display = "none";
     document.getElementById("inventorySection").style.display = "none";
+  document.getElementById("distributionSection").style.display = "none";
     document.getElementById("reportsSection").style.display = "none";
 
     if (sectionName === "dashboard") {
@@ -264,6 +325,8 @@ function showSection(sectionName) {
 <script type="module" src="donations.js"></script>
 <script type="module" src="inventory.js"></script>
 <script type="module" src="reports.js"></script>
+<script type="module" src="distribution.js"></script>
+<script type="module" src="dashboardChart.js"></script>
 
 <!-- LOGOUT -->
 <script type="module">

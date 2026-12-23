@@ -1,4 +1,3 @@
-
 import { auth, db } from "./firebase.js";
 
 import {
@@ -6,6 +5,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
+    collection,
     collectionGroup,
     getDocs,
     doc,
@@ -32,13 +32,110 @@ onAuthStateChanged(auth, async function(user) {
             return;
         }
 
+        // Get received item donations
         const snapshot = await getDocs(
             collectionGroup(db, "itemDonations")
         );
 
-        const resourceTotals = {};
-        const table = document.createElement("table");
+        // Get distribution records
+        const distributionSnapshot = await getDocs(
+            collection(db, "distributions")
+        );
 
+        const resourceTotals = {};
+        const distributedTotals = {};
+
+        // Calculate received quantities
+        snapshot.forEach(function(docSnap) {
+
+            const data = docSnap.data();
+            const quantity = Number(data.quantity || 0);
+
+            if (
+                data.status === "Received" &&
+                data.itemName &&
+                quantity > 0
+            ) {
+                const itemName = data.itemName.trim().toLowerCase();
+
+                resourceTotals[itemName] =
+                    (resourceTotals[itemName] || 0) + quantity;
+            }
+        });
+
+        // Calculate distributed quantities
+        distributionSnapshot.forEach(function(docSnap) {
+
+            const data = docSnap.data();
+
+            if (
+                data.distributionType === "Items" &&
+                data.itemName &&
+                Number(data.quantity) > 0
+            ) {
+                const itemName = data.itemName.trim().toLowerCase();
+
+                distributedTotals[itemName] =
+                    (distributedTotals[itemName] || 0) +
+                    Number(data.quantity);
+            }
+        });
+
+        // Calculate available stock
+        let total = 0;
+
+        const stockList = document.createElement("div");
+        stockList.className = "card";
+
+        const stockHeading = document.createElement("h3");
+        stockHeading.textContent = "Available Stock After Distribution";
+        stockList.appendChild(stockHeading);
+
+        Object.entries(resourceTotals).forEach(function(entry) {
+
+            const itemName = entry[0];
+            const received = entry[1];
+
+            const distributed = distributedTotals[itemName] || 0;
+            const available = Math.max(0, received - distributed);
+
+            total += available;
+
+            const record = document.createElement("p");
+
+            record.textContent =
+                itemName.toUpperCase() +
+                " - Received: " + received +
+                " | Distributed: " + distributed +
+                " | Available: " + available;
+
+            stockList.appendChild(record);
+
+            if (distributed > received) {
+                const warning = document.createElement("p");
+                warning.textContent =
+                    "Stock discrepancy: distributed quantity exceeds received quantity for " +
+                    itemName;
+                stockList.appendChild(warning);
+            }
+        });
+
+        if (Object.keys(resourceTotals).length === 0) {
+            const message = document.createElement("p");
+            message.textContent = "No received items available.";
+            stockList.appendChild(message);
+        }
+
+        totalItems.textContent = "Total Available Items: " + total;
+
+        // Display stock summary
+        itemDonationTable.parentNode.insertBefore(
+            stockList,
+            itemDonationTable
+        );
+
+        // Create original donation records table
+        const table = document.createElement("table");
         const header = document.createElement("tr");
 
         [
@@ -52,28 +149,22 @@ onAuthStateChanged(auth, async function(user) {
             "Status",
             "Delete"
         ].forEach(function(item) {
+
             const th = document.createElement("th");
             th.textContent = item;
             header.appendChild(th);
+
         });
 
         table.appendChild(header);
 
-        let total = 0;
-
+        // Display donation records without changing them
         snapshot.forEach(function(docSnap) {
 
             const data = docSnap.data();
             const quantity = Number(data.quantity || 0);
 
             if (data.name && data.email && data.itemName && quantity > 0) {
-
-                if (data.status === "Received") {
-                    total += quantity;
-
-                    resourceTotals[data.itemName] =
-                        (resourceTotals[data.itemName] || 0) + quantity;
-                }
 
                 const row = document.createElement("tr");
 
@@ -133,11 +224,10 @@ onAuthStateChanged(auth, async function(user) {
 
         });
 
-        totalItems.textContent = "Total Items: " + total;
-
         itemDonationTable.replaceChildren(table);
 
     } catch (error) {
+
         console.error(error);
 
         itemDonationTable.textContent =
