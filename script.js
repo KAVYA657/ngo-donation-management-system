@@ -137,54 +137,7 @@ async function loadItemDonations() {
 
     document.getElementById("dashboardInventory").textContent =
         totalItems;
-  // Create Inventory Stock Distribution Chart
-const canvas = document.getElementById("inventoryStockChart");
-
-if (canvas && typeof Chart !== "undefined") {
-
-    if (window.inventoryChartInstance) {
-        window.inventoryChartInstance.destroy();
-    }
-
-    window.inventoryChartInstance = new Chart(canvas, {
-        type: "doughnut",
-
-        data: {
-            labels: Object.keys(resourceTotals),
-            datasets: [{
-                data: Object.values(resourceTotals),
-                backgroundColor: [
-                    "#7651A8",
-                    "#E5B84B",
-                    "#54A69B",
-                    "#D99A55",
-                    "#9274C5"
-                ],
-                borderWidth: 2,
-                borderColor: "#FFFFFF"
-            }]
-        },
-
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-    position: "bottom",
-    labels: {
-        font: {
-            size: 13
-        },
-        padding: 15
-    }
 }
-            }
-        }
-    });
-}
-}
-
-
 // Check admin login and load dashboard data
 onAuthStateChanged(auth, async function(user) {
 
