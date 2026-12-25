@@ -13,6 +13,21 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const distributionForm = document.getElementById("distributionForm");
+const distributionType = document.getElementById("distributionType");
+const amountFields = document.getElementById("amountFields");
+const itemFields = document.getElementById("itemFields");
+
+function updateDistributionFields() {
+    amountFields.style.display =
+        distributionType.value === "Money" ? "block" : "none";
+
+    itemFields.style.display =
+        distributionType.value === "Items" ? "block" : "none";
+}
+
+distributionType.addEventListener("change", updateDistributionFields);
+
+updateDistributionFields();
 const distributionRecords = document.getElementById("distributionRecords");
 
 let isAdmin = false;
@@ -99,6 +114,7 @@ distributionForm.addEventListener("submit", async (event) => {
     let amount = null;
     let itemName = null;
     let quantity = null;
+    let unit = null;
 
     if (distributionType === "Money") {
         amount = Number(
@@ -114,8 +130,8 @@ distributionForm.addEventListener("submit", async (event) => {
         quantity = Number(
             document.getElementById("distributionQuantity").value
         );
-
-        if (!itemName || !Number.isInteger(quantity) || quantity <= 0) {
+      unit = document.getElementById("distributionUnit").value;
+        if (!itemName || !unit || !Number.isInteger(quantity) || quantity <= 0) {
             alert("Enter a valid item name and quantity.");
             return;
         }
@@ -140,16 +156,17 @@ distributionForm.addEventListener("submit", async (event) => {
     }
 
     try {
-        await addDoc(collection(db, "distributions"), {
-            ngoName,
-            ngoContact,
-            distributionType,
-            amount,
-            itemName,
-            quantity,
-            distributionDate,
-            createdAt: serverTimestamp()
-        });
+    await addDoc(collection(db, "distributions"), {
+        ngoName,
+        ngoContact,
+        distributionType,
+        amount,
+        itemName,
+        quantity,
+        unit,
+        distributionDate,
+        createdAt: serverTimestamp()
+    });
 
         alert("Distribution record saved successfully!");
 
@@ -163,6 +180,7 @@ distributionForm.addEventListener("submit", async (event) => {
 });
 
 // Display distribution records
+
 async function loadDistributions() {
     if (!isAdmin) return;
 
@@ -176,7 +194,8 @@ async function loadDistributions() {
         distributionRecords.replaceChildren();
 
         if (snapshot.empty) {
-            distributionRecords.textContent = "No distribution records yet.";
+            distributionRecords.textContent =
+                "No distribution records yet.";
             return;
         }
 
@@ -192,39 +211,187 @@ async function loadDistributions() {
             )
         );
 
-        records.forEach((data) => {
-            const card = document.createElement("div");
-            card.className = "card";
+        // Search and export toolbar
+        const toolbar = document.createElement("div");
+        toolbar.className = "distribution-history-toolbar";
 
-            const heading = document.createElement("h3");
-            heading.textContent = data.ngoName || "NGO";
-            card.appendChild(heading);
+        const search = document.createElement("input");
+        search.type = "search";
+        search.placeholder = "Search NGO or item...";
+        search.className = "distribution-search";
 
-            const details = document.createElement("p");
+        const exportButton = document.createElement("button");
+        exportButton.textContent = "🖨 Print";
+        exportButton.className = "export-csv-btn";
+        toolbar.appendChild(search);
+        toolbar.appendChild(exportButton);
 
-            if (data.distributionType === "Money") {
-                details.textContent =
-                    `Type: Money | Amount: ₹${data.amount}`;
-            } else {
-                details.textContent =
-                    `Type: Items | Item: ${data.itemName} | Quantity: ${data.quantity}`;
-            }
+        distributionRecords.appendChild(toolbar);
 
-            card.appendChild(details);
+        // Create table
+        const table = document.createElement("table");
+        table.className = "distribution-history-table";
 
-            const contact = document.createElement("p");
-            contact.textContent = `Contact: ${data.ngoContact || "Not provided"}`;
-            card.appendChild(contact);
+        const headers = [
+            "Type",
+            "Item Name / Amount",
+            "Quantity",
+            "Unit",
+            "Recipient / NGO",
+            "Date",
+            "Status"
+        ];
 
-            const date = document.createElement("p");
-            date.textContent = `Date: ${data.distributionDate || "Not provided"}`;
-            card.appendChild(date);
+        const headerRow = document.createElement("tr");
 
-            distributionRecords.appendChild(card);
+        headers.forEach((heading) => {
+            const th = document.createElement("th");
+            th.textContent = heading;
+            headerRow.appendChild(th);
         });
+
+        table.appendChild(headerRow);
+
+        const tbody = document.createElement("tbody");
+        table.appendChild(tbody);
+
+        function displayRecords(searchText = "") {
+            tbody.replaceChildren();
+
+            const filteredRecords = records.filter((data) => {
+                const text = [
+                    data.ngoName,
+                    data.itemName,
+                    data.distributionType,
+                    data.distributionDate
+                ].join(" ").toLowerCase();
+
+                return text.includes(searchText.toLowerCase());
+            });
+
+            filteredRecords.forEach((data) => {
+                const row = document.createElement("tr");
+
+                const isMoney =
+                    data.distributionType === "Money";
+
+                const values = [
+                    data.distributionType || "Items",
+                    isMoney ? "₹" + data.amount : data.itemName,
+                    isMoney ? "—" : data.quantity,
+                    isMoney ? "—" : (data.unit || "—"),
+                    data.ngoName || "NGO",
+                    data.distributionDate || "Not provided"
+                ];
+
+                values.forEach((value, index) => {
+                    const cell = document.createElement("td");
+
+                    if (index === 5 && value !== "Not provided") {
+                        const parts = value.split("-");
+                        cell.textContent = parts.length === 3
+                            ? parts[2] + "/" + parts[1] + "/" + parts[0]
+                            : value;
+                    } else {
+                        cell.textContent = value;
+                    }
+
+                    row.appendChild(cell);
+                });
+
+                const statusCell = document.createElement("td");
+                const status = document.createElement("span");
+
+                status.textContent = "Distributed";
+                status.className = "distribution-status";
+
+                statusCell.appendChild(status);
+                row.appendChild(statusCell);
+
+                tbody.appendChild(row);
+            });
+
+            if (filteredRecords.length === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 7;
+                cell.textContent = "No matching records found.";
+
+                row.appendChild(cell);
+                tbody.appendChild(row);
+            }
+        }
+
+        // Search records
+        search.addEventListener("input", function() {
+            displayRecords(search.value);
+        });
+
+        // Print distribution records
+exportButton.addEventListener("click", function() {
+
+    const printWindow = window.open("", "_blank");
+
+    if (!printWindow) {
+        alert("Please allow pop-ups to print.");
+        return;
+    }
+
+    const printTable = table.cloneNode(true);
+
+    printWindow.document.write(`
+        <html>
+        <head>
+            <title>Distribution History</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    padding: 20px;
+                }
+
+                h2 {
+                    text-align: center;
+                    color: #60408D;
+                }
+
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+
+                th, td {
+                    border: 1px solid #999;
+                    padding: 10px;
+                    text-align: center;
+                }
+
+                th {
+                    background: #60408D;
+                    color: white;
+                }
+            </style>
+        </head>
+        <body>
+            <h2>Helping Hands NGO - Distribution History</h2>
+            ${printTable.outerHTML}
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+    printWindow.focus();
+
+    printWindow.onload = function() {
+        printWindow.print();
+    };
+});
+
+        distributionRecords.appendChild(table);
 
     } catch (error) {
         console.error(error);
-        distributionRecords.textContent = "Unable to load distribution records.";
+        distributionRecords.textContent =
+            "Unable to load distribution records.";
     }
 }

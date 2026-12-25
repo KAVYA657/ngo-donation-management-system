@@ -81,58 +81,80 @@ onAuthStateChanged(auth, async function(user) {
             }
         });
 
-        // Calculate available stock
-        let total = 0;
+        
+// Calculate available stock
+let total = 0;
 
-        const stockList = document.createElement("div");
-        stockList.className = "card";
+const stockList = document.createElement("div");
+stockList.className = "card";
 
-        const stockHeading = document.createElement("h3");
-        stockHeading.textContent = "Available Stock After Distribution";
-        stockList.appendChild(stockHeading);
+const stockHeading = document.createElement("h3");
+stockHeading.textContent = "Available Stock After Distribution";
+stockList.appendChild(stockHeading);
 
-        Object.entries(resourceTotals).forEach(function(entry) {
+// Create available stock table
+const stockTable = document.createElement("table");
+const stockHeader = document.createElement("tr");
 
-            const itemName = entry[0];
-            const received = entry[1];
+["Item Name", "Received", "Distributed", "Available Stock"]
+.forEach(function(value) {
+    const th = document.createElement("th");
+    th.textContent = value;
+    stockHeader.appendChild(th);
+});
 
-            const distributed = distributedTotals[itemName] || 0;
-            const available = Math.max(0, received - distributed);
+stockTable.appendChild(stockHeader);
 
-            total += available;
+Object.entries(resourceTotals).forEach(function(entry) {
 
-            const record = document.createElement("p");
+    const itemName = entry[0];
+    const received = entry[1];
 
-            record.textContent =
-                itemName.toUpperCase() +
-                " - Received: " + received +
-                " | Distributed: " + distributed +
-                " | Available: " + available;
+    const distributed = distributedTotals[itemName] || 0;
+    const available = Math.max(0, received - distributed);
 
-            stockList.appendChild(record);
+    total += available;
 
-            if (distributed > received) {
-                const warning = document.createElement("p");
-                warning.textContent =
-                    "Stock discrepancy: distributed quantity exceeds received quantity for " +
-                    itemName;
-                stockList.appendChild(warning);
-            }
-        });
+    const row = document.createElement("tr");
 
-        if (Object.keys(resourceTotals).length === 0) {
-            const message = document.createElement("p");
-            message.textContent = "No received items available.";
-            stockList.appendChild(message);
-        }
+    [
+        itemName.toUpperCase(),
+        received,
+        distributed,
+        available
+    ].forEach(function(value) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+    });
 
-        totalItems.textContent = "Total Available Items: " + total;
+    stockTable.appendChild(row);
 
-        // Display stock summary
-        itemDonationTable.parentNode.insertBefore(
-            stockList,
-            itemDonationTable
+    if (distributed > received) {
+        console.warn(
+            "Stock discrepancy for " + itemName
         );
+    }
+});
+
+if (Object.keys(resourceTotals).length === 0) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 4;
+    cell.textContent = "No received items available.";
+    row.appendChild(cell);
+    stockTable.appendChild(row);
+}
+
+stockList.appendChild(stockTable);
+
+totalItems.textContent = "Total Available Items: " + total;
+
+// Display stock summary
+itemDonationTable.parentNode.insertBefore(
+    stockList,
+    itemDonationTable.parentNode.firstChild
+);
 
         // Create original donation records table
         const table = document.createElement("table");

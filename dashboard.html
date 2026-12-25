@@ -239,18 +239,34 @@
             <option value="Items">Items</option>
         </select>
 
-        <label>Amount (₹)</label>
-        <input type="number" id="distributionAmount"
-               min="1" placeholder="Enter amount">
+        <div id="amountFields">
 
-        <label>Item Name</label>
-        <input type="text" id="distributionItem"
-               placeholder="Enter item name">
+    <label>Amount (₹)</label>
+    <input type="number" id="distributionAmount"
+           min="1" placeholder="Enter amount">
 
-        <label>Quantity</label>
-        <input type="number" id="distributionQuantity"
-               min="1" placeholder="Enter quantity">
+</div>
 
+        <div id="itemFields">
+
+    <label>Item Name</label>
+    <input type="text" id="distributionItem"
+           placeholder="Enter item name">
+
+    <label>Quantity</label>
+    <input type="number" id="distributionQuantity"
+           min="1" placeholder="Enter quantity">
+
+    <label>Unit Type</label>
+    <select id="distributionUnit">
+        <option value="">Select Unit</option>
+        <option value="Kg">Kg</option>
+        <option value="Pieces">Pieces</option>
+        <option value="Packet">Packet</option>
+        <option value="Boxes">Boxes</option>
+    </select>
+
+</div>
         <label>Distribution Date</label>
         <input type="date" id="distributionDate" required>
 

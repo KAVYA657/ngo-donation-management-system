@@ -1300,3 +1300,71 @@ footer p {
         print-color-adjust: exact;
     }
 }
+/* Available Stock Table */
+.card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.card table th,
+.card table td {
+    border: 1px solid #7651A8;
+    padding: 12px;
+    text-align: center;
+}
+
+.card table th {
+    background-color: #7651A8;
+    color: white;
+}
+
+.card table td {
+    background-color: #F7F4FC;
+}
+.distribution-history-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.distribution-search {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 70%;
+}
+
+.export-csv-btn {
+    background: #7651A8;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.distribution-history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.distribution-history-table th {
+    background: #60408D;
+    color: white;
+    padding: 12px;
+}
+
+.distribution-history-table td {
+    border: 1px solid #eee;
+    padding: 12px;
+}
+
+.distribution-status {
+    background: #d9f5e3;
+    color: #237746;
+    padding: 5px 9px;
+    border-radius: 15px;
+    font-size: 12px;
+}
