@@ -1368,3 +1368,91 @@ footer p {
     border-radius: 15px;
     font-size: 12px;
 }
+/* FIXED ADMIN SIDEBAR AND HEADER - DESKTOP */
+@media (min-width: 701px) {
+
+    .top-nav {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        min-height: 100vh;
+        align-self: flex-start;
+    }
+
+    .main-header {
+        position: sticky;
+        top: 0;
+        z-index: 1500;
+    }
+
+}
+/* INVENTORY STOCK TABLE BOX */
+#reportStockTable {
+    background: #ffffff;
+    border: 1px solid #ddd3ed;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+    overflow-x: auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+#reportStockTable table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+#reportStockTable th {
+    background: #60408D;
+    color: white;
+    padding: 13px;
+    border: 1px solid #ddd3ed;
+    text-align: left;
+}
+
+#reportStockTable td {
+    padding: 12px;
+    border: 1px solid #ddd3ed;
+    text-align: left;
+}
+
+#reportStockTable tr:nth-child(even) {
+    background: #F7F4FC;
+}
+/* FIXED ADMIN SIDEBAR AND HEADER - DESKTOP */
+@media (min-width: 701px) {
+    .top-nav {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        min-height: 100vh;
+        align-self: flex-start;
+    }
+
+    .main-header {
+        position: sticky;
+        top: 0;
+        z-index: 1500;
+    }
+}
+/* REMOVE WHITE SPACE BELOW FOOTER */
+html, body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+footer,
+#footer {
+    margin-bottom: 0;
+}

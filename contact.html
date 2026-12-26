@@ -6,14 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us - Helping Hands NGO</title>
     <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="contact.css">
 </head>
+
 <body>
 
 <header class="header">
     <div class="logo">
         <div class="logo-icon">🪷</div>
-            <h1>Helping Hands NGO</h1>
-        </div>
+        <h1>Helping Hands NGO</h1>
     </div>
 
     <nav>
@@ -24,60 +25,106 @@
     </nav>
 </header>
 
-<section class="about-details">
-    <h2>Contact Us</h2>
+<main class="contact-page">
 
-    <p>
-        We would love to hear from you!
-        Have questions or want to support our mission?
-        Get in touch with Helping Hands NGO.
-    </p>
+    <section class="contact-details">
 
-    <div class="about-box">
-        <h3>📧 Email</h3>
-        <p>Contact us for information and support.</p>
-    </div>
+        <h2>Contact Us</h2>
 
-    <div class="about-box">
-        <h3>🤝 Get Involved</h3>
-        <p>
-            Join our mission through donations,
-            volunteering and community support.
+        <p class="contact-intro">
+            We would love to hear from you!
+            Have questions or want to support our mission?
+            Get in touch with Helping Hands NGO.
         </p>
-    </div>
 
-    <div class="about-box">
-        <h3>💜 Thank You</h3>
-        <p>
-            Your kindness and support can make
-            a positive difference in someone's life.
-        </p>
-    </div>
+        <div class="contact-info-grid">
 
-  <div class="about-box contact-form">
-    <h3>Send Us a Message</h3>
+            <div class="contact-info-card">
+                <div class="contact-icon">✉</div>
+                <h3>Get in Touch</h3>
+                <p>helpinghandngo65@gmail.com</p>
+                <p>Contact us for information and support.</p>
+            </div>
 
-    <form id="contactForm">
-        <input type="text" id="name" placeholder="Your Name" required>
+            <div class="contact-info-card">
+                <div class="contact-icon">🤝</div>
+                <h3>Get Involved</h3>
+                <p>
+                    Join our mission through donations,
+                    volunteering and community support.
+                </p>
+            </div>
 
-        <input type="email" id="email" placeholder="Your Email" required>
+            <div class="contact-info-card">
+                <div class="contact-icon">💜</div>
+                <h3>Thank You</h3>
+                <p>
+                    Your kindness and support can make
+                    a positive difference in someone's life.
+                </p>
+            </div>
 
-        <input type="text" id="subject" placeholder="Subject" required>
+        </div>
 
-        <textarea id="message" placeholder="Write your message here..."
-rows="5" required></textarea>
+        <div class="contact-form-card">
 
-        <button type="submit" class="main-button">
-            Send Message
-        </button>
-    </form>
-  </div>
-</section>
+            <h3>Send Us a Message</h3>
+
+            <form id="contactForm">
+
+                <div class="contact-input-row">
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Your Name"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Your Email"
+                        required
+                    >
+                </div>
+
+                <input
+                    type="text"
+                    id="subject"
+                    placeholder="Subject"
+                    required
+                >
+
+                <textarea
+                    id="message"
+                    placeholder="Write your message here..."
+                    rows="5"
+                    required
+                ></textarea>
+
+                <button type="submit" class="main-button">
+                    Send Message
+                </button>
+
+                <p id="contactSuccess" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
 
 <footer>
     <h2>Small acts. Big impact. ♡</h2>
-    <p>© 2026 Helping Hands NGO.<br>All rights reserved.</p>
+    <p>
+        © 2026 Helping Hands NGO.<br>
+        All rights reserved.
+    </p>
 </footer>
-<script type="module" src="contact.js"></script>
+
+<script src="contact.js"></script>
+
 </body>
 </html>

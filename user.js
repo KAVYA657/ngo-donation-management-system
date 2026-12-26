@@ -76,8 +76,11 @@ window.logout = async function() {
     window.location.href = "login.html";
 };
 
-// DONATE MONEY
-document.getElementById("moneyForm").addEventListener("submit", async function(event) {
+// DONATE MONEY - PAYMENT DEMONSTRATION
+
+let pendingDemoDonation = null;
+
+document.getElementById("moneyForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
     const user = auth.currentUser;
@@ -91,32 +94,129 @@ document.getElementById("moneyForm").addEventListener("submit", async function(e
     const address = document.getElementById("address").value.trim();
     const amount = Number(document.getElementById("amount").value);
 
-    if (!name || !address || amount <= 0) return;
-
-    try {
-        await addDoc(
-            collection(db, "users", user.uid, "donations"),
-            {
-                name: name,
-                address: address,
-                email: user.email,
-                amount: amount,
-                createdAt: new Date()
-            }
-        );
-
-        alert("Money donation submitted successfully!");
-        this.reset();
-
-        loadMyDonations(user).catch(error =>
-            console.error("Could not refresh donation summary:", error)
-        );
-
-    } catch (error) {
-        alert("Donation failed: " + error.message);
+    if (!name || !address || !Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter valid donation details.");
+        return;
     }
-});
 
+    pendingDemoDonation = {
+        name,
+        address,
+        amount,
+        email: user.email
+    };
+
+    document.getElementById("demoAmount").textContent = amount;
+    document.getElementById("paymentResult").textContent = "";
+
+    document.getElementById("paymentDemo").style.display = "block";
+});
+// PAYMENT METHOD SWITCHING
+
+const paymentMethods = document.querySelectorAll(
+    'input[name="paymentMethod"]'
+);
+
+paymentMethods.forEach(function(method) {
+
+    method.addEventListener("change", function() {
+
+        document.getElementById("upiDemo").style.display =
+            this.value === "UPI" ? "block" : "none";
+
+        document.getElementById("qrDemo").style.display =
+            this.value === "QR" ? "block" : "none";
+
+        document.getElementById("cardDemo").style.display =
+            this.value === "CARD" ? "block" : "none";
+
+    });
+
+});
+// DEMO PAYMENT CONFIRMATION
+
+document.getElementById("demoSuccess").addEventListener("click", async function() {
+
+    const selectedMethod = document.querySelector(
+        'input[name="paymentMethod"]:checked'
+    );
+
+    if (!selectedMethod || !pendingDemoDonation) {
+        alert("Please enter donation details first.");
+        return;
+    }
+
+    const method = selectedMethod.value;
+    const amount = pendingDemoDonation.amount;
+    const donorName = pendingDemoDonation.name;
+    const donorEmail = pendingDemoDonation.email;
+    // Generate a dummy transaction ID
+    const transactionId =
+        "DEMO" + Date.now().toString().slice(-8);
+// Save demo donation record
+try {
+    await addDoc(
+        collection(db, "users", auth.currentUser.uid, "donations"),
+        {
+            name: donorName,
+            address: pendingDemoDonation.address,
+            amount: amount,
+            email: donorEmail,
+            paymentMethod: method,
+            transactionId: transactionId,
+            status: "DEMO ONLY - NOT PAID",
+            date: new Date().toISOString()
+        }
+    );
+
+    await loadMyDonations(auth.currentUser);
+
+} catch (error) {
+    console.error("Demo record saving error:", error);
+    alert("Demo record could not be saved: " + error.message);
+    return;
+}
+    const result = document.getElementById("paymentResult");
+
+    result.innerHTML = `
+        <div class="demo-receipt">
+
+            <h2>Donation Confirmation</h2>
+
+            <h3>Demo Successful!</h3>
+            <p><strong>Donor Name:</strong> ${donorName}</p>
+            <p><strong>Email:</strong> ${donorEmail}</p>
+
+            <p><strong>Transaction ID:</strong></p>
+            <p>${transactionId}</p>
+
+            <p><strong>Donation Amount:</strong> ₹${amount}</p>
+
+            <p><strong>Payment Method:</strong> ${method}</p>
+
+            <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+
+            <p class="demo-receipt-note">
+                DEMO RECEIPT — No real payment was processed
+                and no money was transferred.
+            </p>
+
+            <button type="button" onclick="window.print()">
+                Print Receipt
+            </button>
+
+        </div>
+    `;
+
+    pendingDemoDonation = null;
+
+    document.getElementById("moneyForm").reset();
+
+    document.getElementById("demoCardNumber").value = "";
+    document.getElementById("demoCardExpiry").value = "";
+    document.getElementById("demoCardCvv").value = "";
+
+});
 // DONATE ITEMS
 document.getElementById("itemForm").addEventListener("submit", async function(event) {
     event.preventDefault();

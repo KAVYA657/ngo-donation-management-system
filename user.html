@@ -117,6 +117,7 @@
     position: sticky;
     top: 85px;
     z-index: 999;
+    background: #f3efff;
     flex-direction: row;
     justify-content: center;
     align-items: center;
@@ -125,9 +126,9 @@
     overflow-x: auto;
     white-space: nowrap;
     padding: 15px 5px;
-    margin: 10px auto;
+    margin: 0 auto;
     max-width: 1200px;
-}
+        }
 
         .nav-menu button {
             flex: 0 0 auto;
@@ -294,6 +295,346 @@
                 text-align: center;
             }
         }
+      /* PAYMENT CHECKOUT DESIGN */
+
+.payment-box {
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+}
+
+.payment-header {
+    text-align: center;
+    color: #7553a6;
+    position: relative;
+}
+
+.payment-header p {
+    margin-top: 5px;
+}
+
+.demo-badge {
+    display: inline-block;
+    background: #f3efff;
+    color: #60408D;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.payment-amount {
+    background: #f3efff;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.payment-amount h2 {
+    color: #60408D;
+    font-size: 30px;
+}
+
+.payment-methods {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.payment-option {
+    flex: 1;
+    min-width: 100px;
+    padding: 12px;
+    border: 1px solid #d6c9e8;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.payment-option input {
+    width: auto;
+    margin-right: 5px;
+}
+
+.payment-detail {
+    background: #faf8ff;
+    border: 1px solid #e1d7f0;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.demo-qr {
+    width: 150px;
+    height: 150px;
+    margin: 15px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px dashed #7553a6;
+    color: #7553a6;
+    font-weight: bold;
+    background: #f3efff;
+}
+
+.demo-card {
+    background: #60408D;
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.demo-card p {
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.demo-notice {
+    background: #f3efff;
+    color: #60408D;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 18px;
+}
+
+#paymentResult {
+    text-align: center;
+    color: #60408D;
+    margin-top: 15px;
+      }
+      /* NON-SCANNABLE DEMO QR */
+
+.demo-qr {
+    width: 190px;
+    height: 190px;
+    margin: 20px auto;
+    padding: 12px;
+    background: white;
+    border: 2px solid #7553a6;
+    border-radius: 8px;
+}
+
+.qr-pattern {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background:
+        repeating-conic-gradient(
+            #7553a6 0% 25%,
+            white 0% 50%
+        ) 0 0 / 18px 18px;
+    opacity: 0.85;
+}
+
+.qr-corner {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    background: white;
+    border: 7px solid #7553a6;
+    outline: 5px solid white;
+}
+
+.qr-corner:nth-child(1) {
+    top: 0;
+    left: 0;
+}
+
+.qr-corner:nth-child(2) {
+    top: 0;
+    right: 0;
+}
+
+.qr-corner:nth-child(3) {
+    bottom: 0;
+    left: 0;
+}
+
+.qr-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    color: #60408D;
+    padding: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    border: 2px solid #7553a6;
+}
+      /* CARD CHECKOUT DESIGN */
+
+.card-checkout {
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+    padding: 18px;
+    text-align: left;
+}
+
+.card-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.card-section-heading span {
+    font-size: 27px;
+    color: #60408D;
+}
+
+.card-section-heading h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #222;
+}
+
+.card-input-demo {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.card-input-demo label {
+    display: block;
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.fake-card-input {
+    border: 1px solid #ccc;
+    border-radius: 9px;
+    padding: 17px;
+    color: #777;
+    font-size: 16px;
+    background: white;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+.card-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.card-demo-note {
+    background: #f3efff;
+    color: #60408D;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+@media (max-width: 450px) {
+    .card-fields {
+        grid-template-columns: 1fr;
+    }
+}
+      /* CARD INPUT IMPROVEMENTS */
+
+.card-input-demo label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.card-input-demo input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: white;
+    font-size: 15px;
+    margin: 0 0 18px;
+    box-sizing: border-box;
+}
+
+.card-input-demo input:focus {
+    outline: none;
+    border-color: #7553a6;
+    box-shadow: 0 0 0 2px rgba(117,83,166,0.12);
+}
+      /* DEMO DONATION RECEIPT */
+
+.demo-receipt {
+    background: white;
+    border: 1px solid #d8cce9;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.demo-receipt h2 {
+    color: #60408D;
+}
+
+.demo-receipt h3 {
+    color: #7553a6;
+}
+
+.demo-receipt p {
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.demo-receipt-note {
+    background: #f3efff;
+    color: #60408D;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.demo-receipt button {
+    max-width: 220px;
+    margin-top: 15px;
+}
+      html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+footer {
+    margin-bottom: 0;
+}
+    /* FIX FOOTER POSITION */
+html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 20px 0;
+}
+
+.container {
+    flex: 1;
+}
+
+footer {
+    margin-top: auto;
+    margin-bottom: 0;
+}  
     </style>
 </head>
 
@@ -417,11 +758,122 @@
                 <button type="submit">
                     Donate Money
                 </button>
-
             </form>
+          
+<div id="paymentDemo" class="payment-box" style="display:none;">
 
+    <div class="payment-header">
+        <h2>Helping Hands NGO</h2>
+        <p>Donation Checkout</p>
+        <span class="demo-badge">DEMO MODE</span>
+    </div>
+
+    <div class="payment-amount">
+        <span>Total Donation Amount</span>
+        <h2>₹<span id="demoAmount"></span></h2>
+    </div>
+
+    <h3>Select Payment Method</h3>
+
+    <div class="payment-methods">
+
+        <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="UPI" checked>
+            <span>📱 UPI</span>
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="QR">
+            <span>▦ QR Code</span>
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="CARD">
+            <span>💳 Card</span>
+        </label>
+
+    </div>
+
+    <div id="upiDemo" class="payment-detail">
+        <h3>UPI Payment</h3>
+        <p>Demo UPI ID</p>
+        <strong>helpinghands@demo</strong>
+    </div>
+
+    <div id="qrDemo" class="payment-detail" style="display:none;">
+        <h3>Scan QR Code</h3>
+        <div class="demo-qr">
+    <div class="qr-pattern">
+        <span class="qr-corner"></span>
+        <span class="qr-corner"></span>
+        <span class="qr-corner"></span>
+        <span class="qr-center">DEMO</span>
+    </div>
         </div>
+        <p>Sample QR illustration — not scannable.</p>
+    </div>
 
+    <div id="cardDemo" class="payment-detail card-checkout" style="display:none;">
+
+    <div class="card-section-heading">
+        <span>▤</span>
+        <h3>Credit / Debit / ATM Card</h3>
+    </div>
+
+    <div class="card-input-demo">
+
+    <label>Card Number</label>
+<input type="text"
+       id="demoCardNumber"
+       placeholder="Demo card number"
+       maxlength="19"
+       autocomplete="off">
+
+<div class="card-fields">
+
+    <div>
+        <label>Valid Thru</label>
+        <input type="text"
+               id="demoCardExpiry"
+               placeholder="MM/YY"
+               maxlength="5"
+               autocomplete="off">
+    </div>
+
+    <div>
+        <label>CVV</label>
+        <input type="password"
+               id="demoCardCvv"
+               placeholder="Demo CVV"
+               maxlength="4"
+               autocomplete="off">
+    </div>
+
+</div>
+
+    <div class="card-demo-note">
+        DEMO ONLY — Enter fictional values.
+        Nothing is processed or stored.
+    </div>
+
+</div>
+
+</div>
+
+    <p class="demo-notice">
+        College project demonstration only.
+        No real payment will be processed.
+    </p>
+
+    <button type="button" id="demoSuccess">
+        Pay Now (Demo)
+    </button>
+
+    <div id="paymentResult"></div>
+
+</div>
+      
+        </div>
     </section>
 
     <!-- DONATE ITEMS -->

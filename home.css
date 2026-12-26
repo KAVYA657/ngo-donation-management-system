@@ -1,4 +1,8 @@
 
+/* ==============================
+   GLOBAL
+============================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -10,12 +14,40 @@ html {
 }
 
 body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     font-family: Arial, sans-serif;
     color: #7651A8;
     background: #F7F4FC;
 }
 
-/* HEADER */
+footer {
+    margin-top: auto;
+    flex-shrink: 0;
+    background: #60408D;
+    color: white;
+    padding: 30px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+footer h2 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 27px;
+}
+
+footer p {
+    line-height: 1.5;
+}
+
+/* ==============================
+   HEADER AND NAVBAR
+============================== */
+
 .header {
     display: flex;
     justify-content: space-between;
@@ -24,7 +56,6 @@ body {
     background: #FFFFFF;
     gap: 20px;
     flex-wrap: wrap;
-
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -33,23 +64,24 @@ body {
 .logo {
     display: flex;
     align-items: center;
-    gap: 15px;
+    justify-content: flex-start;
+    gap: 6px;
 }
 
 .logo-icon {
-    font-size: 48px;
-}
-
-.logo h1 {
-    font-family: Georgia, serif;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 30px;
+    flex-shrink: 0;
 }
 
-.logo p {
-    font-family: Georgia, serif;
-    font-style: italic;
-    font-size: 17px;
-    margin-top: 5px;
+.logo h1,
+.header h1 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 30px;
 }
 
 nav {
@@ -67,7 +99,16 @@ nav a {
     font-weight: bold;
 }
 
-/* HERO */
+nav a.active,
+nav a:hover {
+    background: #7651A8;
+    color: white;
+}
+
+/* ==============================
+   HOME PAGE - HERO
+============================== */
+
 .hero {
     min-height: 420px;
     display: flex;
@@ -127,6 +168,7 @@ nav a {
     font-size: 150px;
     text-align: center;
 }
+
 .hero-symbol img {
     width: 100%;
     max-width: 350px;
@@ -135,7 +177,11 @@ nav a {
     border-radius: 20px;
     display: block;
 }
-/* CARDS */
+
+/* ==============================
+   HOME PAGE - CARDS
+============================== */
+
 .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -153,8 +199,8 @@ nav a {
 }
 
 .login-card {
-    background: #fbf0ff;
-    border-color: #e8c7f2;
+    background: #F1EAF9;
+    border-color: #D8C9EB;
 }
 
 .card-icon {
@@ -170,11 +216,6 @@ nav a {
     font-size: 38px;
 }
 
-.login-card {
-    background: #F1EAF9;
-    border-color: #D8C9EB;
-}
-
 .card h2 {
     font-family: Georgia, serif;
     font-size: 29px;
@@ -187,7 +228,10 @@ nav a {
     margin-bottom: 15px;
 }
 
-/* PURPOSE */
+/* ==============================
+   HOME PAGE - PURPOSE
+============================== */
+
 .purpose {
     padding: 25px 4% 35px;
     text-align: center;
@@ -221,38 +265,27 @@ nav a {
     line-height: 1.4;
 }
 
-/* FOOTER */
-footer {
-    background: #60408D;
-    color: white;
-    padding: 30px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+/* ==============================
+   ABOUT PAGE
+============================== */
+
+.about-page {
+    flex: 1;
+    width: 100%;
 }
 
-footer h2 {
-    font-family: Georgia, serif;
-    font-style: italic;
-    font-size: 27px;
-}
-
-footer p {
-    line-height: 1.5;
-}
-/* ABOUT DETAILS */
 .about-details {
-    padding: 40px 5%;
+    padding: 35px 5% 25px;
     text-align: center;
     background: #F7F4FC;
 }
 
-.about-details h2 {
+.about-details h2,
+.workflow-section > h2 {
     font-family: Georgia, serif;
     font-size: 34px;
-    color: #7651A8;
-    margin-bottom: 20px;
+    color: #60408D;
+    margin-bottom: 15px;
 }
 
 .about-details > p {
@@ -262,48 +295,148 @@ footer p {
     margin: 0 auto 25px;
 }
 
-.about-box {
-    background: #F1EAF9;
-    border: 1px solid #D8C9EB;
-    border-radius: 15px;
-    padding: 20px;
-    margin: 15px auto;
+.about-intro {
     max-width: 750px;
+    margin: 0 auto 30px;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.about-box {
+    background: #f8f5fc;
+    border: none;
+    border-top: 4px solid #6b46c1;
+    border-radius: 12px;
+    padding: 25px 20px;
+    margin: 0;
+    max-width: 750px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(96, 64, 141, 0.08);
 }
 
 .about-box h3 {
     color: #60408D;
-    margin-bottom: 10px;
+    font-size: 21px;
+    margin-bottom: 12px;
+    font-weight: bold;
 }
-/* CONTACT FORM */
-.contact-form form {
+
+.about-box p {
+    color: #444;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.about-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #E9DDF7;
+    color: #6b46c1;
+    font-size: 28px;
+}
+
+/* ABOUT PAGE - WORKFLOW */
+
+.workflow-section {
+    padding: 15px 5% 40px;
+    text-align: center;
+}
+
+.workflow-divider {
+    max-width: 1100px;
+    height: 1px;
+    background: #D8C9EB;
+    margin: 0 auto 25px;
+}
+
+.workflow-section > h2 {
+    margin-bottom: 25px;
+}
+
+.workflow-container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    background: #f8f5fc;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 15px;
 }
 
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #D8C9EB;
-    border-radius: 10px;
-    font-size: 16px;
-    font-family: Arial, sans-serif;
-    box-sizing: border-box;
+.workflow-step {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
 }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
-    outline: 2px solid #7651A8;
+.step-badge {
+    width: 45px;
+    height: 45px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: #7651A8;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
 }
 
-.contact-form button {
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
+.workflow-step h3 {
+    color: #60408D;
+    font-size: 19px;
+    margin-bottom: 10px;
 }
-/* MOBILE */
+
+.workflow-step p {
+    color: #444;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.workflow-arrow {
+    color: #9B83BD;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.about-cta {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 30px;
+    background: #7651A8;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 16px;
+    transition: background 0.2s;
+}
+
+.about-cta:hover {
+    background: #60408D;
+}
+
+/* ==============================
+   MOBILE - HOME AND GENERAL
+============================== */
+
 @media (max-width: 700px) {
 
     .header {
@@ -315,7 +448,8 @@ footer p {
         justify-content: center;
     }
 
-    .logo h1 {
+    .logo h1,
+    .header h1 {
         font-size: 23px;
     }
 
@@ -360,37 +494,38 @@ footer p {
         text-align: center;
     }
 }
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.logo-icon {
-    margin-right: 0;
-    flex-shrink: 0;
-}
 
-.logo {
-    justify-content: flex-start;
-    gap: 6px;
-}
-.logo-icon {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    flex-shrink: 0;
-}
-.logo h2 {
-    margin-left: 0;
-    padding-left: 0;
-}
-.header h1 {
-    font-family: "Times New Roman", Times, serif !important;
-}
-nav a.active {
-    background: #7651A8;
-    color: white;
+/* ==============================
+   MOBILE - ABOUT PAGE
+============================== */
+
+@media (max-width: 767px) {
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .workflow-container {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .workflow-step {
+        width: 100%;
+    }
+
+    .workflow-arrow {
+        transform: rotate(90deg);
+        margin: 5px 0;
+    }
+
+    .about-details h2,
+    .workflow-section > h2 {
+        font-size: 28px;
+    }
+
+    .workflow-section {
+        padding-bottom: 30px;
+    }
 }

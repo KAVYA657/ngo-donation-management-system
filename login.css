@@ -249,3 +249,61 @@ nav a:hover {
         text-align: center;
     }
 }
+/* FIX LOGIN PAGE FOOTER */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.login-page {
+    flex: 1;
+}
+
+#footer {
+    flex-shrink: 0;
+    margin-top: auto;
+}
+/* SINGLE WHITE LOGIN BOX */
+
+.login-box {
+    width: 100%;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    border: 1px solid #E9DDF7;
+}
+
+/* Remove separate inner white box */
+
+.login-card {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+}
+
+/* Keep content aligned */
+
+.login-box h2,
+.login-box .subtitle {
+    text-align: center;
+}
+
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 20px;
+}
+
+@media (max-width: 500px) {
+    .login-box {
+        padding: 25px 18px;
+        margin: 20px auto;
+    }
+}
